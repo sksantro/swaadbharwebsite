@@ -14,8 +14,8 @@
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://upload.wikimedia.org">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1920&q=70" media="(min-width: 768px)">
-<link rel="preload" as="image" href="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=70" media="(max-width: 767px)">
+<link rel="preload" as="image" href="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Dahibara_Aludam.jpg/1920px-Dahibara_Aludam.jpg" media="(min-width: 768px)">
+<link rel="preload" as="image" href="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Dahibara_Aludam.jpg/960px-Dahibara_Aludam.jpg" media="(max-width: 767px)">
 <link rel="stylesheet" href="assets/app.css">
 <link rel="stylesheet" href="assets/atlas.css">
 <script type="application/ld+json">
@@ -28,9 +28,9 @@
 <header class="hdr" id="hdr">
   <div class="hdr-in">
     <a class="brand" href="#home" aria-label="Swaadbhar Kitchen, back to top">
-      <img data-logo width="52" height="52" alt="Swaadbhar Kitchen logo">
-      <span class="brand-name">Swaadbhar <small>Kitchen</small></span>
+      <img data-logo width="64" height="64" alt="Swaadbhar Kitchen logo">
     </a>
+    <span class="hdr-div" aria-hidden="true"></span>
     <nav class="nav" id="nav" aria-label="Main"></nav>
     <a class="btn btn-wa hdr-wa" data-wa="general" href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp Us</span></a>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span></button>
@@ -39,63 +39,70 @@
 </header>
 
 <main>
-  <!-- 1 · Hero slider (+ food-category preview) -->
+  <!-- 1 · Hero slider -->
   <section class="hero" id="home" aria-roledescription="carousel" aria-label="Welcome to Swaadbhar Kitchen">
     <div class="slides" id="slides"></div>
-    <div class="hero-ui">
-      <div class="hero-ctrl" aria-label="Slide controls">
-        <button class="hc-btn" id="prev" type="button" aria-label="Previous slide"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
-        <div class="dots" id="dots" role="tablist" aria-label="Choose slide"></div>
-        <button class="hc-btn" id="next" type="button" aria-label="Next slide"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
-      </div>
-      <div class="food" id="food" aria-label="Our food">
-        <button class="food-toggle" id="foodToggle" type="button" aria-expanded="false" aria-controls="foodPanel">
-          <span>Our Food</span><svg aria-hidden="true"><use href="#i-up"/></svg>
-        </button>
-        <div class="food-panel" id="foodPanel" hidden>
-          <div class="food-grid" id="foodGrid" role="list"></div>
-          <div class="food-detail" id="foodDetail" aria-live="polite"></div>
-        </div>
-      </div>
-    </div>
+    <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+    <button class="hc-btn hc-prev" id="prev" type="button" aria-label="Previous slide"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+    <button class="hc-btn hc-next" id="next" type="button" aria-label="Next slide"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+    <div class="dots" id="dots" role="tablist" aria-label="Choose slide"></div>
   </section>
+
+  <!-- Our food: category bar -->
+  <nav class="cats" id="ourFood" aria-label="Our food">
+    <div class="cats-bar" id="catBar"></div>
+    <div class="cat-pop" id="catPop" hidden></div>
+  </nav>
 
   <!-- 2 · Odisha culinary atlas -->
   <section class="odisha" id="taste-odisha" aria-labelledby="od-title">
-    <div class="atlas">
-      <header class="atlas-head">
-        <h2 id="od-title">30 Districts. Countless Flavours.</h2>
-        <p>Every corner of Odisha has a food story worth discovering.</p>
-      </header>
-      <div class="atlas-stage">
-        <div class="atlas-map" id="odMap" aria-busy="true"><p class="od-loading">Loading the map…</p></div>
-        <p class="atlas-hint" aria-hidden="true"><span class="hint-fine">Hover to preview, click to keep a story open.</span><span class="hint-touch">Tap any district to see its food story.</span></p>
+    <div class="od-wrap" id="odWrap">
+      <div class="od-intro" data-rv>
+        <p class="od-eyebrow">A culinary journey across Odisha</p>
+        <h2 id="od-title">30 Districts. Countless <em>Flavours.</em></h2>
+        <p class="od-lede">From Odisha’s streets to its traditional kitchens, every region has a taste worth discovering.</p>
+        <button class="btn btn-outline" id="odExplore" type="button"><svg aria-hidden="true"><use href="#i-pinf"/></svg>Explore Odisha Map</button>
       </div>
-      <aside class="atlas-story" id="odStory" aria-live="polite" aria-label="District food story"></aside>
+      <div class="od-mapcol" data-rv>
+        <div class="atlas-map" id="odMap" aria-busy="true"><p class="od-loading">Loading the map…</p></div>
+        <p class="atlas-hint" aria-hidden="true"><span class="hint-fine">Hover a district to taste it. Click to keep its story open.</span><span class="hint-touch">Tap any district to see its food story.</span></p>
+      </div>
+      <div class="od-storycol" data-rv>
+        <div class="od-cardrow">
+          <button class="od-arrow" id="odPrev" type="button" aria-label="Previous district story"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+          <aside class="atlas-story" id="odStory" aria-live="polite" aria-label="District food story"></aside>
+          <button class="od-arrow" id="odNext" type="button" aria-label="Next district story"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+        </div>
+        <div class="od-thumbs" id="odThumbs" role="group" aria-label="Featured districts"></div>
+      </div>
+      <svg class="od-link" id="odLink" aria-hidden="true"><defs><linearGradient id="odLinkG" x1="0" x2="1"><stop offset="0" stop-color="#FFD36B" stop-opacity=".2"/><stop offset=".5" stop-color="#F6B73C"/><stop offset="1" stop-color="#F6B73C" stop-opacity=".9"/></linearGradient></defs><path/><circle r="4"/></svg>
     </div>
   </section>
 
   <!-- 3 · Visit Swaadbhar -->
   <section class="visit" id="visit" aria-labelledby="visit-title">
     <div class="visit-in">
-      <div class="visit-info">
-        <h2 id="visit-title">Come hungry. <em>Leave happy.</em></h2>
-        <p class="visit-sub">Your neighbourhood kitchen in Hyderabad, bringing familiar flavours and something new to discover.</p>
-        <address class="addr" id="addr"></address>
-        <div class="visit-acts">
-          <a class="btn btn-red btn-lg" data-dir href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-dir"/></svg>Get Directions</a>
-          <a class="btn btn-wa btn-lg" data-wa="general" href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp Us</a>
-          <a class="btn btn-line btn-lg" data-tel href="#"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call Us</a>
+      <div class="v-place" data-rv>
+        <svg class="v-pin" aria-hidden="true"><use href="#i-pinf"/></svg>
+        <div>
+          <h2 id="visit-title">Swaadbhar Kitchen</h2>
+          <address class="addr" id="addr"></address>
+          <p class="hours" id="hours"></p>
         </div>
-        <ul class="services" id="services"></ul>
-        <p class="hours" id="hours"></p>
       </div>
-      <div class="visit-map"><iframe id="gmap" title="Map showing Swaadbhar Kitchen, Balkampet, Hyderabad" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        <noscript><a href="https://www.google.com/maps">Open Google Maps</a></noscript></div>
+      <ul class="v-services" id="services" data-rv></ul>
+      <div class="v-acts" data-rv>
+        <a class="btn btn-wa" data-wa="order" href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Order on WhatsApp</a>
+        <a class="btn btn-call" data-tel href="#"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call Now</a>
+        <a class="btn btn-cream" data-dir href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pinf"/></svg>Get Directions</a>
+      </div>
+      <div class="v-map" data-rv>
+        <iframe id="gmap" title="Map showing Swaadbhar Kitchen, Balkampet, Hyderabad" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <a class="v-expand" data-dir href="#" target="_blank" rel="noopener" aria-label="Open the map in Google Maps"><svg aria-hidden="true"><use href="#i-expand"/></svg></a>
+      </div>
     </div>
     <footer class="ftr">
-      <img data-logo width="40" height="40" alt="Swaadbhar Kitchen logo">
-      <span>© <span id="yr"></span> Swaadbhar Kitchen</span>
+      <span>© <span id="yr"></span> Swaadbhar Kitchen, Balkampet, Hyderabad</span>
       <a data-wa="general" href="#">WhatsApp</a>
       <a id="igLink" hidden target="_blank" rel="noopener">Instagram</a>
       <details class="credits"><summary>Photo &amp; map credits</summary><div id="credits"></div></details>
@@ -114,6 +121,12 @@
   <symbol id="i-dir" viewBox="0 0 24 24"><path d="m3 11 18-8-8 18-2-8-8-2Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-dine" viewBox="0 0 24 24"><path d="M7 3v8m-2.5-8v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2 1.5-3 4-3 7v3h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Zm4 0V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-group" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="5.5" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18.5" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 20a5.5 5.5 0 0 1 11 0M1.5 19a4 4 0 0 1 4.5-4M22.5 19a4 4 0 0 0-4.5-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pinf" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></symbol>
 </svg>
 
 <script type="module" src="assets/app.js"></script>
