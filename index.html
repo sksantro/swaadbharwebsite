@@ -2,567 +2,849 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Swaadbhar Kitchen · Fresh, tasty, everyday</title>
-<meta name="description" content="Swaadbhar Kitchen cooks fresh, homestyle Indian thalis and daily tiffins. Order on WhatsApp.">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Swaadbhar Kitchen · Fresh. Tasty. Everyday. | Ameerpet, Hyderabad</title>
+<meta name="description" content="Swaadbhar Kitchen in Ameerpet / SR Nagar, Hyderabad. Homestyle breakfast, curry point, lunch, fast food and dinner, made fresh every day. Order on WhatsApp.">
+<meta name="theme-color" content="#FFF8ED">
+<meta property="og:title" content="Swaadbhar Kitchen · Fresh. Tasty. Everyday.">
+<meta property="og:description" content="Homestyle flavours, everyday favourites and food made fresh in Hyderabad.">
+<meta property="og:type" content="restaurant">
 <link rel="icon" href="logo.avif">
-<meta property="og:title" content="Swaadbhar Kitchen">
-<meta property="og:description" content="Fresh, tasty, everyday. Homestyle thalis and tiffins delivered hot.">
-<meta property="og:image" content="https://www.swaadbharkitchen.com/logo.avif">
+<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hind:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1800&q=70">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Swaadbhar Kitchen","servesCuisine":["Indian","Odia","Fast Food"],"priceRange":"₹","address":{"@type":"PostalAddress","addressLocality":"Ameerpet / SR Nagar","addressRegion":"Telangana","addressCountry":"IN","streetAddress":"Ameerpet, Hyderabad"},"url":"https://www.swaadbharkitchen.com"}
+</script>
 <style>
-  :root {
-    --kohl: #FFFFFF;
-    --kohl-2: #FFF6EA;
-    --kohl-3: #FFFFFF;
-    --ember: #E3261B;
-    --saffron: #FF8A1E;
-    --gold: #F5B21A;
-    --leaf: #5BB531;
-    --cream: #3A140D;
-    --gold-text: #B0650A;
-    --ash: #7A5A4E;
-    --line: rgba(58, 20, 13, .12);
-    --fire: linear-gradient(100deg, #FFD54A 0%, #F5B21A 35%, #FF8A1E 65%, #E3261B 100%);
-    --display: "Marcellus", Georgia, serif;
-    --body: "Hind", system-ui, sans-serif;
-    --deva: "Tiro Devanagari Hindi", serif;
-    --ease: cubic-bezier(.2, .8, .2, 1);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { font-family: var(--body); font-size: 18px; line-height: 1.65; color: var(--cream); background: var(--kohl); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-  a { color: inherit; }
-  img { display: block; max-width: 100%; }
-  :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 6px; }
-  .wrap { width: min(1160px, 100% - 48px); margin-inline: auto; }
-  .deva { font-family: var(--deva); }
+:root{
+  --red:#C6281E; --red-deep:#8E1612; --gold:#E2A72E; --green:#5F8F3D;
+  --char:#151310; --char-2:#211D19; --ivory:#FFF8ED; --beige:#F3E8D6; --text:#211D19;
+  --muted:#6B6158; --line:rgba(33,29,25,.10); --line-dark:rgba(255,248,237,.12);
+  --serif:"DM Serif Display",Georgia,serif; --sans:"Manrope",system-ui,-apple-system,sans-serif;
+  --r-lg:28px; --r-md:20px; --r-sm:14px;
+  --shadow:0 1px 2px rgba(33,29,25,.04),0 12px 32px -12px rgba(33,29,25,.18);
+  --ease:cubic-bezier(.22,.7,.2,1);
+  --wrap:min(1240px,100% - 40px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--text);background:var(--ivory);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:2.5px solid var(--gold);outline-offset:3px;border-radius:8px}
+.wrap{width:var(--wrap);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-  /* ---------- Buttons ---------- */
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font: 600 17px/1 var(--body); text-decoration: none; padding: 16px 28px; border-radius: 999px; border: 1.5px solid transparent; cursor: pointer; transition: transform .25s var(--ease), box-shadow .25s var(--ease), background-color .25s; }
-  .btn svg { width: 20px; height: 20px; flex: none; }
-  .btn-fire { background: var(--fire); color: #2A0A04; box-shadow: 0 8px 30px rgba(255, 120, 30, .28); }
-  .btn-fire:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(255, 120, 30, .42); }
-  .btn-ghost { border-color: rgba(58, 20, 13, .25); color: var(--cream); background: #fff; }
-  .btn-ghost:hover { border-color: var(--ember); color: var(--ember); }
+/* ---------- type ---------- */
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.01em}
+h2{font-size:clamp(38px,5.4vw,68px)}
+h3{font-size:clamp(24px,2.4vw,30px);line-height:1.12}
+.lede{font-size:clamp(17px,1.5vw,19px);color:var(--muted);max-width:36em}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--red);margin-bottom:18px}
+.eyebrow::before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px}
+.dark .eyebrow{color:var(--gold)}
+.sec{padding:clamp(80px,10vw,140px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:clamp(36px,5vw,64px);flex-wrap:wrap}
+.sec-head .lede{margin-top:16px}
 
-  /* ---------- Header ---------- */
-  .site-header { position: fixed; inset: 0 0 auto; z-index: 50; transition: background-color .35s, backdrop-filter .35s, border-color .35s; border-bottom: 1px solid transparent; }
-  .site-header.scrolled { box-shadow: 0 6px 30px rgba(90, 22, 14, .06); background: rgba(255, 255, 255, .86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--line); }
-  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; }
-  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-  .brand img { width: 56px; height: auto; }
-  .brand-text { font-family: var(--display); font-size: 21px; letter-spacing: .02em; }
-  .brand-text small { display: block; font-family: var(--body); font-size: 12px; letter-spacing: .3em; color: var(--ash); margin-top: -2px; }
-  .nav { display: flex; align-items: center; gap: 34px; font-weight: 500; font-size: 16px; }
-  .nav a:not(.btn) { text-decoration: none; color: var(--ash); transition: color .2s; position: relative; }
-  .nav a:not(.btn):hover { color: var(--cream); }
-  .nav a:not(.btn)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1.5px; background: var(--ember); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
-  .nav a:not(.btn):hover::after { transform: scaleX(1); }
-  .nav .btn { padding: 12px 22px; font-size: 15px; }
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;transition:transform .35s var(--ease),background-color .35s var(--ease),color .35s var(--ease),box-shadow .35s var(--ease);white-space:nowrap}
+.btn svg{width:19px;height:19px;flex:none}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 10px 24px -10px rgba(198,40,30,.6)}
+.btn-red:hover{background:var(--red-deep);transform:translateY(-2px)}
+.btn-ivory{background:var(--ivory);color:var(--char)}
+.btn-ivory:hover{background:#fff;transform:translateY(-2px)}
+.btn-line{border:1.5px solid currentColor}
+.btn-line:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.btn-dark{background:var(--char);color:var(--ivory)}
+.btn-dark:hover{background:#000;transform:translateY(-2px)}
+.link-arrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--red)}
+.link-arrow svg{width:18px;height:18px;transition:transform .35s var(--ease)}
+.link-arrow:hover svg{transform:translateX(4px)}
+.dark .link-arrow{color:var(--gold)}
 
-  /* ---------- Hero ---------- */
-  .hero { position: relative; min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 120px 0 80px; overflow: hidden; isolation: isolate; }
-  .hero::before { content: ""; position: absolute; inset: 0; z-index: -2;
-    background:
-      radial-gradient(60% 50% at 50% 40%, rgba(255, 170, 60, .22), transparent 70%),
-      radial-gradient(40% 35% at 50% 38%, rgba(227, 38, 27, .10), transparent 70%),
-      linear-gradient(#FFFFFF, #FFF6EA),
-      var(--kohl); }
-  .hero-logo-wrap { position: relative; width: min(440px, 78vw); margin: 0 auto; }
-  .hero-logo-wrap::before { content: ""; position: absolute; inset: 12%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 170, 60, .16), transparent 62%); filter: blur(30px); z-index: -1; }
-  .hero-logo { width: 100%; height: auto; display: block; image-rendering: auto; }
-  .hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 4.2vw, 52px); line-height: 1.15; margin-top: 8px; letter-spacing: .01em; }
-  .hero h1 .deva { display: block; font-size: .62em; color: var(--ember); margin-bottom: 8px; letter-spacing: 0; }
-  .hero p { max-width: 34em; margin: 18px auto 0; color: var(--ash); font-size: 19px; }
-  .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 36px; }
-  .hero-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin-top: 34px; font-size: 15px; color: var(--ash); }
-  .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
-  .hero-meta i { width: 7px; height: 7px; border-radius: 50%; background: var(--leaf); box-shadow: 0 0 10px var(--leaf); }
+/* ---------- header ---------- */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;transition:background-color .4s var(--ease),box-shadow .4s var(--ease),color .4s var(--ease);color:var(--ivory)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;transition:height .4s var(--ease)}
+.hdr.solid{background:rgba(255,248,237,.92);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 var(--line);color:var(--text)}
+.hdr.solid .wrap{height:68px}
+.brand{display:flex;flex-direction:column;line-height:1}
+.brand b{font-family:var(--serif);font-weight:400;font-size:28px;letter-spacing:-.01em}
+.brand small{font-size:10.5px;font-weight:800;letter-spacing:.42em;margin-top:4px;opacity:.75}
+.nav{display:flex;gap:30px;font-weight:600;font-size:15px}
+.nav a{position:relative;opacity:.85;transition:opacity .3s}
+.nav a:hover{opacity:1}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--gold);border-radius:2px;transform:scaleX(0);transition:transform .35s var(--ease)}
+.nav a:hover::after{transform:scaleX(1)}
+.hdr .btn{height:46px;padding:0 22px;font-size:15px}
 
-  /* embers */
-  .embers { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-  .embers span { position: absolute; bottom: -10px; width: 4px; height: 4px; border-radius: 50%; background: var(--saffron); box-shadow: 0 0 8px 2px rgba(255, 138, 30, .55); opacity: 0; }
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--ivory);overflow:hidden;background:var(--char)}
+.hero-media{position:absolute;inset:-6% 0 0;z-index:0;will-change:transform}
+.hero-media img{width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(21,19,16,.55) 0%,rgba(21,19,16,.15) 30%,rgba(21,19,16,.35) 55%,rgba(21,19,16,.92) 100%)}
+.hero-inner{position:relative;z-index:2;padding:160px 0 clamp(56px,8vw,96px);width:var(--wrap);margin-inline:auto;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:end}
+.hero h1{font-size:clamp(56px,10vw,148px);line-height:.92;letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero p{font-size:clamp(17px,1.6vw,21px);max-width:30em;margin-top:22px;color:rgba(255,248,237,.86)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero-meals{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:30px;font-size:14px;font-weight:600;color:rgba(255,248,237,.75)}
+.hero-meals span{display:inline-flex;align-items:center;gap:18px}
+.hero-meals span+span::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--gold)}
 
-  .scroll-cue { position: absolute; bottom: 28px; left: 50%; translate: -50% 0; width: 26px; height: 42px; border: 1.5px solid rgba(58, 20, 13, .3); border-radius: 14px; }
-  .scroll-cue::after { content: ""; position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--gold); }
+/* now card (time-based) */
+.now{background:rgba(255,248,237,.96);color:var(--text);border-radius:var(--r-lg);padding:26px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);max-width:380px;justify-self:end}
+.now-top{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;color:var(--muted)}
+.live{display:inline-flex;align-items:center;gap:8px;color:var(--green)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(95,143,61,.5);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(95,143,61,.45)}70%{box-shadow:0 0 0 10px rgba(95,143,61,0)}100%{box-shadow:0 0 0 0 rgba(95,143,61,0)}}
+.now h2{font-size:34px;margin:14px 0 8px}
+.now p{font-size:15px;color:var(--muted);margin:0}
+.now-items{display:flex;gap:10px;margin:18px 0 20px}
+.now-items img{width:64px;height:64px;border-radius:14px;object-fit:cover}
+.now .btn{width:100%;height:50px}
 
-  /* ---------- Marquee ---------- */
-  .marquee { border-block: 1px solid var(--line); background: var(--kohl-2); overflow: hidden; padding: 18px 0; }
-  .marquee-track { display: flex; width: max-content; gap: 0; }
-  .marquee-track span { display: inline-flex; align-items: center; gap: 28px; padding-right: 28px; font-family: var(--display); font-size: 22px; white-space: nowrap; color: var(--cream); }
-  .marquee-track span::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ember); }
-  .marquee-track .deva { color: var(--ember); font-size: 22px; }
+/* ---------- today cards ---------- */
+.today-row{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.tcard{position:relative;border-radius:var(--r-md);overflow:hidden;background:var(--char);color:var(--ivory);aspect-ratio:3/4.1;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.tcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.tcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(21,19,16,.9))}
+.tcard>div{position:relative;z-index:1;padding:22px}
+.tcard h3{font-size:26px}
+.tcard p{font-size:14px;color:rgba(255,248,237,.78);margin:6px 0 14px}
+.tcard .when{position:absolute;top:16px;left:16px;z-index:1;font-size:12px;font-weight:700;background:rgba(255,248,237,.94);color:var(--text);padding:6px 11px;border-radius:999px}
+.tcard .go{font-size:14px;font-weight:700;color:var(--gold);display:inline-flex;gap:6px;align-items:center}
+.tcard:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.tcard:hover img{transform:scale(1.03)}
+.tcard.is-now{outline:3px solid var(--gold);outline-offset:3px}
+.tcard.is-now .when{background:var(--gold)}
 
-  /* ---------- Sections ---------- */
-  section { padding: 120px 0; position: relative; }
-  .head { max-width: 680px; margin-bottom: 56px; }
-  .head.center { margin-inline: auto; text-align: center; }
-  .kicker { font-family: var(--deva); color: var(--ember); font-size: 22px; display: block; margin-bottom: 6px; }
-  h2 { font-family: var(--display); font-weight: 400; font-size: clamp(36px, 4.6vw, 58px); line-height: 1.08; letter-spacing: .005em; }
-  .head p { margin-top: 18px; color: var(--ash); font-size: 19px; }
+/* ---------- breakfast editorial ---------- */
+.bf-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(150px,auto);gap:18px}
+.dish{position:relative;border-radius:var(--r-md);overflow:hidden;background:var(--beige);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.dish:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.dish .ph{overflow:hidden;height:100%}
+.dish img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.dish:hover img{transform:scale(1.03)}
+.dish .cap{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(255,248,237,.96);border-radius:var(--r-sm);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dish .cap b{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.1}
+.dish .cap small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.price{font-weight:800;font-size:17px;color:var(--red);white-space:nowrap}
+.d1{grid-column:span 7;grid-row:span 3}
+.d2{grid-column:span 5;grid-row:span 2}
+.d3{grid-column:span 5;grid-row:span 1;display:grid!important;grid-template-columns:42% 1fr;background:var(--char);color:var(--ivory)}
+.d3 .cap,.d6 .cap{position:static;background:none;flex-direction:column;align-items:flex-start;justify-content:center;padding:20px}
+.d3 .cap small{color:rgba(255,248,237,.7)}
+.d3 .price{color:var(--gold)}
+.d4,.d5{grid-column:span 4;grid-row:span 2}
+.d6{grid-column:span 4;grid-row:span 2;display:flex!important;flex-direction:column;background:var(--red);color:#fff;padding:28px;justify-content:space-between}
+.d6 h3{font-size:32px}
+.d6 p{color:rgba(255,255,255,.85);font-size:15px;margin-top:10px}
+.d6 .btn{align-self:flex-start;margin-top:22px}
 
-  /* ---------- Promise ---------- */
-  .promise-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line); }
-  .promise { padding: 40px 36px 8px 0; }
-  .promise + .promise { padding-left: 36px; border-left: 1px solid var(--line); }
-  .promise svg { width: 44px; height: 44px; margin-bottom: 22px; }
-  .promise h3 { font-family: var(--display); font-weight: 400; font-size: 26px; }
-  .promise p { color: var(--ash); margin-top: 10px; }
+/* ---------- curry point ---------- */
+.curry{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,90px);align-items:center}
+.curry-media{position:relative;aspect-ratio:4/4.6}
+.curry-media .m1{position:absolute;inset:0 18% 14% 0;border-radius:var(--r-lg);overflow:hidden}
+.curry-media .m2{position:absolute;right:0;bottom:0;width:48%;aspect-ratio:1;border-radius:var(--r-lg);overflow:hidden;border:8px solid var(--ivory);box-shadow:var(--shadow)}
+.curry-media img{width:100%;height:100%;object-fit:cover}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 34px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--beige);font-weight:600;font-size:15px}
+.chip svg{width:17px;height:17px;color:var(--green)}
+.curry-list{border-top:1px solid var(--line);margin-bottom:34px}
+.curry-list li{list-style:none;display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--line);font-weight:600}
+.curry-list li span:last-child{color:var(--red);font-weight:800}
 
-  /* ---------- Thali feature ---------- */
-  .feature { background: var(--kohl-2); }
-  .feature .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
-  .thali { position: relative; aspect-ratio: 1; width: min(100%, 500px); margin-inline: auto; border-radius: 50%;
-    background: radial-gradient(circle at 35% 28%, #F4F6F7 0%, #C9CFD3 42%, #7F878D 100%);
-    box-shadow: inset 0 0 0 14px #B3BABF, inset 0 0 0 16px #E2E6E8, 0 30px 60px rgba(90, 40, 20, .22), 0 0 120px rgba(255, 150, 40, .18); }
-  .katori { position: absolute; border-radius: 50%; display: grid; place-items: center; text-align: center;
-    background: radial-gradient(circle at 40% 35%, #FBFCFC, #B8C0C5 70%, #8E979D); box-shadow: 0 8px 18px rgba(0, 0, 0, .35); transition: transform .4s var(--ease); }
-  .katori span { display: grid; place-items: center; width: 78%; aspect-ratio: 1; border-radius: 50%; font: 600 clamp(11px, 1.3vw, 15px)/1.15 var(--body); color: #fff; padding: 6px; }
-  .thali:hover .katori { transform: translateY(-3px); }
-  .k1 { width: 30%; aspect-ratio: 1; top: 10%; left: 18%; } .k1 span { background: radial-gradient(circle at 40% 35%, #F3C24A, #D48A0C); color: #3A2400; }
-  .k2 { width: 30%; aspect-ratio: 1; top: 8%; right: 16%; } .k2 span { background: radial-gradient(circle at 40% 35%, #8A4A2B, #5B2B17); }
-  .k3 { width: 28%; aspect-ratio: 1; top: 40%; right: 8%; } .k3 span { background: radial-gradient(circle at 40% 35%, #4F8A3A, #2E5E22); }
-  .k4 { width: 24%; aspect-ratio: 1; bottom: 12%; right: 26%; } .k4 span { background: radial-gradient(circle at 40% 35%, #FFFFFF, #E4E2DA); color: #3A3A3A; }
-  .rice { position: absolute; width: 36%; aspect-ratio: 1.15; left: 12%; bottom: 14%; border-radius: 50%; background: radial-gradient(circle at 45% 40%, #FFFFFF, #ECE9DF 70%); display: grid; place-items: center; font: 600 clamp(12px, 1.4vw, 16px) var(--body); color: #6B6355; }
-  .roti { position: absolute; width: 24%; aspect-ratio: 1; top: 37%; left: 37%; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #E9C78F, #C99A55 75%); display: grid; place-items: center; font: 600 clamp(12px, 1.4vw, 16px) var(--body); color: #5B3A12; box-shadow: 10px 6px 0 -2px #D7B073; }
-  .steam { position: absolute; top: -18%; left: 22%; width: 22%; height: 30%; pointer-events: none; }
-  .steam path { fill: none; stroke: rgba(176, 101, 10, .35); stroke-width: 3; stroke-linecap: round; }
-  .feature-list { list-style: none; margin-top: 32px; border-top: 1px solid var(--line); }
-  .feature-list li { display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
-  .feature-list li span:last-child { color: var(--ash); }
-  .price-big { display: flex; align-items: baseline; gap: 14px; margin-top: 32px; }
-  .price-big strong { font-family: var(--display); font-weight: 400; font-size: 64px; line-height: 1; background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .price-big span { color: var(--ash); }
-  .feature .btn { margin-top: 32px; }
+/* ---------- fast food (dark) ---------- */
+.dark{background:var(--char);color:var(--ivory)}
+.dark .lede{color:rgba(255,248,237,.7)}
+.ff-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto;gap:18px}
+.ff{position:relative;border-radius:var(--r-md);overflow:hidden;min-height:260px;display:flex;align-items:flex-end;transition:transform .45s var(--ease)}
+.ff:hover{transform:translateY(-5px)}
+.ff img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.ff:hover img{transform:scale(1.03)}
+.ff::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.85))}
+.ff>div{position:relative;z-index:1;padding:22px;width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.ff h3{font-size:28px}
+.ff small{display:block;color:rgba(255,248,237,.7);font-size:14px;margin-top:4px}
+.ff .price{color:var(--gold);font-size:18px}
+.ff.big{grid-row:span 2;min-height:540px}
+.ff.big h3{font-size:44px}
+.ticker{overflow:hidden;border-block:1px solid var(--line-dark);margin-top:clamp(48px,6vw,80px);padding:20px 0}
+.ticker-track{display:flex;width:max-content;animation:tick 38s linear infinite}
+.ticker span{font-family:var(--serif);font-size:clamp(26px,3vw,40px);padding-right:44px;white-space:nowrap;display:inline-flex;align-items:center;gap:44px;color:rgba(255,248,237,.9)}
+.ticker span::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--gold)}
+@keyframes tick{to{transform:translateX(-50%)}}
 
-  /* ---------- Menu ---------- */
-  .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
-  .tab { font: 500 16px var(--body); color: var(--ash); background: transparent; border: 1px solid var(--line); padding: 10px 20px; border-radius: 999px; cursor: pointer; transition: all .25s var(--ease); }
-  .tab:hover { color: var(--cream); border-color: rgba(58, 20, 13, .3); }
-  .tab[aria-selected="true"] { background: var(--ember); color: #fff; border-color: var(--ember); }
-  .menu-panel { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 64px; }
-  .menu-panel[hidden] { display: none; }
-  .menu-panel.show .dish { animation: rise .5s var(--ease) both; }
-  .menu-panel.show .dish:nth-child(2) { animation-delay: .04s } .menu-panel.show .dish:nth-child(3) { animation-delay: .08s }
-  .menu-panel.show .dish:nth-child(4) { animation-delay: .12s } .menu-panel.show .dish:nth-child(5) { animation-delay: .16s }
-  .menu-panel.show .dish:nth-child(6) { animation-delay: .2s }
-  .dish { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 4px 16px; padding: 22px 0; border-bottom: 1px solid var(--line); }
-  .dish-name { font-family: var(--display); font-size: 23px; display: flex; align-items: center; gap: 12px; }
-  .dish-name::after { content: ""; flex: 1; min-width: 20px; border-bottom: 1px dotted rgba(58, 20, 13, .25); transform: translateY(-5px); }
-  .dish-price { font-family: var(--display); font-size: 23px; color: var(--ember); }
-  .dish-desc { grid-column: 1 / -1; color: var(--ash); font-size: 16px; }
-  .tag { font: 600 12px var(--body); color: #3A1A00; background: var(--gold); border-radius: 999px; padding: 2px 9px; letter-spacing: .02em; }
-  .veg { flex: none; width: 15px; height: 15px; border: 1.5px solid var(--leaf); border-radius: 3px; display: grid; place-items: center; }
-  .veg::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--leaf); }
-  .menu-note { margin-top: 32px; color: var(--ash); font-size: 15px; }
+/* ---------- menu (filterable) ---------- */
+.menu-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:34px;position:sticky;top:68px;z-index:5;background:var(--ivory);padding-top:12px}
+.menu-tabs::-webkit-scrollbar{display:none}
+.mtab{flex:none;height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);font-weight:700;font-size:15px;color:var(--muted);transition:all .3s var(--ease)}
+.mtab:hover{color:var(--text);border-color:rgba(33,29,25,.3)}
+.mtab[aria-selected=true]{background:var(--char);border-color:var(--char);color:var(--ivory)}
+.mtab .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-left:8px;vertical-align:middle}
+.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
+.mi{display:grid;grid-template-columns:72px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.mi img{width:72px;height:72px;border-radius:16px;object-fit:cover;background:var(--beige)}
+.mi b{font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px}
+.mi small{display:block;color:var(--muted);font-size:14px;line-height:1.45;margin-top:2px}
+.mi .price{font-size:17px}
+.veg,.nonveg{width:14px;height:14px;border:1.5px solid var(--green);border-radius:3px;display:inline-grid;place-items:center;flex:none}
+.veg::after,.nonveg::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--green)}
+.nonveg{border-color:var(--red-deep)}.nonveg::after{background:var(--red-deep)}
+.menu-note{margin-top:26px;font-size:14px;color:var(--muted)}
+.mpanel[hidden]{display:none}
+.mpanel.show .mi{animation:rise .45s var(--ease) both}
+.mpanel.show .mi:nth-child(2){animation-delay:.03s}.mpanel.show .mi:nth-child(3){animation-delay:.06s}.mpanel.show .mi:nth-child(4){animation-delay:.09s}.mpanel.show .mi:nth-child(5){animation-delay:.12s}.mpanel.show .mi:nth-child(6){animation-delay:.15s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
-  /* ---------- Tiffin ---------- */
-  .tiffin { background: radial-gradient(70% 80% at 85% 10%, rgba(255, 170, 60, .18), transparent 60%), var(--kohl-2); }
-  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .plan { position: relative; border: 1px solid var(--line); border-radius: 22px; padding: 36px 32px 32px; background: #fff; box-shadow: 0 10px 40px rgba(90, 40, 20, .06); transition: transform .35s var(--ease), border-color .35s; }
-  .plan:hover { transform: translateY(-4px); border-color: rgba(227, 38, 27, .35); box-shadow: 0 18px 50px rgba(90, 40, 20, .1); }
-  .plan.featured { border-color: transparent; background: linear-gradient(var(--kohl-3), var(--kohl-3)) padding-box, var(--fire) border-box; border: 1.5px solid transparent; }
-  .plan .badge { position: absolute; top: -13px; left: 32px; font: 600 13px var(--body); background: var(--fire); color: #2A0A04; padding: 4px 14px; border-radius: 999px; }
-  .plan h3 { font-family: var(--display); font-weight: 400; font-size: 26px; }
-  .plan .amount { font-family: var(--display); font-size: 52px; line-height: 1; margin-top: 20px; }
-  .plan .per { color: var(--ash); font-size: 16px; margin-top: 8px; }
-  .plan ul { list-style: none; margin: 26px 0 30px; }
-  .plan li { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; font-size: 16px; }
-  .plan li svg { width: 18px; height: 18px; flex: none; margin-top: 4px; color: var(--leaf); }
-  .plan .btn { width: 100%; }
+/* ---------- lunch & dinner ---------- */
+.ld{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,5vw,72px);align-items:start}
+.ld-sticky{position:sticky;top:110px}
+.combos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.combo{background:#fff;border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow);transition:transform .45s var(--ease)}
+.combo:hover{transform:translateY(-5px)}
+.combo .ph{aspect-ratio:4/3;overflow:hidden}
+.combo img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.combo:hover img{transform:scale(1.03)}
+.combo>div:last-child{padding:18px 20px 20px}
+.combo h3{font-size:23px}
+.combo p{font-size:14px;color:var(--muted);margin:6px 0 12px}
+.combo .row{display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--beige)}
+.builder{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 32px}
+.builder span{padding:9px 15px;border-radius:999px;border:1.5px solid var(--line);font-weight:600;font-size:15px;background:#fff}
 
-  /* ---------- Steps ---------- */
-  .steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; counter-reset: s; position: relative; }
-  .steps::before { content: ""; position: absolute; top: 31px; left: 32px; right: calc(33.33% - 32px); height: 1px; background: linear-gradient(90deg, var(--gold), var(--ember)); opacity: .5; }
-  .steps li { counter-increment: s; position: relative; }
-  .steps li::before { content: counter(s); position: relative; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #fff; border: 1.5px solid var(--ember); font-family: var(--display); font-size: 26px; color: var(--ember); margin-bottom: 26px; }
-  .steps h3 { font-family: var(--display); font-weight: 400; font-size: 25px; }
-  .steps p { color: var(--ash); margin-top: 8px; }
+/* ---------- party ---------- */
+.party{border-radius:var(--r-lg);overflow:hidden;display:grid;grid-template-columns:1fr 1fr;background:var(--beige)}
+.party-media{position:relative;min-height:560px}
+.party-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.party-body{padding:clamp(32px,5vw,64px)}
+.party-body h2{font-size:clamp(36px,4.4vw,56px)}
+.occasions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:28px 0}
+.occasions li{list-style:none;display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;background:var(--ivory);padding:12px 14px;border-radius:var(--r-sm)}
+.occasions svg{width:18px;height:18px;color:var(--red);flex:none}
+.pform{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pform label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--muted)}
+.pform input,.pform select{height:50px;border-radius:12px;border:1.5px solid var(--line);background:#fff;padding:0 14px;font:500 16px var(--sans);color:var(--text);transition:border-color .25s}
+.pform input:focus,.pform select:focus{outline:none;border-color:var(--red)}
+.pform .full{grid-column:1/-1}
+.pform .btn{height:56px;margin-top:6px}
+.pnote{font-size:13px;color:var(--muted);margin-top:12px}
 
-  /* ---------- CTA / Contact ---------- */
-  .contact .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 72px; align-items: start; }
-  .cta-card { border-radius: 28px; padding: 56px; background: radial-gradient(90% 120% at 0% 0%, rgba(255, 190, 80, .30), transparent 60%), radial-gradient(90% 120% at 100% 100%, rgba(227, 38, 27, .12), transparent 60%), #FFF6EA; border: 1px solid var(--line); }
-  .cta-card h2 { font-size: clamp(34px, 4vw, 50px); }
-  .cta-card p { color: var(--ash); margin-top: 16px; font-size: 19px; }
-  .cta-card .btn { margin-top: 32px; }
-  .info { list-style: none; }
-  .info li { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--line); }
-  .info li:first-child { border-top: 1px solid var(--line); }
-  .info b { font-weight: 600; color: var(--gold-text); }
-  .info a { text-underline-offset: 4px; text-decoration-color: rgba(58, 20, 13, .3); }
-  .info a:hover { text-decoration-color: var(--ember); }
+/* ---------- why ---------- */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.why div{padding:30px 26px;border-radius:var(--r-md);background:#fff;border:1px solid var(--line);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.why div:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.why svg{width:30px;height:30px;color:var(--red);margin-bottom:22px}
+.why h3{font-size:24px}
+.why p{font-size:15px;color:var(--muted);margin-top:8px}
 
-  /* ---------- Footer ---------- */
-  footer { border-top: 1px solid var(--line); padding: 56px 0 40px; color: var(--ash); font-size: 15px; }
-  footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
-  footer .brand img { width: 72px; height: auto; }
-  footer nav { display: flex; gap: 26px; }
-  footer nav a { text-decoration: none; } footer nav a:hover { color: var(--cream); }
+/* ---------- reviews ---------- */
+.rv-wrap{position:relative}
+.rv{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px 10px}
+.rv::-webkit-scrollbar{display:none}
+.rcard{scroll-snap-align:start;flex:0 0 min(420px,86%);background:var(--char-2);color:var(--ivory);border-radius:var(--r-md);padding:30px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.rcard q{font-family:var(--serif);font-size:24px;line-height:1.3;quotes:"“" "”"}
+.rcard footer{display:flex;align-items:center;gap:12px;font-size:14px}
+.rcard .av{width:42px;height:42px;border-radius:50%;background:var(--gold);color:var(--char);display:grid;place-items:center;font-weight:800}
+.rcard footer b{display:block;font-size:15px}
+.rcard footer small{color:rgba(255,248,237,.6)}
+.sample{font-size:11px;font-weight:700;letter-spacing:.04em;padding:4px 9px;border-radius:999px;border:1px solid var(--line-dark);color:rgba(255,248,237,.55);align-self:flex-start}
+.rv-ctrl{display:flex;gap:10px}
+.rv-ctrl button{width:50px;height:50px;border-radius:50%;border:1.5px solid rgba(255,248,237,.25);display:grid;place-items:center;transition:background-color .3s,border-color .3s}
+.rv-ctrl button:hover{background:rgba(255,248,237,.08);border-color:var(--gold)}
+.rv-ctrl svg{width:20px;height:20px}
 
-  /* ---------- Floating WhatsApp ---------- */
-  .wa-float { position: fixed; right: 22px; bottom: 22px; z-index: 60; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: #25D366; color: #fff; box-shadow: 0 10px 30px rgba(37, 211, 102, .35); transition: transform .25s var(--ease); }
-  .wa-float:hover { transform: scale(1.08); }
-  .wa-float svg { width: 30px; height: 30px; }
-  .wa-float::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #25D366; opacity: 0; }
+/* ---------- gallery ---------- */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px}
+.gal a{position:relative;border-radius:var(--r-sm);overflow:hidden;background:var(--beige)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.gal a:hover img{transform:scale(1.03)}
+.gal a:nth-child(1){grid-row:span 2;grid-column:span 2}
+.gal a:nth-child(6){grid-column:span 2}
 
-  /* ---------- Motion ---------- */
-  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-logo-wrap { animation: logoIn 1.4s var(--ease) both; }
-    .hero-logo-wrap::before { animation: glow 4.5s ease-in-out 1.4s infinite; }
-    .hero h1, .hero p, .hero-actions, .hero-meta { animation: rise .9s var(--ease) both; }
-    .hero h1 { animation-delay: .55s } .hero p { animation-delay: .7s } .hero-actions { animation-delay: .85s } .hero-meta { animation-delay: 1s }
-    .embers span { animation: ember linear infinite; }
-    .scroll-cue::after { animation: cue 2s var(--ease) infinite; }
-    .marquee-track { animation: marquee 40s linear infinite; }
-    .marquee:hover .marquee-track { animation-play-state: paused; }
-    .steam path { stroke-dasharray: 60 140; animation: steam 3.2s ease-in-out infinite; }
-    .steam path:nth-child(2) { animation-delay: .9s } .steam path:nth-child(3) { animation-delay: 1.8s }
-    .wa-float::before { animation: ping 2.6s var(--ease) 3s infinite; }
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
-    .reveal.in { opacity: 1; transform: none; }
-    .reveal-d1 { transition-delay: .1s } .reveal-d2 { transition-delay: .2s }
-    @keyframes logoIn { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
-    @keyframes glow { 0%, 100% { opacity: .6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.04); } }
-    @keyframes ember { 0% { opacity: 0; transform: translate(0, 0) scale(1); } 10% { opacity: .9; } 100% { opacity: 0; transform: translate(var(--dx, 20px), -85vh) scale(.3); } }
-    @keyframes cue { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
-    @keyframes marquee { to { transform: translateX(-50%); } }
-    @keyframes steam { 0% { stroke-dashoffset: 200; opacity: 0; } 30% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
-    @keyframes ping { 0% { opacity: .7; transform: scale(1); } 100% { opacity: 0; transform: scale(1.6); } }
-  }
+/* ---------- location ---------- */
+.loc{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px}
+.loc-card{background:var(--char);color:var(--ivory);border-radius:var(--r-lg);padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.loc-card h2{font-size:clamp(36px,4vw,52px)}
+.loc-meta{display:grid;gap:14px;margin-top:24px;font-size:16px}
+.loc-meta div{display:flex;gap:14px;align-items:flex-start;color:rgba(255,248,237,.85)}
+.loc-meta svg{width:20px;height:20px;color:var(--gold);flex:none;margin-top:3px}
+.loc-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.loc-actions .btn{height:52px;padding:0 12px}
+.map{border-radius:var(--r-lg);overflow:hidden;min-height:440px;background:var(--beige)}
+.map iframe{width:100%;height:100%;min-height:440px;border:0;filter:saturate(.85)}
 
-  /* ---------- Responsive ---------- */
-  @media (max-width: 960px) {
-    .nav a:not(.btn) { display: none; }
-    .feature .wrap, .contact .wrap { grid-template-columns: 1fr; gap: 56px; }
-    .menu-panel { grid-template-columns: 1fr; }
-    .plans { grid-template-columns: 1fr; max-width: 480px; }
-    .promise-grid { grid-template-columns: 1fr; }
-    .promise, .promise + .promise { padding: 32px 0 8px; border-left: 0; }
-    .promise + .promise { border-top: 1px solid var(--line); }
-    .steps { grid-template-columns: 1fr; gap: 40px; }
-    .steps::before { display: none; }
-  }
-  @media (max-width: 560px) {
-    body { font-size: 17px; }
-    section { padding: 88px 0; }
-    .brand-text { display: none; }
-    .cta-card { padding: 36px 26px; }
-    .info li { grid-template-columns: 1fr; gap: 2px; }
-    .dish-name, .dish-price { font-size: 20px; }
-    footer .wrap { flex-direction: column; align-items: flex-start; }
-  }
+/* ---------- footer ---------- */
+.ftr{background:var(--char);color:rgba(255,248,237,.72);padding:80px 0 40px;font-size:15px}
+.ftr-top{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:40px;padding-bottom:56px;border-bottom:1px solid var(--line-dark)}
+.ftr .brand{color:var(--ivory)}
+.ftr p{margin-top:16px;max-width:26em}
+.ftr h4{font-size:13px;font-weight:800;color:var(--gold);margin-bottom:16px;letter-spacing:.06em}
+.ftr ul{list-style:none;display:grid;gap:10px}
+.ftr a:hover{color:var(--ivory)}
+.ftr-bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:28px;font-size:13px}
+.ftr-bot span:last-child{color:var(--red)}
+
+/* ---------- mobile bottom nav ---------- */
+.bnav{display:none}
+
+/* ---------- reveal ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .rv-in{opacity:0;transform:translateY(18px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+  .rv-in.in{opacity:1;transform:none}
+  .d-1{transition-delay:.06s}.d-2{transition-delay:.12s}.d-3{transition-delay:.18s}.d-4{transition-delay:.24s}
+  .hero h1,.hero p,.hero-ctas,.hero-meals,.now{animation:rise .7s var(--ease) both}
+  .hero p{animation-delay:.08s}.hero-ctas{animation-delay:.16s}.hero-meals{animation-delay:.22s}.now{animation-delay:.3s}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .nav{display:none}
+  .today-row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(240px,62%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:calc((100vw - 100%)/-2);padding-right:20px}
+  .today-row::-webkit-scrollbar{display:none}
+  .tcard{scroll-snap-align:start}
+  .why{grid-template-columns:1fr 1fr}
+  .ftr-top{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  body{padding-bottom:84px}
+  .hero-inner{grid-template-columns:1fr;padding-top:130px}
+  .now{justify-self:stretch;max-width:none}
+  .bf-grid{grid-template-columns:1fr 1fr;grid-auto-rows:auto}
+  .d1{grid-column:1/-1;grid-row:auto;aspect-ratio:4/3.4}
+  .d2,.d4,.d5{grid-column:span 1;grid-row:auto}
+  .d5{grid-column:1/-1}.d5 .ph{aspect-ratio:16/9!important}
+  .d2,.d4,.d5{aspect-ratio:auto;display:flex!important;flex-direction:column}
+  .d2 .ph,.d4 .ph,.d5 .ph{aspect-ratio:1;height:auto}
+  .d2 .cap,.d4 .cap,.d5 .cap{position:static;flex-direction:column;align-items:flex-start;gap:4px;padding:12px 14px 14px;background:none}
+  .d2 .cap b,.d4 .cap b,.d5 .cap b{font-size:18px}
+  .d3{grid-column:1/-1;grid-row:auto;min-height:150px}
+  .d6{grid-column:1/-1;grid-row:auto}
+  .curry,.ld,.party,.loc{grid-template-columns:1fr}
+  .ld-sticky{position:static}
+  .ff-grid{grid-template-columns:1fr 1fr}
+  .ff.big{grid-column:1/-1;grid-row:auto;min-height:380px}
+  .ff{min-height:220px}
+  .menu-grid{grid-template-columns:1fr}
+  .menu-tabs{top:68px;margin-inline:-20px;padding-inline:20px}
+  .party-media{min-height:280px}
+  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:160px}
+  .gal a:nth-child(6){grid-column:1/-1}
+  .map,.map iframe{min-height:320px}
+  .hdr .wrap{height:68px}
+  .bnav{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,248,237,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+  .bnav a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--muted);padding:4px 0}
+  .bnav svg{width:22px;height:22px}
+  .bnav a.order{color:#fff}
+  .bnav a.order i{width:58px;height:58px;margin-top:-26px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 10px 22px -8px rgba(198,40,30,.7);border:4px solid var(--ivory)}
+  .bnav a.order span{color:var(--red)}
+  .bnav a.order svg{width:24px;height:24px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .hero h1{font-size:clamp(52px,15vw,72px)}
+  .hero-ctas .btn{flex:1 1 100%}
+  .hdr .btn{height:42px;padding:0 16px;font-size:14px}
+  .brand b{font-size:24px}
+  .ff-grid{grid-template-columns:1fr}
+  .combos{grid-template-columns:1fr}
+  .occasions,.pform{grid-template-columns:1fr}
+  .why{grid-template-columns:1fr}
+  .loc-actions{grid-template-columns:1fr}
+  .ftr-top{grid-template-columns:1fr}
+  .mi{grid-template-columns:60px 1fr auto;gap:12px}
+  .mi img{width:60px;height:60px}
+}
 </style>
 </head>
 <body>
 
-<header class="site-header" id="header">
+<!-- ===== Header ===== -->
+<header class="hdr" id="hdr">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Swaadbhar Kitchen home">
-      <img src="logo.avif" alt="" width="56" height="52">
-      <span class="brand-text">Swaadbhar<small>KITCHEN</small></span>
-    </a>
+    <a class="brand" href="#home" aria-label="Swaadbhar Kitchen home"><b>Swaadbhar</b><small>KITCHEN</small></a>
     <nav class="nav" aria-label="Main">
+      <a href="#home">Home</a>
       <a href="#menu">Menu</a>
-      <a href="#thali">Today's thali</a>
-      <a href="#tiffin">Tiffin plans</a>
-      <a href="#contact">Contact</a>
-      <a class="btn btn-fire" href="https://wa.me/910000000000?text=Hi%20Swaadbhar%20Kitchen%2C%20I%27d%20like%20to%20order" target="_blank" rel="noopener">Order now</a>
+      <a href="#today">Today’s Specials</a>
+      <a href="#party">Party Orders</a>
+      <a href="#why">About</a>
+      <a href="#visit">Contact</a>
     </nav>
+    <a class="btn btn-red" data-wa="Hi Swaadbhar Kitchen! I'd like to place an order." href="#">Order Now</a>
   </div>
 </header>
 
-<main id="top">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="embers" aria-hidden="true"></div>
-    <div class="wrap">
-      <div class="hero-logo-wrap">
-        <img class="hero-logo" src="logo.avif" alt="Swaadbhar Kitchen logo: a steaming red handi held in a golden hand, with the words Fresh, tasty, everyday" width="640" height="594">
-      </div>
-      <h1 id="hero-title"><span class="deva" lang="hi">घर का स्वाद, हर रोज़</span>Homestyle Indian food, cooked fresh every morning</h1>
-      <p>Thalis, curries and tiffins made in small batches with the masalas we grew up on. Packed hot and at your door within the hour.</p>
-      <div class="hero-actions">
-        <a class="btn btn-fire" href="https://wa.me/910000000000?text=Hi%20Swaadbhar%20Kitchen%2C%20I%27d%20like%20to%20order" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
-          Order on WhatsApp
-        </a>
-        <a class="btn btn-ghost" href="#menu">Explore the menu</a>
-      </div>
-      <div class="hero-meta">
-        <span><i></i>Taking orders now</span>
-        <span>Lunch 12–3 pm</span>
-        <span>Dinner 7–10 pm</span>
-      </div>
-    </div>
-    <a class="scroll-cue" href="#promise" aria-label="Scroll to learn more"></a>
-  </section>
+<main id="home">
 
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Dal tadka</span><span class="deva">दाल मखनी</span><span>Paneer butter masala</span><span class="deva">राजमा चावल</span><span>Aloo paratha</span><span class="deva">छोले भटूरे</span><span>Jeera rice</span><span class="deva">गाजर का हलवा</span><span>Masala chaas</span>
-      <span>Dal tadka</span><span class="deva">दाल मखनी</span><span>Paneer butter masala</span><span class="deva">राजमा चावल</span><span>Aloo paratha</span><span class="deva">छोले भटूरे</span><span>Jeera rice</span><span class="deva">गाजर का हलवा</span><span>Masala chaas</span>
+<!-- ===== Hero ===== -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-media" id="heroMedia">
+    <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1800&q=70"
+         srcset="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=65 800w, https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1800&q=70 1800w"
+         sizes="100vw" alt="A bowl of rich, freshly cooked curry" fetchpriority="high">
+  </div>
+  <div class="hero-inner">
+    <div>
+      <h1 id="hero-title">Fresh. Tasty. <em>Everyday.</em></h1>
+      <p>Homestyle flavours, everyday favourites and food made fresh in Hyderabad.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-ivory" href="#menu">View Today’s Menu
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-line" data-wa="Hi Swaadbhar Kitchen! I'd like to place an order." href="#">Order Now</a>
+      </div>
+      <div class="hero-meals" aria-label="Meals served"><span>Breakfast</span><span>Lunch</span><span>Fast Food</span><span>Dinner</span></div>
+    </div>
+
+    <aside class="now" id="now" aria-live="polite">
+      <div class="now-top"><span class="live"><i></i><span id="nowStatus">Open now</span></span><span id="nowTime"></span></div>
+      <h2 id="nowTitle">What’s cooking for lunch?</h2>
+      <p id="nowText">Rice, dal, sabzi and today’s curries, packed hot.</p>
+      <div class="now-items" id="nowImgs"></div>
+      <a class="btn btn-red" id="nowCta" href="#menu">See the lunch menu</a>
+    </aside>
+  </div>
+</section>
+
+<!-- ===== Today at Swaadbhar ===== -->
+<section class="sec" id="today" aria-labelledby="today-title">
+  <div class="wrap">
+    <div class="sec-head rv-in">
+      <div>
+        <span class="eyebrow">Today at Swaadbhar</span>
+        <h2 id="today-title">Something fresh,<br>all day long.</h2>
+      </div>
+      <p class="lede">Five kitchens in one. Pick what you’re in the mood for; the highlighted card is what’s serving right now.</p>
+    </div>
+    <div class="today-row" id="todayRow">
+      <a class="tcard rv-in" href="#menu" data-cat="breakfast"><span class="when">7 – 11 am</span>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1789990642036-e10c2df4fc81?auto=format&fit=crop&w=700&q=65" alt="Poori with spicy potato curry">
+        <div><h3>Breakfast</h3><p>Dahibara aloodam, puri, chakuli and more.</p><span class="go">See breakfast →</span></div></a>
+      <a class="tcard rv-in d-1" href="#curry" data-cat="curry"><span class="when">11 am – 10 pm</span>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1772730064951-89b427965dbc?auto=format&fit=crop&w=700&q=65" alt="Creamy curry with mint">
+        <div><h3>Curry Point</h3><p>Daily curries by the bowl, from ₹60.</p><span class="go">Today’s curries →</span></div></a>
+      <a class="tcard rv-in d-2" href="#lunch" data-cat="lunch"><span class="when">12 – 4 pm</span>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1788603092417-a01e665e0ab2?auto=format&fit=crop&w=700&q=65" alt="Basmati rice and dal">
+        <div><h3>Lunch</h3><p>Rice, roti, dal and sabzi meals.</p><span class="go">Lunch meals →</span></div></a>
+      <a class="tcard rv-in d-3" href="#fastfood" data-cat="fastfood"><span class="when">4 – 11 pm</span>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=700&q=65" alt="Stir-fried noodles with vegetables">
+        <div><h3>Fast Food</h3><p>Fried rice, noodles, rolls, starters.</p><span class="go">Fast food →</span></div></a>
+      <a class="tcard rv-in d-4" href="#lunch" data-cat="dinner"><span class="when">7 – 11 pm</span>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1772730064970-a7b2735c93b9?auto=format&fit=crop&w=700&q=65" alt="Chicken curry with naan">
+        <div><h3>Dinner</h3><p>Paneer, chicken, fish and rotis.</p><span class="go">Dinner menu →</span></div></a>
     </div>
   </div>
+</section>
 
-  <section id="promise" aria-labelledby="promise-title">
-    <div class="wrap">
-      <div class="head reveal">
-        <span class="kicker" lang="hi">हमारा वादा</span>
-        <h2 id="promise-title">Food that tastes like someone at home made it</h2>
+<!-- ===== Special Breakfast ===== -->
+<section class="sec" style="padding-top:0" aria-labelledby="bf-title">
+  <div class="wrap">
+    <div class="sec-head rv-in">
+      <div>
+        <span class="eyebrow">Swaadbhar special breakfast</span>
+        <h2 id="bf-title">Mornings the<br>way home does them.</h2>
       </div>
-      <div class="promise-grid">
-        <div class="promise reveal">
-          <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6c4 6-6 8-2 14" stroke="#FF8A1E"/><path d="M31 10c3 4-4 6-1 10" stroke="#F5B21A"/><path d="M8 24h32c0 9-7 16-16 16S8 33 8 24z" stroke="#E3261B"/><path d="M6 24h36" stroke="#E3261B"/></svg>
-          <h3>Cooked the same day</h3>
-          <p>Every batch starts at 7 am. Nothing is frozen, reheated or kept for tomorrow.</p>
-        </div>
-        <div class="promise reveal reveal-d1">
-          <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16" stroke="#F5B21A"/><circle cx="18" cy="20" r="3" stroke="#E3261B"/><circle cx="29" cy="18" r="2.5" stroke="#FF8A1E"/><circle cx="27" cy="29" r="3.5" stroke="#5BB531"/></svg>
-          <h3>Masalas ground in-house</h3>
-          <p>Whole spices roasted and ground every week, so each dish smells the way it should.</p>
-        </div>
-        <div class="promise reveal reveal-d2">
-          <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8c14 0 26 10 26 26-16 0-26-12-26-26z" stroke="#5BB531"/><path d="M12 8c6 10 14 18 26 26" stroke="#5BB531"/></svg>
-          <h3>Clean, light and honest</h3>
-          <p>Less oil, no added colour, no soda. Pure vegetarian kitchen, cleaned after every shift.</p>
-        </div>
-      </div>
+      <a class="link-arrow" href="#menu" data-tab="breakfast">Full breakfast menu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
-  </section>
-
-  <section id="thali" class="feature" aria-labelledby="thali-title">
-    <div class="wrap">
-      <div class="reveal">
-        <div class="thali" role="img" aria-label="A steel thali with dal tadka, rajma, palak paneer, raita, jeera rice and phulka">
-          <svg class="steam" viewBox="0 0 60 100" aria-hidden="true"><path d="M15 95c-10-20 10-30 0-50s10-30 0-45"/><path d="M32 95c-10-20 10-30 0-50s10-30 0-45"/><path d="M49 95c-10-20 10-30 0-50s10-30 0-45"/></svg>
-          <div class="katori k1"><span>Dal tadka</span></div>
-          <div class="katori k2"><span>Rajma</span></div>
-          <div class="katori k3"><span>Palak paneer</span></div>
-          <div class="katori k4"><span>Raita</span></div>
-          <div class="rice">Jeera rice</div>
-          <div class="roti">Phulka</div>
-        </div>
-      </div>
-      <div class="reveal reveal-d1">
-        <span class="kicker" lang="hi">आज की थाली</span>
-        <h2 id="thali-title">Today's thali</h2>
-        <p style="color:var(--ash);margin-top:18px;font-size:19px">A full, balanced meal that changes every day, so you never eat the same lunch twice in a week.</p>
-        <ul class="feature-list">
-          <li><span>Dal of the day</span><span>Dal tadka</span></li>
-          <li><span>Two sabzis</span><span>Rajma, palak paneer</span></li>
-          <li><span>Breads</span><span>4 phulkas with ghee</span></li>
-          <li><span>Rice and sides</span><span>Jeera rice, raita, salad, achaar</span></li>
-        </ul>
-        <div class="price-big"><strong>₹149</strong><span>per thali, packaging included</span></div>
-        <a class="btn btn-fire" href="https://wa.me/910000000000?text=Hi%2C%20I%27d%20like%20today%27s%20thali" target="_blank" rel="noopener">Order today's thali</a>
-      </div>
+    <div class="bf-grid">
+      <article class="dish d1 rv-in"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1708782340355-78977df48202?auto=format&fit=crop&w=1100&q=65" alt="Dahibara with aloo dum and chutneys"></div>
+        <div class="cap"><div><b>Dahibara Aloodam</b><small>Soft bara in spiced curd, with aloo dum and ghuguni</small></div><span class="price">₹60</span></div></article>
+      <article class="dish d2 rv-in d-1"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1788602564560-9bcbf0f9acb6?auto=format&fit=crop&w=800&q=65" alt="Chole with fried bhature"></div>
+        <div class="cap"><div><b>Chole Bhature</b><small>Two bhature, Punjabi chole, onion</small></div><span class="price">₹90</span></div></article>
+      <article class="dish d3 rv-in d-2"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=600&q=65" alt="Crisp chakuli with chutneys"></div>
+        <div class="cap"><b>Chicken Chakuli</b><small>Rice-lentil pancakes with chicken curry</small><span class="price" style="margin-top:8px">₹110</span></div></article>
+      <article class="dish d4 rv-in"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1789990642036-e10c2df4fc81?auto=format&fit=crop&w=800&q=65" alt="Puri with potato curry"></div>
+        <div class="cap"><div><b>Puri</b><small>4 puris with aloo sabzi</small></div><span class="price">₹50</span></div></article>
+      <article class="dish d5 rv-in d-1"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1789990642068-0840cf55e1cf?auto=format&fit=crop&w=800&q=65" alt="Upma with ghuguni"></div>
+        <div class="cap"><div><b>Upma Ghuguni</b><small>Soft upma with yellow-pea ghuguni</small></div><span class="price">₹50</span></div></article>
+      <article class="dish d6 rv-in d-2">
+        <div><span style="font-size:13px;font-weight:700;opacity:.85">Odia favourite</span><h3>Bara &amp; Ghuguni</h3><p>Crisp urad bara, hot ghuguni, onion and a squeeze of lime. ₹40 a plate.</p></div>
+        <a class="btn btn-ivory" data-wa="Hi! I'd like to order breakfast: Bara & Ghuguni." href="#">Order breakfast</a>
+      </article>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="menu" aria-labelledby="menu-title">
-    <div class="wrap">
-      <div class="head reveal">
-        <span class="kicker" lang="hi">मेन्यू</span>
-        <h2 id="menu-title">The menu</h2>
-        <p>Pure vegetarian. Spice level on request.</p>
-      </div>
-      <div class="tabs reveal" role="tablist" aria-label="Menu categories">
-        <button class="tab" role="tab" id="t-thali" aria-controls="p-thali" aria-selected="true">Thalis</button>
-        <button class="tab" role="tab" id="t-mains" aria-controls="p-mains" aria-selected="false" tabindex="-1">Curries</button>
-        <button class="tab" role="tab" id="t-breads" aria-controls="p-breads" aria-selected="false" tabindex="-1">Breads and rice</button>
-        <button class="tab" role="tab" id="t-sweets" aria-controls="p-sweets" aria-selected="false" tabindex="-1">Sweets and drinks</button>
-      </div>
-
-      <div class="menu-panel show" role="tabpanel" id="p-thali" aria-labelledby="t-thali">
-        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Daily thali</span><span class="dish-price">₹149</span><span class="dish-desc">Dal, two sabzis, 4 phulkas, jeera rice, raita, salad and achaar</span></div>
-        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Mini thali</span><span class="dish-price">₹99</span><span class="dish-desc">Dal, one sabzi, 3 phulkas and rice</span></div>
-        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Punjabi thali <span class="tag">Popular</span></span><span class="dish-price">₹189</span><span class="dish-desc">Dal makhani, paneer butter masala, 2 laccha parathas, jeera rice, salad and gulab jamun</span></div>
-        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Sunday special thali</span><span class="dish-price">₹219</span><span class="dish-desc">Chef's paneer dish, dal makhani, puri, pulao, papad and a sweet</span></div>
-      </div>
-
-      <div class="menu-panel" role="tabpanel" id="p-mains" aria-labelledby="t-mains" hidden>
-        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Dal makhani</span><span class="dish-price">₹149</span><span class="dish-desc">Black urad slow-cooked overnight with butter and cream</span></div>
-        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Paneer butter masala <span class="tag">Popular</span></span><span class="dish-price">₹189</span><span class="dish-desc">Soft paneer in a rich tomato and cashew gravy</span></div>
-        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Rajma masala</span><span class="dish-price">₹139</span><span class="dish-desc">Kashmiri rajma in an onion-tomato masala</span></div>
-        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Kadhai paneer</span><span class="dish-price">₹189</span><span class="dish-desc">Paneer and capsicum tossed with fresh kadhai masala</span></div>
-        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Chole</span><span class="dish-price">₹129</span><span class="dish-desc">Punjabi-style chickpeas with amchur and whole spices</span></div>
-        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Mix veg</span><span class="dish-price">₹129</span><span class="dish-desc">Seasonal vegetables in a light homestyle masala</span></div>
-      </div>
-
-      <div class="menu-panel" role="tabpanel" id="p-breads" aria-labelledby="t-breads" hidden>
-        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Phulka</span><span class="dish-price">₹12</span><span class="dish-desc">Soft whole-wheat roti, with or without ghee</span></div>
-        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Laccha paratha</span><span class="dish-price">₹35</span><span class="dish-desc">Flaky layered paratha</span></div>
-        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Aloo paratha with curd</span><span class="dish-price">₹89</span><span class="dish-desc">Two stuffed parathas with butter, curd and achaar</span></div>
-        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Jeera rice</span><span class="dish-price">₹89</span><span class="dish-desc">Basmati tempered with cumin and ghee</span></div>
-        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Veg pulao</span><span class="dish-price">₹119</span><span class="dish-desc">Basmati with peas, carrots and whole spices</span></div>
-      </div>
-
-      <div class="menu-panel" role="tabpanel" id="p-sweets" aria-labelledby="t-sweets" hidden>
-        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Gulab jamun (2)</span><span class="dish-price">₹49</span><span class="dish-desc">Warm, soft and soaked in cardamom syrup</span></div>
-        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Gajar halwa</span><span class="dish-price">₹79</span><span class="dish-desc">Slow-cooked with full-cream milk, in season only</span></div>
-        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Masala chaas</span><span class="dish-price">₹39</span><span class="dish-desc">Spiced buttermilk with roasted jeera and mint</span></div>
-        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Sweet lassi</span><span class="dish-price">₹59</span><span class="dish-desc">Thick Punjabi lassi with a touch of rose</span></div>
-      </div>
-
-      <p class="menu-note">Prices include packaging. Ask us on WhatsApp what's cooking today.</p>
+<!-- ===== Curry Point ===== -->
+<section class="sec" id="curry" style="background:var(--beige)" aria-labelledby="curry-title">
+  <div class="wrap curry">
+    <div class="curry-media rv-in">
+      <div class="m1"><img loading="lazy" src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=1000&q=65" alt="Curry in a wooden bowl"></div>
+      <div class="m2"><img loading="lazy" src="https://images.unsplash.com/photo-1631292784640-2b24be784d5d?auto=format&fit=crop&w=600&q=65" alt="Vegetable curry in a black bowl"></div>
     </div>
-  </section>
-
-  <section id="tiffin" class="tiffin" aria-labelledby="tiffin-title">
-    <div class="wrap">
-      <div class="head center reveal">
-        <span class="kicker" lang="hi">टिफ़िन सेवा</span>
-        <h2 id="tiffin-title">Tiffin plans</h2>
-        <p>A fresh meal every day for students, office-goers and families. Pause any day by messaging us before 9 am.</p>
+    <div class="rv-in d-1">
+      <span class="eyebrow">Curry Point</span>
+      <h2 id="curry-title">Your everyday curry, sorted.</h2>
+      <p class="lede" style="margin-top:18px">Pick a curry or two, add rice or rotis, and dinner is done. Made in small batches through the day.</p>
+      <div class="chips">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Freshly prepared</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Daily rotating menu</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Affordable everyday meals</span>
       </div>
-      <div class="plans">
-        <div class="plan reveal">
-          <h3>Weekly</h3>
-          <div class="amount">₹849</div>
-          <div class="per">6 lunches, Monday to Saturday</div>
-          <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Daily thali</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Free delivery within 5 km</li>
-          </ul>
-          <a class="btn btn-ghost" href="https://wa.me/910000000000?text=Hi%2C%20I%27d%20like%20the%20weekly%20tiffin%20plan" target="_blank" rel="noopener">Choose weekly</a>
-        </div>
-        <div class="plan featured reveal reveal-d1">
-          <span class="badge">Most chosen</span>
-          <h3>Monthly</h3>
-          <div class="amount">₹3,199</div>
-          <div class="per">26 lunches, about ₹123 a meal</div>
-          <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Daily thali</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Sunday special included</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Free delivery within 5 km</li>
-          </ul>
-          <a class="btn btn-fire" href="https://wa.me/910000000000?text=Hi%2C%20I%27d%20like%20the%20monthly%20tiffin%20plan" target="_blank" rel="noopener">Choose monthly</a>
-        </div>
-        <div class="plan reveal reveal-d2">
-          <h3>Lunch and dinner</h3>
-          <div class="amount">₹5,999</div>
-          <div class="per">26 days, two meals a day</div>
-          <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Daily thali for lunch</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Mini thali for dinner</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Free delivery within 5 km</li>
-          </ul>
-          <a class="btn btn-ghost" href="https://wa.me/910000000000?text=Hi%2C%20I%27d%20like%20the%20lunch%20and%20dinner%20plan" target="_blank" rel="noopener">Choose lunch and dinner</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="order-title">
-    <div class="wrap">
-      <div class="head reveal">
-        <span class="kicker" lang="hi">ऑर्डर कैसे करें</span>
-        <h2 id="order-title">Ordering takes a minute</h2>
-      </div>
-      <ol class="steps">
-        <li class="reveal"><h3>Message us</h3><p>Say "Hi" on WhatsApp and we'll send today's menu.</p></li>
-        <li class="reveal reveal-d1"><h3>Pick and pay</h3><p>Choose your meal. Pay by UPI or cash on delivery.</p></li>
-        <li class="reveal reveal-d2"><h3>Eat it hot</h3><p>Packed and sealed, usually at your door within 40 minutes.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="contact" class="contact" aria-labelledby="contact-title">
-    <div class="wrap">
-      <div class="cta-card reveal">
-        <span class="kicker" lang="hi">भूख लगी?</span>
-        <h2 id="contact-title">Hungry? Your thali is one message away.</h2>
-        <p>We deliver within 5 km of our kitchen. For office lunches, parties and bulk orders, message us a day ahead.</p>
-        <a class="btn btn-fire" href="https://wa.me/910000000000?text=Hi%20Swaadbhar%20Kitchen%2C%20I%27d%20like%20to%20order" target="_blank" rel="noopener">Order on WhatsApp</a>
-      </div>
-      <ul class="info reveal reveal-d1">
-        <li><b>Phone</b><a href="tel:+910000000000">+91 00000 00000</a></li>
-        <li><b>Email</b><a href="mailto:hello@swaadbharkitchen.com">hello@swaadbharkitchen.com</a></li>
-        <li><b>Hours</b><span>Lunch 12–3 pm, dinner 7–10 pm. Closed Monday dinner.</span></li>
-        <li><b>Kitchen</b><span>Your kitchen address, City, PIN</span></li>
-        <li><b>Payment</b><span>UPI, cards and cash on delivery</span></li>
+      <ul class="curry-list">
+        <li><span>Dal tadka · 300 ml</span><span>₹60</span></li>
+        <li><span>Mixed veg / aloo gobi</span><span>₹70</span></li>
+        <li><span>Paneer butter masala</span><span>₹120</span></li>
+        <li><span>Chicken curry · 4 pcs</span><span>₹140</span></li>
+        <li><span>Fish curry (rohu) · 2 pcs</span><span>₹150</span></li>
       </ul>
+      <a class="btn btn-dark" href="#menu" data-tab="curry">See Today’s Curries</a>
     </div>
-  </section>
+  </div>
+</section>
+
+<!-- ===== Fast Food (dark) ===== -->
+<section class="sec dark" id="fastfood" aria-labelledby="ff-title">
+  <div class="wrap">
+    <div class="sec-head rv-in">
+      <div>
+        <span class="eyebrow">Fast food · 4 pm onwards</span>
+        <h2 id="ff-title">Hot off the wok.</h2>
+      </div>
+      <p class="lede">Smoky fried rice, saucy noodles, loaded rolls and crisp starters. Big portions, fast.</p>
+    </div>
+    <div class="ff-grid">
+      <a class="ff big rv-in" href="#menu" data-tab="fastfood"><img loading="lazy" src="https://images.unsplash.com/photo-1751618646882-4221d5e3b1c2?auto=format&fit=crop&w=1100&q=65" alt="Fried rice with vegetables">
+        <div><div><h3>Fried Rice</h3><small>Veg · Egg · Chicken · Schezwan</small></div><span class="price">from ₹90</span></div></a>
+      <a class="ff rv-in d-1" href="#menu" data-tab="fastfood"><img loading="lazy" src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=800&q=65" alt="Hakka noodles">
+        <div><div><h3>Noodles</h3><small>Hakka · Schezwan</small></div><span class="price">₹90</span></div></a>
+      <a class="ff rv-in d-2" href="#menu" data-tab="fastfood"><img loading="lazy" src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=65" alt="Crisp fried starters">
+        <div><div><h3>Starters</h3><small>Chilli chicken · Gobi 65</small></div><span class="price">₹120</span></div></a>
+      <a class="ff rv-in d-1" href="#menu" data-tab="fastfood"><img loading="lazy" src="https://images.unsplash.com/photo-1600326145359-3a44909d1a39?auto=format&fit=crop&w=800&q=65" alt="Egg fried rice in a pan">
+        <div><div><h3>Egg Dishes</h3><small>Bhurji · Omelette · Egg curry</small></div><span class="price">₹60</span></div></a>
+      <a class="ff rv-in d-2" href="#menu" data-tab="fastfood"><img loading="lazy" src="https://images.unsplash.com/photo-1758979690131-11e2aa0b142b?auto=format&fit=crop&w=800&q=65" alt="Chicken and vegetable noodles">
+        <div><div><h3>Rolls</h3><small>Egg · Chicken · Paneer</small></div><span class="price">₹70</span></div></a>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="ticker-track">
+    <span>Schezwan Fried Rice</span><span>Chilli Chicken</span><span>Egg Roll</span><span>Hakka Noodles</span><span>Gobi 65</span><span>Paneer Roll</span>
+    <span>Schezwan Fried Rice</span><span>Chilli Chicken</span><span>Egg Roll</span><span>Hakka Noodles</span><span>Gobi 65</span><span>Paneer Roll</span>
+  </div></div>
+</section>
+
+<!-- ===== Menu ===== -->
+<section class="sec" id="menu" aria-labelledby="menu-title">
+  <div class="wrap">
+    <div class="sec-head rv-in">
+      <div>
+        <span class="eyebrow">The menu</span>
+        <h2 id="menu-title">Today’s menu &amp; prices.</h2>
+      </div>
+      <p class="lede">Everything is cooked fresh the same day. Prices include packaging. Tap a category to filter.</p>
+    </div>
+
+    <div class="menu-tabs" role="tablist" aria-label="Menu categories">
+      <button class="mtab" role="tab" aria-selected="true" aria-controls="m-breakfast" id="t-breakfast" data-cat="breakfast">Breakfast</button>
+      <button class="mtab" role="tab" aria-selected="false" aria-controls="m-curry" id="t-curry" data-cat="curry" tabindex="-1">Curry Point</button>
+      <button class="mtab" role="tab" aria-selected="false" aria-controls="m-lunch" id="t-lunch" data-cat="lunch" tabindex="-1">Lunch</button>
+      <button class="mtab" role="tab" aria-selected="false" aria-controls="m-fastfood" id="t-fastfood" data-cat="fastfood" tabindex="-1">Fast Food</button>
+      <button class="mtab" role="tab" aria-selected="false" aria-controls="m-dinner" id="t-dinner" data-cat="dinner" tabindex="-1">Dinner</button>
+    </div>
+
+    <div class="mpanel show" id="m-breakfast" role="tabpanel" aria-labelledby="t-breakfast"><div class="menu-grid">
+      <div class="mi"><img loading="lazy" src="https://images.unsplash.com/photo-1708782340355-78977df48202?auto=format&fit=crop&w=160&q=60" alt=""><div><b><i class="veg" aria-label="Veg"></i>Dahibara Aloodam</b><small>Bara in curd, aloo dum, ghuguni, sev</small></div><span class="price">₹60</span></div>
+      <div class="mi"><img loading="lazy" src="https://images.unsplash.com/photo-1789990642068-0840cf55e1cf?auto=format&fit=crop&w=160&q=60" alt=""><div><b><i class="veg" aria-label="Veg"></i>Upma Ghuguni</b><small>Soft upma with yellow-pea ghuguni</small></div><span class="price">₹50</span></div>
+      <div class="mi"><img loading="lazy" src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=160&q=60" alt=""><div><b><i class="nonveg" aria-label="Non-veg"></i>Chicken Chakuli</b><small>2 chakulis with chicken curry</small></div><span class="price">₹110</span></div>
+      <div class="mi"><img loading="lazy" src="https://images.unsplash.com/photo-1788602564560-9bcbf0f9acb6?auto=format&fit=crop&w=160&q=60" alt=""><div><b><i class="veg" aria-label="Veg"></i>Chole Bhature</b><small>2 bhature, chole, pickle, onion</small></div><span class="price">₹90</span></div>
+      <div class="mi"><img loading="lazy" src="https://images.unsplash.com/photo-1789990642036-e10c2df4fc81?auto=format&fit=crop&w=160&q=60" alt=""><div><b><i class="veg" aria-label="Veg"></i>Puri Sabzi</b><small>4 puris with aloo sabzi</small></div><span class="price">₹50</span></div>
+      <div class="mi"><img loading="lazy" src="https://images.unsplash.com/photo-1694849789325-914b71ab4075?auto=format&fit=crop&w=160&q=60" alt=""><div><b><i class="veg" aria-label="Veg"></i>Bara Ghuguni</b><small>2 crisp baras with hot ghuguni</small></div><span class="price">₹40</span></div>
+    </div></div>
+
+    <div class="mpanel" id="m-curry" role="tabpanel" aria-labelledby="t-curry" hidden><div class="menu-grid">
+      <div class="mi"><img loading="lazy" src="https://images.unsplash.com/photo-1755090154817-58d9d36ec988?auto=format&fit=crop&w=160&q=60" alt=""><div><b><i class="veg" aria-label="Veg"></i>Dal Tadka</b><small>300 ml, ghee jeera tadka</small></div><span class="price">₹60</span></div>
+      <div class="mi"><img loading="lazy" src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=160&q=60" alt=""><div><b><i class="veg" aria-label="Veg"></i>Seasonal Veg Curry</b><small>Changes daily, ask us</small></div><span class="price">₹70</span></div>
+      <div class="mi"><img loading="lazy" src="https://images.unsplash.com/photo-1631292784640-2b24be784d5d?auto=format&fit=crop&w=160&q=60" alt=""><div><b><i class="veg" aria-label="Veg"></i>Paneer Butter Masala</b><small>Tomato-cashew gravy</small></div><span class="price">₹120</span></div>
+      <div class="mi"><img loading="lazy" src="https://images.unsplash.com/photo-1772730065344-4cf131b39951?auto=format&fit=crop&w=160&q=60" alt=""><div><b><i class="nonveg" aria-label="Non-veg"></i>Chicken Curry</b><small>4 pieces, homestyle</small></div><span class="price">₹140</span></div>
+      <div class="mi"><img loading="lazy" src="https://images.unsplash.com/photo-1761314036779-84078bec535c?auto=format&fit=crop&w=160&q=60" alt=""><div><b><i class="nonveg" aria-label="Non-veg"></i>Fish Curry</b><small>Rohu, mustard-tomato gravy</small></div><span class="price">₹150</span></div>
+      <div class="mi"><img loading="lazy" src="https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=160&q=60" alt=""><div><b><i class="nonveg" aria-label="Non-veg"></i>Egg Curry</b><small>2 eggs, onion-tomato masala</small></div><span class="price">₹80</span></div>
+    </div></div>
+
+    <div class="mpanel" id="m-lunch" role="tabpanel" aria-labelledby="t-lunch" hidden><div class="menu-grid">
+      <div class="mi"><img loading="lazy" src="https://images.unsplash.com/photo-1788603092417-a01e665e0ab2?auto=format&fit=crop&w=160&q=60" alt=""><div><b><i class="veg" aria-label="Veg"></i>Veg Meal</b><small>Rice, dal, 2 sabzi, roti, salad</small></div><span class="price">₹99</span></div>
+      <div class="mi"><img loading="lazy" src="https://images.unsplash.com/photo-1625398407796-82650a8c135f?auto=format&fit=crop&w=160&q=60" alt=""><div><b><i class="veg" aria-label="Veg"></i>Odia Thali</b><small>Rice, dalma, bhaja, saag, khatta</small></div><span class="price">₹129</span></div>
+      <div class="mi"><img loading="lazy" src="https://images.unsplash.com/photo-1772730065344-4cf131b39951?auto=format&fit=crop&w=160&q=60" alt=""><div><b><i class="nonveg" aria-label="Non-veg"></i>Chicken Meal</b><small>Rice, dal, chicken curry, roti</small></div><span class="price">₹149</span></div>
+      <div class="mi"><img loading="lazy" src="https://images.unsplash.com/photo-1786227905994-235e1799292e?auto=format&fit=crop&w=160&q=60" alt=""><div><b><i class="nonveg" aria-label="Non-veg"></i>Fish Meal</b><small>Rice, dal, fish curry, fry</small></div><span class="price">₹159</span></div>
+      <div class="mi"><img loading="lazy" src="https://images.unsplash.com/photo-1755090154817-58d9d36ec988?auto=format&fit=crop&w=160&q=60" alt=""><div><b><i class="veg" aria-label="Veg"></i>Dal Rice Bowl</b><small>Jeera rice, dal tadka, pickle</small></div><span class="price">₹70</span></div>
+      <div class="mi"><img loading="lazy" src="https://images.unsplash.com/photo-1631292784640-2b24be784d5d?auto=format&fit=crop&w=160&q=60" alt=""><div><b><i class="veg" aria-label="Veg"></i>Paneer Meal</b><small>Rice, dal, paneer, 2 rotis</small></div><span class="price">₹139</span></div>
+    </div></div>
+
+    <div class="mpanel" id="m-fastfood" role="tabpanel" aria-labelledby="t-fastfood" hidden><div class="menu-grid">
+      <div class="mi"><img loading="lazy" src="https://images.unsplash.com/photo-1751618646882-4221d5e3b1c2?auto=format&fit=crop&w=160&q=60" alt=""><div><b><i class="veg" aria-label="Veg"></i>Veg Fried Rice</b><small>Wok-tossed, spring onion</small></div><span class="price">₹90</span></div>
+      <div class="mi"><img loading="lazy" src="https://images.unsplash.com/photo-1600326145359-3a44909d1a39?auto=format&fit=crop&w=160&q=60" alt=""><div><b><i class="nonveg" aria-label="Non-veg"></i>Egg / Chicken Fried Rice</b><small>Choose egg (₹110) or chicken</small></div><span class="price">₹130</span></div>
+      <div class="mi"><img loading="lazy" src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=160&q=60" alt=""><div><b><i class="veg" aria-label="Veg"></i>Hakka Noodles</b><small>Veg · add egg ₹20</small></div><span class="price">₹90</span></div>
+      <div class="mi"><img loading="lazy" src="https://images.unsplash.com/photo-1758979690131-11e2aa0b142b?auto=format&fit=crop&w=160&q=60" alt=""><div><b><i class="nonveg" aria-label="Non-veg"></i>Chicken Roll</b><small>Paratha, chicken tikka, onion</small></div><span class="price">₹90</span></div>
+      <div class="mi"><img loading="lazy" src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=160&q=60" alt=""><div><b><i class="veg" aria-label="Veg"></i>Gobi 65</b><small>Crisp, curry-leaf tossed</small></div><span class="price">₹100</span></div>
+      <div class="mi"><img loading="lazy" src="https://images.unsplash.com/photo-1767324672816-e09a2a0a3979?auto=format&fit=crop&w=160&q=60" alt=""><div><b><i class="nonveg" aria-label="Non-veg"></i>Chilli Chicken</b><small>Dry or gravy</small></div><span class="price">₹150</span></div>
+    </div></div>
+
+    <div class="mpanel" id="m-dinner" role="tabpanel" aria-labelledby="t-dinner" hidden><div class="menu-grid">
+      <div class="mi"><img loading="lazy" src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=160&q=60" alt=""><div><b><i class="veg" aria-label="Veg"></i>Roti (each)</b><small>Tawa roti, add butter ₹5</small></div><span class="price">₹12</span></div>
+      <div class="mi"><img loading="lazy" src="https://images.unsplash.com/photo-1631292784640-2b24be784d5d?auto=format&fit=crop&w=160&q=60" alt=""><div><b><i class="veg" aria-label="Veg"></i>Paneer Combo</b><small>Paneer masala + 4 rotis</small></div><span class="price">₹160</span></div>
+      <div class="mi"><img loading="lazy" src="https://images.unsplash.com/photo-1772730064970-a7b2735c93b9?auto=format&fit=crop&w=160&q=60" alt=""><div><b><i class="nonveg" aria-label="Non-veg"></i>Chicken Combo</b><small>Chicken curry + 4 rotis</small></div><span class="price">₹180</span></div>
+      <div class="mi"><img loading="lazy" src="https://images.unsplash.com/photo-1761314036779-84078bec535c?auto=format&fit=crop&w=160&q=60" alt=""><div><b><i class="nonveg" aria-label="Non-veg"></i>Fish Curry Rice</b><small>Rohu curry with steamed rice</small></div><span class="price">₹160</span></div>
+      <div class="mi"><img loading="lazy" src="https://images.unsplash.com/photo-1755090154817-58d9d36ec988?auto=format&fit=crop&w=160&q=60" alt=""><div><b><i class="veg" aria-label="Veg"></i>Dal Roti</b><small>Dal tadka + 4 rotis</small></div><span class="price">₹90</span></div>
+      <div class="mi"><img loading="lazy" src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=160&q=60" alt=""><div><b><i class="veg" aria-label="Veg"></i>Veg Curry Combo</b><small>Seasonal sabzi + 4 rotis</small></div><span class="price">₹110</span></div>
+    </div></div>
+
+    <p class="menu-note">Menu rotates daily. Message us on WhatsApp for today’s full list and add-ons.</p>
+  </div>
+</section>
+
+<!-- ===== Lunch & Dinner ===== -->
+<section class="sec" id="lunch" style="background:var(--beige)" aria-labelledby="ld-title">
+  <div class="wrap ld">
+    <div class="ld-sticky rv-in">
+      <span class="eyebrow">Lunch &amp; Dinner</span>
+      <h2 id="ld-title">Build a proper meal.</h2>
+      <p class="lede" style="margin-top:18px">Mix and match the basics or grab a ready combo. Honest portions, homestyle taste.</p>
+      <div class="builder" aria-label="Meal components"><span>Rice</span><span>Roti</span><span>Dal</span><span>Paneer</span><span>Chicken</span><span>Fish</span><span>Veg curries</span></div>
+      <a class="btn btn-red" href="#menu" data-tab="lunch">Explore Lunch &amp; Dinner</a>
+    </div>
+    <div class="combos">
+      <article class="combo rv-in"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1788603092417-a01e665e0ab2?auto=format&fit=crop&w=700&q=65" alt="Rice with dal"></div>
+        <div><h3>Dal · Rice · Sabzi</h3><p>The everyday classic, done right.</p><div class="row"><span class="tag">Veg</span><span class="price">₹99</span></div></div></article>
+      <article class="combo rv-in d-1"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=700&q=65" alt="Roti with curry"></div>
+        <div><h3>Roti · Chicken Curry</h3><p>4 rotis with homestyle chicken.</p><div class="row"><span class="tag">Non-veg</span><span class="price">₹180</span></div></div></article>
+      <article class="combo rv-in"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1786227905994-235e1799292e?auto=format&fit=crop&w=700&q=65" alt="Fish meal with sides"></div>
+        <div><h3>Fish Meal</h3><p>Rice, dal, fish curry and fry.</p><div class="row"><span class="tag">Non-veg</span><span class="price">₹159</span></div></div></article>
+      <article class="combo rv-in d-1"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1631292784640-2b24be784d5d?auto=format&fit=crop&w=700&q=65" alt="Paneer curry"></div>
+        <div><h3>Paneer · Roti</h3><p>Paneer masala with 4 rotis.</p><div class="row"><span class="tag">Veg</span><span class="price">₹160</span></div></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Party ===== -->
+<section class="sec" id="party" aria-labelledby="party-title">
+  <div class="wrap">
+    <div class="party rv-in">
+      <div class="party-media"><img loading="lazy" src="https://images.unsplash.com/photo-1728910156510-77488f19b152?auto=format&fit=crop&w=1100&q=65" alt="A table filled with many dishes for a gathering"></div>
+      <div class="party-body">
+        <span class="eyebrow">Party &amp; bulk orders</span>
+        <h2 id="party-title">Food for your people, without the headache.</h2>
+        <ul class="occasions">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Birthday parties</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Office lunches</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Society events</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Family gatherings</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Bulk orders</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Custom menus</li>
+        </ul>
+        <form class="pform" id="partyForm">
+          <label>Your name<input name="name" required autocomplete="name" placeholder="Priya"></label>
+          <label>Occasion<select name="type"><option>Birthday party</option><option>Office lunch</option><option>Society event</option><option>Family gathering</option><option>Bulk order</option></select></label>
+          <label>Date<input name="date" type="date" required></label>
+          <label>Guests<input name="guests" type="number" min="10" step="5" required placeholder="40"></label>
+          <button class="btn btn-red full" type="submit">Plan Your Order
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </form>
+        <p class="pnote">Opens WhatsApp with your details filled in. We reply with a menu and quote, usually within an hour.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Why ===== -->
+<section class="sec" id="why" style="padding-top:0" aria-labelledby="why-title">
+  <div class="wrap">
+    <div class="sec-head rv-in">
+      <div><span class="eyebrow">Why Swaadbhar</span><h2 id="why-title">Simple promises,<br>kept daily.</h2></div>
+      <p class="lede">A neighbourhood kitchen in Ameerpet cooking the food we grew up on, for people who want good food without fuss.</p>
+    </div>
+    <div class="why">
+      <div class="rv-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2 3-2 4 0 7M8 6c1.4 2-1.4 3 0 5M16 6c1.4 2-1.4 3 0 5"/><path d="M3 13h18a9 9 0 0 1-18 0Z"/></svg><h3>Freshly Prepared</h3><p>Cooked in small batches through the day. Nothing kept for tomorrow.</p></div>
+      <div class="rv-in d-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><h3>Homestyle Taste</h3><p>Real masalas, less oil, recipes from home kitchens in Odisha and beyond.</p></div>
+      <div class="rv-in d-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10M7 9h10M10 4c4 0 4 5 0 5H7l8 11"/></svg><h3>Affordable Pricing</h3><p>Breakfast from ₹40 and full meals from ₹99. Good food every day.</p></div>
+      <div class="rv-in d-3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-4-7.5L21 3l-1 4.5A9 9 0 0 1 21 12Z"/><path d="m9 12 2 2 4-4"/></svg><h3>Easy Ordering</h3><p>One WhatsApp message. Pay by UPI or cash. Pickup or delivery.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Reviews ===== -->
+<section class="sec dark" aria-labelledby="rv-title">
+  <div class="wrap">
+    <div class="sec-head rv-in">
+      <div><span class="eyebrow">Customer love</span><h2 id="rv-title">What regulars say.</h2></div>
+      <div class="rv-ctrl"><button id="rvPrev" aria-label="Previous review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button id="rvNext" aria-label="Next review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    </div>
+    <div class="rv" id="rv">
+      <article class="rcard"><span class="sample">Sample review</span><q>Replace this with a real line from a happy customer about your breakfast.</q><footer><span class="av">A</span><span><b>Customer name</b><small>Ameerpet · Google review</small></span></footer></article>
+      <article class="rcard"><span class="sample">Sample review</span><q>A real review about your curries or lunch meals goes here.</q><footer><span class="av">S</span><span><b>Customer name</b><small>SR Nagar · Zomato</small></span></footer></article>
+      <article class="rcard"><span class="sample">Sample review</span><q>Add feedback from a party or office order you handled.</q><footer><span class="av">R</span><span><b>Customer name</b><small>Office order · WhatsApp</small></span></footer></article>
+      <article class="rcard"><span class="sample">Sample review</span><q>One more real review about fast food or dinner.</q><footer><span class="av">K</span><span><b>Customer name</b><small>Ameerpet · Google review</small></span></footer></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Gallery ===== -->
+<section class="sec" aria-labelledby="gal-title">
+  <div class="wrap">
+    <div class="sec-head rv-in">
+      <div><span class="eyebrow">From our kitchen</span><h2 id="gal-title">@swaadbharkitchen</h2></div>
+      <a class="btn btn-dark" id="igLink" href="https://www.instagram.com/swaadbharkitchen" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Follow on Instagram</a>
+    </div>
+    <div class="gal">
+      <a href="https://www.instagram.com/swaadbharkitchen" target="_blank" rel="noopener" class="rv-in"><img loading="lazy" src="https://images.unsplash.com/photo-1625398407796-82650a8c135f?auto=format&fit=crop&w=900&q=65" alt="A meal served on a banana leaf"></a>
+      <a href="https://www.instagram.com/swaadbharkitchen" target="_blank" rel="noopener" class="rv-in d-1"><img loading="lazy" src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=500&q=65" alt="Plate of rice and curry"></a>
+      <a href="https://www.instagram.com/swaadbharkitchen" target="_blank" rel="noopener" class="rv-in d-2"><img loading="lazy" src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=500&q=65" alt="Golden fried snacks"></a>
+      <a href="https://www.instagram.com/swaadbharkitchen" target="_blank" rel="noopener" class="rv-in d-1"><img loading="lazy" src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=500&q=65" alt="Crisp pancake with chutneys"></a>
+      <a href="https://www.instagram.com/swaadbharkitchen" target="_blank" rel="noopener" class="rv-in d-2"><img loading="lazy" src="https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=500&q=65" alt="Curry in a black pot"></a>
+      <a href="https://www.instagram.com/swaadbharkitchen" target="_blank" rel="noopener" class="rv-in d-3"><img loading="lazy" src="https://images.unsplash.com/photo-1786227905994-235e1799292e?auto=format&fit=crop&w=900&q=65" alt="Fried fish meal with sides"></a>
+      <a href="https://www.instagram.com/swaadbharkitchen" target="_blank" rel="noopener" class="rv-in d-1"><img loading="lazy" src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=500&q=65" alt="Roti with curry"></a>
+      <a href="https://www.instagram.com/swaadbharkitchen" target="_blank" rel="noopener" class="rv-in d-2"><img loading="lazy" src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?auto=format&fit=crop&w=500&q=65" alt="A bowl of rice and meat"></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Location ===== -->
+<section class="sec" id="visit" style="padding-top:0" aria-labelledby="loc-title">
+  <div class="wrap loc">
+    <div class="loc-card rv-in">
+      <div>
+        <span class="eyebrow">Find us</span>
+        <h2 id="loc-title">Swaadbhar Kitchen</h2>
+        <div class="loc-meta">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ameerpet / SR Nagar, Hyderabad</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Open daily, 7 am – 11 pm</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="phone-text">+91 00000 00000</span></div>
+        </div>
+      </div>
+      <div class="loc-actions">
+        <a class="btn btn-ivory" id="mapsLink" href="https://www.google.com/maps/search/?api=1&query=Ameerpet%2C%20Hyderabad" target="_blank" rel="noopener">Open in Maps</a>
+        <a class="btn btn-line" data-call href="#">Call</a>
+        <a class="btn btn-red" data-wa="Hi Swaadbhar Kitchen!" href="#">WhatsApp</a>
+      </div>
+    </div>
+    <div class="map rv-in d-1"><iframe title="Map showing Ameerpet, Hyderabad" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Ameerpet,+Hyderabad&z=15&output=embed"></iframe></div>
+  </div>
+</section>
+
 </main>
 
-<footer>
+<!-- ===== Footer ===== -->
+<footer class="ftr">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Back to top">
-      <img src="logo.avif" alt="" width="72" height="67">
-      <span class="brand-text">Swaadbhar<small>KITCHEN</small></span>
-    </a>
-    <nav aria-label="Footer">
-      <a href="#menu">Menu</a><a href="#tiffin">Tiffin plans</a><a href="#contact">Contact</a>
-    </nav>
-    <span>&copy; 2026 Swaadbhar Kitchen. Fresh, tasty, everyday.</span>
+    <div class="ftr-top">
+      <div><a class="brand" href="#home"><b>Swaadbhar</b><small>KITCHEN</small></a><p>Fresh. Tasty. Everyday. Homestyle breakfast, curries, meals and fast food in Ameerpet, Hyderabad.</p></div>
+      <div><h4>MENU</h4><ul><li><a href="#menu" data-tab="breakfast">Breakfast</a></li><li><a href="#curry">Curry Point</a></li><li><a href="#lunch">Lunch &amp; Dinner</a></li><li><a href="#fastfood">Fast Food</a></li><li><a href="#party">Party Orders</a></li></ul></div>
+      <div><h4>CONTACT</h4><ul><li><a data-call href="#"><span class="phone-text">+91 00000 00000</span></a></li><li><a data-wa="Hi Swaadbhar Kitchen!" href="#">WhatsApp</a></li><li><a href="https://www.instagram.com/swaadbharkitchen" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=Ameerpet%2C%20Hyderabad" target="_blank" rel="noopener">Google Maps</a></li></ul></div>
+      <div><h4>HOURS</h4><ul><li>Breakfast 7 – 11 am</li><li>Lunch 12 – 4 pm</li><li>Fast food 4 – 11 pm</li><li>Dinner 7 – 11 pm</li></ul></div>
+    </div>
+    <div class="ftr-bot"><span>© 2026 Swaadbhar Kitchen, Hyderabad</span><span>Made fresh in Ameerpet</span></div>
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/910000000000?text=Hi%20Swaadbhar%20Kitchen%2C%20I%27d%20like%20to%20order" target="_blank" rel="noopener" aria-label="Order on WhatsApp">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
-</a>
+<!-- ===== Mobile bottom nav ===== -->
+<nav class="bnav" aria-label="Quick actions">
+  <a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>Home</a>
+  <a href="#menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Menu</a>
+  <a class="order" data-wa="Hi Swaadbhar Kitchen! I'd like to place an order." href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></i><span>Order</span></a>
+  <a data-wa="Hi Swaadbhar Kitchen!" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>WhatsApp</a>
+  <a href="https://www.google.com/maps/search/?api=1&query=Ameerpet%2C%20Hyderabad" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-8-8 18-2-8-8-2Z"/></svg>Directions</a>
+</nav>
 
 <script>
-  // Header background on scroll
-  const header = document.getElementById('header');
-  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 20);
-  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+/* ===== Settings: update these ===== */
+const PHONE = '910000000000';          // WhatsApp / call number with country code, no +
+const PHONE_LABEL = '+91 00000 00000';
 
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* WhatsApp + call links */
+document.querySelectorAll('[data-wa]').forEach(a => {
+  a.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(a.dataset.wa);
+  a.target = '_blank'; a.rel = 'noopener';
+});
+document.querySelectorAll('[data-call]').forEach(a => a.href = 'tel:+' + PHONE);
+document.querySelectorAll('.phone-text').forEach(s => s.textContent = PHONE_LABEL);
 
-  // Rising embers in the hero
-  if (!reduce) {
-    const box = document.querySelector('.embers');
-    for (let i = 0; i < 18; i++) {
-      const s = document.createElement('span');
-      s.style.left = (30 + Math.random() * 40) + '%';
-      s.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');
-      s.style.animationDuration = (6 + Math.random() * 6) + 's';
-      s.style.animationDelay = (Math.random() * 8) + 's';
-      const size = 2 + Math.random() * 3;
-      s.style.width = s.style.height = size + 'px';
-      box.appendChild(s);
-    }
-  }
+/* Header on scroll */
+const hdr = document.getElementById('hdr');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const heroMedia = document.getElementById('heroMedia');
+let ticking = false;
+function onScroll(){
+  const y = scrollY;
+  hdr.classList.toggle('solid', y > 40);
+  if (!reduce && y < innerHeight * 1.2) heroMedia.style.transform = 'translate3d(0,' + (y * 0.12) + 'px,0)';
+  ticking = false;
+}
+addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, {passive:true});
+onScroll();
 
-  // Reveal on scroll
-  const items = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !reduce) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-    items.forEach(el => io.observe(el));
-  } else {
-    items.forEach(el => el.classList.add('in'));
-  }
-
-  // Menu tabs
-  const tabs = [...document.querySelectorAll('.tab')];
-  const select = (tab) => {
-    tabs.forEach(t => {
-      const on = t === tab;
-      t.setAttribute('aria-selected', on);
-      t.tabIndex = on ? 0 : -1;
-      const panel = document.getElementById(t.getAttribute('aria-controls'));
-      panel.hidden = !on;
-      panel.classList.remove('show');
-      if (on) { void panel.offsetWidth; panel.classList.add('show'); }
-    });
-  };
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => select(t));
-    t.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-        const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
-        select(next); next.focus();
-      }
-    });
+/* Menu tabs */
+const tabs = [...document.querySelectorAll('.mtab')];
+function selectTab(cat, focus){
+  tabs.forEach(t => {
+    const on = t.dataset.cat === cat;
+    t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+    const p = document.getElementById(t.getAttribute('aria-controls'));
+    p.hidden = !on; p.classList.remove('show');
+    if (on) { void p.offsetWidth; p.classList.add('show'); if (focus) t.focus(); t.scrollIntoView({block:'nearest', inline:'center'}); }
   });
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => selectTab(t.dataset.cat));
+  t.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+      selectTab(n.dataset.cat, true);
+    }
+  });
+});
+document.querySelectorAll('[data-tab]').forEach(a => a.addEventListener('click', () => selectTab(a.dataset.tab)));
+document.querySelectorAll('.tcard').forEach(c => c.addEventListener('click', () => { const cat = c.dataset.cat; if (cat !== 'curry' && cat !== 'lunch') selectTab(cat); }));
+
+/* Time-aware "now" card */
+const SLOTS = {
+  breakfast:{title:'Breakfast is ready.', text:'Dahibara aloodam, puri, chakuli and hot chai-time favourites.', cta:'See the breakfast menu', imgs:['1708782340355-78977df48202','1789990642036-e10c2df4fc81','1668236543090-82eba5ee5976']},
+  lunch:{title:'What’s cooking for lunch?', text:'Rice, dal, sabzi and today’s curries, packed hot.', cta:'See the lunch menu', imgs:['1788603092417-a01e665e0ab2','1625398407796-82650a8c135f','1772730065344-4cf131b39951']},
+  fastfood:{title:'Evening cravings sorted.', text:'Fried rice, noodles, rolls and crispy starters from 4 pm.', cta:'See fast food', imgs:['1751618646882-4221d5e3b1c2','1585032226651-759b368d7246','1601050690597-df0568f70950']},
+  dinner:{title:'Dinner is ready.', text:'Paneer, chicken and fish curries with fresh rotis.', cta:'See the dinner menu', imgs:['1772730064970-a7b2735c93b9','1761314036779-84078bec535c','1565557623262-b51c2513a641']},
+  closed:{title:'Breakfast starts at 7 am.', text:'We’re closed for the night. Plan tomorrow’s order on WhatsApp.', cta:'See the breakfast menu', imgs:['1708782340355-78977df48202','1789990642036-e10c2df4fc81','1668236543090-82eba5ee5976']}
+};
+function slotFor(h){ if (h >= 7 && h < 11) return 'breakfast'; if (h >= 11 && h < 16) return 'lunch'; if (h >= 16 && h < 19) return 'fastfood'; if (h >= 19 && h < 23) return 'dinner'; return 'closed'; }
+function istHour(){ const d = new Date(); return new Date(d.getTime() + (d.getTimezoneOffset() + 330) * 60000); }
+function paintNow(){
+  const t = istHour(), key = slotFor(t.getHours()), s = SLOTS[key];
+  const cat = key === 'closed' ? 'breakfast' : key;
+  document.getElementById('nowTitle').textContent = s.title;
+  document.getElementById('nowText').textContent = s.text;
+  const cta = document.getElementById('nowCta'); cta.textContent = s.cta; cta.onclick = () => selectTab(cat);
+  document.getElementById('nowStatus').textContent = key === 'closed' ? 'Closed now' : 'Open now';
+  document.querySelector('.live').style.color = key === 'closed' ? 'var(--red)' : '';
+  document.getElementById('nowTime').textContent = t.toLocaleTimeString('en-IN', {hour:'numeric', minute:'2-digit'}) + ' in Hyderabad';
+  document.getElementById('nowImgs').innerHTML = s.imgs.map(id => '<img src="https://images.unsplash.com/photo-' + id + '?auto=format&fit=crop&w=160&q=60" alt="">').join('');
+  document.querySelectorAll('.tcard').forEach(c => c.classList.toggle('is-now', c.dataset.cat === cat));
+  selectTab(cat);
+}
+paintNow();
+
+/* Reveal on scroll */
+const els = document.querySelectorAll('.rv-in');
+if ('IntersectionObserver' in window && !reduce) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  els.forEach(el => io.observe(el));
+} else els.forEach(el => el.classList.add('in'));
+
+/* Reviews slider */
+const rv = document.getElementById('rv');
+const step = () => rv.querySelector('.rcard').offsetWidth + 18;
+document.getElementById('rvNext').onclick = () => rv.scrollBy({left: step(), behavior: reduce ? 'auto' : 'smooth'});
+document.getElementById('rvPrev').onclick = () => rv.scrollBy({left: -step(), behavior: reduce ? 'auto' : 'smooth'});
+
+/* Party enquiry → WhatsApp */
+document.getElementById('partyForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const msg = `Hi Swaadbhar Kitchen! I'd like to plan a ${f.get('type')}.\nName: ${f.get('name')}\nDate: ${f.get('date')}\nGuests: ${f.get('guests')}\nPlease share menu options and a quote.`;
+  window.open('https://wa.me/' + PHONE + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+});
 </script>
 </body>
 </html>
