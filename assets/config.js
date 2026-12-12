@@ -16,6 +16,8 @@ export const RESTAURANT = {
   openingHours: null,
   // Add the correct account URL when available; the link stays hidden until then.
   instagramUrl: null,
+  // Google Maps listing id (CID) for "Swaadbhar kitchen" at this address; used for the embedded map pin.
+  googleMapsCid: '4099307349789627751',
   logo: 'assets/logo.webp'                  // original logo, resized only
 };
 
@@ -31,8 +33,9 @@ export const waLink = text =>
 export const telLink = () => `tel:${RESTAURANT.phoneTel}`;
 export const directionsLink = () =>
   `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(RESTAURANT.name + ', ' + RESTAURANT.address)}`;
-export const mapEmbedSrc = () =>
-  `https://www.google.com/maps?q=${encodeURIComponent(RESTAURANT.address)}&output=embed`;
+export const mapEmbedSrc = () => RESTAURANT.googleMapsCid
+  ? `https://maps.google.com/maps?cid=${RESTAURANT.googleMapsCid}&output=embed`
+  : `https://www.google.com/maps?q=${encodeURIComponent(RESTAURANT.name + ', ' + RESTAURANT.address)}&output=embed`;
 
 /* Header navigation. `action` keeps unbuilt pages out: nothing links to a page that doesn't exist yet.
    Future pages: add { label, href: '/menu' } here once they are live. */
