@@ -17,6 +17,7 @@
 <link rel="preload" as="image" href="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1920&q=70" media="(min-width: 768px)">
 <link rel="preload" as="image" href="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=70" media="(max-width: 767px)">
 <link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/atlas.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"Swaadbhar Kitchen","telephone":"+91 95733 15703","url":"https://www.swaadbharkitchen.com","address":{"@type":"PostalAddress","streetAddress":"35, Shivbagh Colony Road, near Bhaskara Physiotherapy Clinic, ShivBagh, Balkampet","addressLocality":"Hyderabad","addressRegion":"Telangana","postalCode":"500016","addressCountry":"IN"}}
 </script>
@@ -59,25 +60,19 @@
     </div>
   </section>
 
-  <!-- 2 · Interactive Odisha culinary map -->
+  <!-- 2 · Odisha culinary atlas -->
   <section class="odisha" id="taste-odisha" aria-labelledby="od-title">
-    <div class="od-head">
-      <h2 id="od-title">30 Districts. <em>Countless Flavours.</em></h2>
-      <p>From Odisha's streets to its traditional kitchens, every region has a taste worth remembering. Explore the stories behind its food.</p>
-    </div>
-    <div class="od-body">
-      <div class="od-map-wrap">
-        <div class="od-map" id="odMap" aria-busy="true"><p class="od-loading">Loading the map…</p></div>
-        <div class="od-tip" id="odTip" aria-hidden="true"></div>
-        <div class="od-tools">
-          <label class="od-select"><span>Browse all 30 districts</span>
-            <select id="odSelect"><option value="">Choose a district</option></select></label>
-          <p class="od-legend"><i></i>Featured food stories</p>
-        </div>
+    <div class="atlas">
+      <header class="atlas-head">
+        <h2 id="od-title">30 Districts. Countless Flavours.</h2>
+        <p>Every corner of Odisha has a food story worth discovering.</p>
+      </header>
+      <div class="atlas-stage">
+        <div class="atlas-map" id="odMap" aria-busy="true"><p class="od-loading">Loading the map…</p></div>
+        <p class="atlas-hint" aria-hidden="true"><span class="hint-fine">Hover to preview, click to keep a story open.</span><span class="hint-touch">Tap any district to see its food story.</span></p>
       </div>
-      <aside class="od-panel" id="odPanel" aria-live="polite"></aside>
+      <aside class="atlas-story" id="odStory" aria-live="polite" aria-label="District food story"></aside>
     </div>
-    <div class="od-tray" id="odTray" role="list" aria-label="Featured food stories"></div>
   </section>
 
   <!-- 3 · Visit Swaadbhar -->

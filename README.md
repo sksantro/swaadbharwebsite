@@ -1,6 +1,6 @@
 # Swaadbhar Kitchen — website
 
-Phase 1: the landing page (hero slider, Odisha food map, Visit Us). Plain HTML, CSS and JavaScript modules: no build step, no dependencies.
+Phase 1: the landing page (hero slider, Odisha culinary atlas, Visit Us). Plain HTML, CSS and JavaScript modules: no build step, no dependencies.
 
 ## Run locally
 
@@ -19,11 +19,14 @@ Every push to `main` deploys to Vercel through `.github/workflows/deploy.yml`.
 
 | File | What it holds |
 |---|---|
-| `assets/config.js` | **Edit this one.** Phone, WhatsApp, address, opening hours, Instagram, navigation, WhatsApp messages, hero slides, food categories, Odisha food stories |
+| `assets/config.js` | **Edit this one.** Phone, WhatsApp, address, opening hours, Instagram, navigation, WhatsApp messages, hero slides, food categories |
+| `assets/odisha-food.js` | Food record for each of the 30 districts: dish, story, photo, sources, verification status, availability |
 | `assets/hero.js` | Hero slider and the "Our Food" category preview |
-| `assets/map.js` | Interactive Odisha district map and story cards |
+| `assets/map.js` | Odisha atlas: map drawing, hover intent, click/tap lock, keyboard navigation |
+| `assets/story-panel.js` | The food-story panel beside (desktop) or below (mobile) the map |
 | `assets/app.js` | Header, Visit Us section, footer credits, page start-up |
-| `assets/app.css` | All styles |
+| `assets/app.css` | Site styles |
+| `assets/atlas.css` | Odisha atlas styles |
 | `assets/odisha-districts.json` | District shapes and pin points for all 30 districts |
 | `assets/logo.webp` | The original Swaadbhar logo, resized only |
 
@@ -31,14 +34,14 @@ Every push to `main` deploys to Vercel through `.github/workflows/deploy.yml`.
 
 - **Opening hours**: set `openingHours: [{ days: 'Mon – Sun', time: '7:00 am – 11:00 pm' }]`. Until then the page says "Call or WhatsApp us for today's timings".
 - **Instagram**: set `instagramUrl` and the footer link appears.
-- **A dish is on the menu**: set `availableAtRestaurant: true` in its story; the button changes to "Order on WhatsApp".
-- **Add a district story**: add an entry under `FOOD_STORIES` using the district id from `odisha-districts.json` (e.g. `ganjam`). Its pin appears automatically. Only add dishes backed by reliable sources, and list them in `sources`.
+- **A dish is on the menu** (`assets/odisha-food.js`): set `availableAtRestaurant: true`; the button changes to "Ask About This Dish".
+- **A district in review** (`status: 'review'`: Boudh, Jagatsinghpur, Jajpur, Jharsuguda, Malkangiri, Nuapada, Subarnapur): once a dish is confirmed by a reliable source, fill in the record like the others and set `status: 'verified'` (or `'regional'` for a tradition shared across a region). Until then the map shows "story in review" and publishes nothing.
 - **Replace stock photos**: images marked `placeholder: true` are stand-ins; swap the URL for Swaadbhar's own photos.
 
 ## Data and photo credits
 
 - District boundaries: geoBoundaries gbOpen IND ADM2 (2021), from Pathways Data Pvt. Ltd. / lgdirectory.gov.in, under ODbL 1.0. The simplified `odisha-districts.json` is a derived database, also under ODbL 1.0.
-- Dish photos: Wikimedia Commons, CC BY-SA 4.0 (authors credited on the page).
+- Dish photos: Wikimedia Commons, CC BY-SA 3.0/4.0 (authors credited on the page). Districts without an openly licensed photo show the district outline instead.
 - Other photos: Unsplash (representative only).
 
 ## Not built yet (by design)
