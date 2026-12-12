@@ -108,6 +108,28 @@ h2 em,h1 em{font-style:italic;font-weight:300}
 .food-detail p{font-size:14.5px;color:var(--muted);max-width:30em}
 .food-detail p b{color:var(--text)}
 
+/* ---------------- visit ---------------- */
+.visit{min-height:100svh;display:flex;flex-direction:column;background:var(--char);color:var(--ivory);padding-top:calc(var(--hdr) + 40px)}
+.visit-in{width:var(--wrap);margin:0 auto;flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center;padding-bottom:48px}
+.visit h2{font-size:clamp(44px,5.6vw,84px)}
+.visit h2 em{color:var(--gold)}
+.visit-sub{color:rgba(255,248,237,.72);font-size:clamp(16px,1.3vw,18.5px);margin-top:18px;max-width:28em}
+.addr{font-style:normal;margin-top:30px;padding:22px 0;border-block:1px solid rgba(255,248,237,.12);font-size:17px;line-height:1.55}
+.addr b{display:block;font-family:var(--serif);font-weight:400;font-size:26px;margin-bottom:6px}
+.addr span{color:rgba(255,248,237,.8)}
+.visit-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.visit .btn-line{border-color:rgba(255,248,237,.3);color:var(--ivory)}
+.visit .btn-line:hover{border-color:var(--ivory)}
+.services{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.services li{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,248,237,.08);font-size:14px;font-weight:600}
+.services li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.hours{margin-top:16px;font-size:14px;color:rgba(255,248,237,.6)}
+.visit-map{border-radius:28px;overflow:hidden;background:#2a2622;height:min(560px,62vh);min-height:340px}
+.visit-map iframe{width:100%;height:100%;border:0;filter:saturate(.9)}
+.ftr{width:var(--wrap);margin:0 auto;display:flex;align-items:center;flex-wrap:wrap;gap:14px 22px;padding:20px 0 28px;border-top:1px solid rgba(255,248,237,.1);font-size:13.5px;color:rgba(255,248,237,.6)}
+.ftr img{width:40px;height:40px;border-radius:10px;background:#000}
+.ftr a:hover{color:var(--ivory)}
+.credits{margin-left:auto}
 .credits summary{cursor:pointer;list-style:none}
 .credits summary::-webkit-details-marker{display:none}
 .credits summary:hover{color:var(--ivory)}
