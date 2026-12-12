@@ -6,10 +6,10 @@
 <title>Swaadbhar Kitchen · Fresh, tasty, everyday</title>
 <meta name="description" content="Swaadbhar Kitchen cooks fresh, homestyle Indian thalis and daily tiffins. Order on WhatsApp.">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="icon" href="logo.webp">
+<link rel="icon" href="logo.avif">
 <meta property="og:title" content="Swaadbhar Kitchen">
 <meta property="og:description" content="Fresh, tasty, everyday. Homestyle thalis and tiffins delivered hot.">
-<meta property="og:image" content="https://www.swaadbharkitchen.com/logo.webp">
+<meta property="og:image" content="https://www.swaadbharkitchen.com/logo.avif">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hind:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
@@ -73,8 +73,8 @@
       linear-gradient(#FFFFFF, #FFF6EA),
       var(--kohl); }
   .hero-logo-wrap { position: relative; width: min(440px, 78vw); margin: 0 auto; }
-  .hero-logo-wrap::before { content: ""; position: absolute; inset: 12%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 170, 60, .35), transparent 65%); filter: blur(40px); z-index: -1; }
-  .hero-logo { width: 100%; height: auto; filter: drop-shadow(0 18px 30px rgba(227, 38, 27, .12)); }
+  .hero-logo-wrap::before { content: ""; position: absolute; inset: 12%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 170, 60, .16), transparent 62%); filter: blur(30px); z-index: -1; }
+  .hero-logo { width: 100%; height: auto; display: block; image-rendering: auto; }
   .hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 4.2vw, 52px); line-height: 1.15; margin-top: 8px; letter-spacing: .01em; }
   .hero h1 .deva { display: block; font-size: .62em; color: var(--ember); margin-bottom: 8px; letter-spacing: 0; }
   .hero p { max-width: 34em; margin: 18px auto 0; color: var(--ash); font-size: 19px; }
@@ -226,8 +226,8 @@
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
     .reveal.in { opacity: 1; transform: none; }
     .reveal-d1 { transition-delay: .1s } .reveal-d2 { transition-delay: .2s }
-    @keyframes logoIn { from { opacity: 0; transform: scale(.88); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
-    @keyframes glow { 0%, 100% { opacity: .7; transform: scale(1); } 50% { opacity: 1; transform: scale(1.08); } }
+    @keyframes logoIn { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+    @keyframes glow { 0%, 100% { opacity: .6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.04); } }
     @keyframes ember { 0% { opacity: 0; transform: translate(0, 0) scale(1); } 10% { opacity: .9; } 100% { opacity: 0; transform: translate(var(--dx, 20px), -85vh) scale(.3); } }
     @keyframes cue { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
     @keyframes marquee { to { transform: translateX(-50%); } }
@@ -263,7 +263,7 @@
 <header class="site-header" id="header">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Swaadbhar Kitchen home">
-      <img src="logo.webp" alt="" width="56" height="52">
+      <img src="logo.avif" alt="" width="56" height="52">
       <span class="brand-text">Swaadbhar<small>KITCHEN</small></span>
     </a>
     <nav class="nav" aria-label="Main">
@@ -281,7 +281,7 @@
     <div class="embers" aria-hidden="true"></div>
     <div class="wrap">
       <div class="hero-logo-wrap">
-        <img class="hero-logo" src="logo.webp" alt="Swaadbhar Kitchen logo: a steaming red handi held in a golden hand, with the words Fresh, tasty, everyday" width="1158" height="1082">
+        <img class="hero-logo" src="logo.avif" alt="Swaadbhar Kitchen logo: a steaming red handi held in a golden hand, with the words Fresh, tasty, everyday" width="640" height="594">
       </div>
       <h1 id="hero-title"><span class="deva" lang="hi">घर का स्वाद, हर रोज़</span>Homestyle Indian food, cooked fresh every morning</h1>
       <p>Thalis, curries and tiffins made in small batches with the masalas we grew up on. Packed hot and at your door within the hour.</p>
@@ -493,7 +493,7 @@
 <footer>
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Back to top">
-      <img src="logo.webp" alt="" width="72" height="67">
+      <img src="logo.avif" alt="" width="72" height="67">
       <span class="brand-text">Swaadbhar<small>KITCHEN</small></span>
     </a>
     <nav aria-label="Footer">
