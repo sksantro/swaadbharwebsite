@@ -268,6 +268,8 @@ export async function initOdishaMap() {
   });
   svg.addEventListener('focusin', e => { const id = idFrom(e.target); if (id && id !== locked && e.target.matches(':focus-visible')) lock(id); });
 
+  document.addEventListener('atlas:select', e => { if (districts.has(e.detail)) { lock(e.detail); setRoving(e.detail); } });
+
   /* ---- start on Cuttack; the map assembles the first time it scrolls into view ---- */
   if (!reduceMotion.matches) mapBox.classList.add('pre');
   setRoving('cuttack');

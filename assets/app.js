@@ -1,46 +1,16 @@
 /* Swaadbhar Kitchen — landing page entry point */
-import { RESTAURANT, MESSAGES, NAV, HERO_SLIDES, MAP_CREDIT, waLink, telLink, directionsLink, mapEmbedSrc } from './config.js';
+import { RESTAURANT, MESSAGES, HERO_SLIDES, MAP_CREDIT, waLink, telLink, directionsLink, mapEmbedSrc } from './config.js';
 import { initHero } from './hero.js';
 import { initOdishaMap } from './map.js';
+import { initNavigation } from './nav.js';
+import { NAV_PHOTOS } from './nav-config.js';
 import { DISTRICT_FOOD } from './odisha-food.js';
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-/* ---- header ---- */
-function navItem(n) {
-  return n.action
-    ? `<button type="button" data-action="${n.action}">${esc(n.label)}</button>`
-    : `<a href="${n.target || n.href}">${esc(n.label)}</a>`;
-}
-const nav = document.getElementById('nav'), mnav = document.getElementById('mnav'), menuBtn = document.getElementById('menuBtn');
-nav.innerHTML = NAV.map(navItem).join('');
-mnav.innerHTML = NAV.map(navItem).join('') + `<a href="${waLink(MESSAGES.general)}" target="_blank" rel="noopener" style="color:var(--wa)">WhatsApp Us</a>`;
-function setMenu(open) { mnav.hidden = !open; menuBtn.setAttribute('aria-expanded', open); menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); hdr.classList.toggle('solid', open || scrollY > 40); }
-menuBtn.onclick = () => setMenu(mnav.hidden);
-mnav.addEventListener('click', e => { if (e.target.closest('a,button')) setMenu(false); });
-
-const hdr = document.getElementById('hdr');
-let ticking = false;
-addEventListener('scroll', () => {
-  if (ticking) return; ticking = true;
-  requestAnimationFrame(() => { hdr.classList.toggle('solid', scrollY > 40 || !mnav.hidden); ticking = false; });
-}, { passive: true });
-
-// highlight the nav item for the section in view
-const sections = ['home', 'ourFood', 'taste-odisha', 'visit'].map(id => document.getElementById(id));
-let navTick = false;
-function markNav() {
-  navTick = false;
-  const line = innerHeight * 0.4;
-  let cur = sections[0];
-  for (const s of sections) if (s && s.getBoundingClientRect().top <= line) cur = s;
-  if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) cur = sections[3];
-  if (cur.id === 'ourFood') cur = sections[0].getBoundingClientRect().bottom > line ? sections[0] : cur;
-  nav.querySelectorAll('a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + cur.id));
-}
-addEventListener('scroll', () => { if (!navTick) { navTick = true; requestAnimationFrame(markNav); } }, { passive: true });
-markNav();
+/* ---- header & menus (assets/nav.js) ---- */
+initNavigation();
 
 /* ---- shared links ---- */
 document.querySelectorAll('[data-logo]').forEach(img => img.src = RESTAURANT.logo);
@@ -69,6 +39,7 @@ if (RESTAURANT.instagramUrl) { const ig = document.getElementById('igLink'); ig.
 /* ---- credits (required by the photo and map licences) ---- */
 const photoCredits = [
   ...HERO_SLIDES.filter(s => s.image.credit).map(s => `${esc(s.image.alt)}: ${esc(s.image.credit)} (Wikimedia Commons)`),
+  ...Object.values(NAV_PHOTOS).filter(p => p.credit && !Object.values(DISTRICT_FOOD).some(s => s.image?.src === p.src)).map(p => `${esc(p.alt)}: <a href="${p.page}" target="_blank" rel="noopener">${esc(p.credit)}</a>, via Wikimedia Commons`),
   ...Object.values(DISTRICT_FOOD).filter(s => s.image).map(s => `${esc(s.dish)}: <a href="${s.image.page}" target="_blank" rel="noopener">${esc(s.image.credit)}</a>, ${esc(s.image.license)}, via Wikimedia Commons`)
 ];
 document.getElementById('credits').innerHTML =
