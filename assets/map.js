@@ -97,7 +97,7 @@ export async function initOdishaMap() {
     .map(d => `<option value="${d.id}">${esc(d.name)}${FOOD_STORIES[d.id] ? ' · ' + esc(FOOD_STORIES[d.id].dish) : ''}</option>`).join('');
 
   // ---- state ----
-  let locked = null, hovered = null;
+  let locked = null, hovered = null, suppressUntil = 0;
   const pathOf = id => gD.querySelector(`[data-id="${id}"]`);
   const pinOf = id => gP.querySelector(`[data-id="${id}"]`);
 
@@ -158,7 +158,7 @@ export async function initOdishaMap() {
     if (FOOD_STORIES[id]) {
       note.hidden = true;
       tray.querySelectorAll('.card').forEach(c => c.classList.toggle('act', c.dataset.id === id));
-      if (!fromTray) { const c = tray.querySelector(`[data-id="${id}"]`); tray.scrollTo({ left: c.offsetLeft - 18, behavior: 'smooth' }); }
+      if (!fromTray) { suppressUntil = performance.now() + 900; const c = tray.querySelector(`[data-id="${id}"]`); tray.scrollTo({ left: c.offsetLeft - 18, behavior: 'smooth' }); }
     } else {
       tray.querySelectorAll('.card').forEach(c => c.classList.remove('act'));
       note.innerHTML = `<b>${esc(byId[id].name)}</b>: we're still gathering this district's food story. <a href="${waLink(`Hi Swaadbhar Kitchen, I have a food suggestion for ${byId[id].name} district on your Odisha food map.`)}" target="_blank" rel="noopener" style="color:var(--wa);font-weight:700">Suggest a dish</a>`;
@@ -191,13 +191,24 @@ export async function initOdishaMap() {
   });
   select.addEventListener('change', () => { const id = select.value || null; isDesktop() ? lock(id) : selectMobile(id); });
 
-  // tray → map sync while swiping
-  const io = new IntersectionObserver(es => {
-    if (isDesktop()) return;
-    const best = es.filter(x => x.isIntersecting && x.intersectionRatio > 0.6).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-    if (best) selectMobile(best.target.dataset.id, true);
-  }, { root: tray, threshold: [0.6, 0.9] });
-  tray.querySelectorAll('.card').forEach(c => io.observe(c));
+  // tray → map sync while swiping (ignores the tray's own programmatic scrolling)
+  let trayT;
+  tray.addEventListener('scroll', () => {
+    clearTimeout(trayT);
+    trayT = setTimeout(() => {
+      if (isDesktop() || performance.now() < suppressUntil) return;
+      const tr = tray.getBoundingClientRect();
+      const vis = [...tray.querySelectorAll('.card')].map(c => {
+        const r = c.getBoundingClientRect();
+        return { id: c.dataset.id, f: Math.max(0, Math.min(r.right, tr.right) - Math.max(r.left, tr.left)) / r.width };
+      });
+      const cur = vis.find(v => v.id === locked);
+      if (cur && cur.f > 0.9) return;                    // selected card is still fully in view
+      const best = vis.reduce((a, b) => (b.f > a.f + 0.05 ? b : a));
+      if (best.f > 0.6) selectMobile(best.id, true);
+    }, 140);
+  }, { passive: true });
+  if (!isDesktop()) selectMobile(featured[0].id, true);
 
   renderPanel();
   hoverMQ.addEventListener('change', () => { hovered = null; note.hidden = true; lock(null); });
