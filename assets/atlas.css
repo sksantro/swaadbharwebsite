@@ -91,7 +91,7 @@ img.sp-layer{object-fit:cover}
   .odisha{padding:calc(var(--hdr) + 16px) 0 32px}
   .atlas-head h2{font-size:clamp(32px,9vw,44px)}
   .atlas-head p{font-size:15px;margin-top:6px}
-  .atlas-map{margin:8px -10px 0}
+  .atlas-map{margin:8px auto 0;max-width:560px}
   .od-lbl{font-size:30px;stroke-width:8px}
   .atlas-story{margin-top:8px}
   .atlas-hint{font-size:12.5px;margin-top:2px}
