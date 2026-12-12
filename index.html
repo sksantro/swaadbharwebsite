@@ -3,203 +3,342 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Swaad Bhar Kitchen · Homestyle thalis and tiffins</title>
-<meta name="description" content="Swaad Bhar Kitchen cooks fresh, homestyle Indian thalis and daily tiffins. Order on WhatsApp.">
-<meta name="theme-color" content="#1F4D2B">
+<title>Swaadbhar Kitchen · Fresh, tasty, everyday</title>
+<meta name="description" content="Swaadbhar Kitchen cooks fresh, homestyle Indian thalis and daily tiffins. Order on WhatsApp.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="logo.webp">
+<meta property="og:title" content="Swaadbhar Kitchen">
+<meta property="og:description" content="Fresh, tasty, everyday. Homestyle thalis and tiffins delivered hot.">
+<meta property="og:image" content="https://www.swaadbharkitchen.com/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hind:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hind:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
 <style>
   :root {
-    --leaf: #1F4D2B;
-    --leaf-dark: #143520;
-    --haldi: #E8A317;
-    --steel: #D5DADD;
-    --steel-light: #EEF1EF;
-    --ink: #1A1F1C;
-    --mirch: #B3261E;
-    --muted: #55605A;
-    --display: "Bricolage Grotesque", "Hind", sans-serif;
+    --kohl: #FFFFFF;
+    --kohl-2: #FFF6EA;
+    --kohl-3: #FFFFFF;
+    --ember: #E3261B;
+    --saffron: #FF8A1E;
+    --gold: #F5B21A;
+    --leaf: #5BB531;
+    --cream: #3A140D;
+    --gold-text: #B0650A;
+    --ash: #7A5A4E;
+    --line: rgba(58, 20, 13, .12);
+    --fire: linear-gradient(100deg, #FFD54A 0%, #F5B21A 35%, #FF8A1E 65%, #E3261B 100%);
+    --display: "Marcellus", Georgia, serif;
     --body: "Hind", system-ui, sans-serif;
     --deva: "Tiro Devanagari Hindi", serif;
+    --ease: cubic-bezier(.2, .8, .2, 1);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { font-family: var(--body); font-size: 18px; line-height: 1.6; color: var(--ink); background: var(--steel-light); }
+  body { font-family: var(--body); font-size: 18px; line-height: 1.65; color: var(--cream); background: var(--kohl); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
   a { color: inherit; }
-  img, svg { display: block; max-width: 100%; }
-  :focus-visible { outline: 3px solid var(--haldi); outline-offset: 3px; border-radius: 4px; }
-  .wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
+  img { display: block; max-width: 100%; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 6px; }
+  .wrap { width: min(1160px, 100% - 48px); margin-inline: auto; }
+  .deva { font-family: var(--deva); }
 
-  /* Header */
-  .site-header { background: var(--leaf); color: #fff; }
-  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 18px; }
-  .brand { display: flex; align-items: baseline; gap: 12px; text-decoration: none; }
-  .brand-deva { font-family: var(--deva); font-size: 28px; line-height: 1; color: var(--haldi); }
-  .brand-name { font-family: var(--display); font-weight: 700; font-size: 18px; }
-  .nav { display: flex; gap: 28px; align-items: center; font-weight: 500; }
-  .nav a { text-decoration: none; opacity: .88; }
-  .nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
-  .btn { display: inline-flex; align-items: center; gap: 10px; font-family: var(--body); font-weight: 600; font-size: 17px; text-decoration: none; padding: 12px 22px; border-radius: 999px; border: 2px solid transparent; cursor: pointer; }
-  .btn-haldi { background: var(--haldi); color: var(--ink); }
-  .btn-haldi:hover { background: #F2B53A; }
-  .btn-outline { border-color: currentColor; }
-  .btn-outline:hover { background: rgba(255,255,255,.1); }
+  /* ---------- Buttons ---------- */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font: 600 17px/1 var(--body); text-decoration: none; padding: 16px 28px; border-radius: 999px; border: 1.5px solid transparent; cursor: pointer; transition: transform .25s var(--ease), box-shadow .25s var(--ease), background-color .25s; }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .btn-fire { background: var(--fire); color: #2A0A04; box-shadow: 0 8px 30px rgba(255, 120, 30, .28); }
+  .btn-fire:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(255, 120, 30, .42); }
+  .btn-ghost { border-color: rgba(58, 20, 13, .25); color: var(--cream); background: #fff; }
+  .btn-ghost:hover { border-color: var(--ember); color: var(--ember); }
 
-  /* Hero */
-  .hero { background: var(--leaf); color: #fff; padding: 56px 0 96px; overflow: hidden; }
-  .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
-  .hero h1 { font-family: var(--display); font-weight: 800; font-size: clamp(44px, 6.4vw, 84px); line-height: .98; letter-spacing: -0.02em; }
-  .hero p { margin-top: 24px; font-size: 20px; max-width: 30em; color: #DCE7DF; }
-  .hero-actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px; }
-  .hero-note { margin-top: 22px; font-size: 15px; color: #B9CDBF; }
+  /* ---------- Header ---------- */
+  .site-header { position: fixed; inset: 0 0 auto; z-index: 50; transition: background-color .35s, backdrop-filter .35s, border-color .35s; border-bottom: 1px solid transparent; }
+  .site-header.scrolled { box-shadow: 0 6px 30px rgba(90, 22, 14, .06); background: rgba(255, 255, 255, .86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--line); }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand img { width: 56px; height: auto; }
+  .brand-text { font-family: var(--display); font-size: 21px; letter-spacing: .02em; }
+  .brand-text small { display: block; font-family: var(--body); font-size: 12px; letter-spacing: .3em; color: var(--ash); margin-top: -2px; }
+  .nav { display: flex; align-items: center; gap: 34px; font-weight: 500; font-size: 16px; }
+  .nav a:not(.btn) { text-decoration: none; color: var(--ash); transition: color .2s; position: relative; }
+  .nav a:not(.btn):hover { color: var(--cream); }
+  .nav a:not(.btn)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1.5px; background: var(--ember); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
+  .nav a:not(.btn):hover::after { transform: scaleX(1); }
+  .nav .btn { padding: 12px 22px; font-size: 15px; }
 
-  /* Thali (signature element) */
-  .thali-wrap { position: relative; }
+  /* ---------- Hero ---------- */
+  .hero { position: relative; min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 120px 0 80px; overflow: hidden; isolation: isolate; }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: -2;
+    background:
+      radial-gradient(60% 50% at 50% 40%, rgba(255, 170, 60, .22), transparent 70%),
+      radial-gradient(40% 35% at 50% 38%, rgba(227, 38, 27, .10), transparent 70%),
+      linear-gradient(#FFFFFF, #FFF6EA),
+      var(--kohl); }
+  .hero-logo-wrap { position: relative; width: min(440px, 78vw); margin: 0 auto; }
+  .hero-logo-wrap::before { content: ""; position: absolute; inset: 12%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 170, 60, .35), transparent 65%); filter: blur(40px); z-index: -1; }
+  .hero-logo { width: 100%; height: auto; filter: drop-shadow(0 18px 30px rgba(227, 38, 27, .12)); }
+  .hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 4.2vw, 52px); line-height: 1.15; margin-top: 8px; letter-spacing: .01em; }
+  .hero h1 .deva { display: block; font-size: .62em; color: var(--ember); margin-bottom: 8px; letter-spacing: 0; }
+  .hero p { max-width: 34em; margin: 18px auto 0; color: var(--ash); font-size: 19px; }
+  .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 36px; }
+  .hero-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin-top: 34px; font-size: 15px; color: var(--ash); }
+  .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
+  .hero-meta i { width: 7px; height: 7px; border-radius: 50%; background: var(--leaf); box-shadow: 0 0 10px var(--leaf); }
+
+  /* embers */
+  .embers { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .embers span { position: absolute; bottom: -10px; width: 4px; height: 4px; border-radius: 50%; background: var(--saffron); box-shadow: 0 0 8px 2px rgba(255, 138, 30, .55); opacity: 0; }
+
+  .scroll-cue { position: absolute; bottom: 28px; left: 50%; translate: -50% 0; width: 26px; height: 42px; border: 1.5px solid rgba(58, 20, 13, .3); border-radius: 14px; }
+  .scroll-cue::after { content: ""; position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--gold); }
+
+  /* ---------- Marquee ---------- */
+  .marquee { border-block: 1px solid var(--line); background: var(--kohl-2); overflow: hidden; padding: 18px 0; }
+  .marquee-track { display: flex; width: max-content; gap: 0; }
+  .marquee-track span { display: inline-flex; align-items: center; gap: 28px; padding-right: 28px; font-family: var(--display); font-size: 22px; white-space: nowrap; color: var(--cream); }
+  .marquee-track span::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ember); }
+  .marquee-track .deva { color: var(--ember); font-size: 22px; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 120px 0; position: relative; }
+  .head { max-width: 680px; margin-bottom: 56px; }
+  .head.center { margin-inline: auto; text-align: center; }
+  .kicker { font-family: var(--deva); color: var(--ember); font-size: 22px; display: block; margin-bottom: 6px; }
+  h2 { font-family: var(--display); font-weight: 400; font-size: clamp(36px, 4.6vw, 58px); line-height: 1.08; letter-spacing: .005em; }
+  .head p { margin-top: 18px; color: var(--ash); font-size: 19px; }
+
+  /* ---------- Promise ---------- */
+  .promise-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line); }
+  .promise { padding: 40px 36px 8px 0; }
+  .promise + .promise { padding-left: 36px; border-left: 1px solid var(--line); }
+  .promise svg { width: 44px; height: 44px; margin-bottom: 22px; }
+  .promise h3 { font-family: var(--display); font-weight: 400; font-size: 26px; }
+  .promise p { color: var(--ash); margin-top: 10px; }
+
+  /* ---------- Thali feature ---------- */
+  .feature { background: var(--kohl-2); }
+  .feature .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
   .thali { position: relative; aspect-ratio: 1; width: min(100%, 500px); margin-inline: auto; border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #F7F9FA 0%, #D9DEE1 45%, #AEB5BA 100%);
-    box-shadow: inset 0 0 0 14px #C3C9CD, inset 0 0 0 16px #E9ECEE, 0 30px 60px rgba(0,0,0,.35); }
+    background: radial-gradient(circle at 35% 28%, #F4F6F7 0%, #C9CFD3 42%, #7F878D 100%);
+    box-shadow: inset 0 0 0 14px #B3BABF, inset 0 0 0 16px #E2E6E8, 0 30px 60px rgba(90, 40, 20, .22), 0 0 120px rgba(255, 150, 40, .18); }
   .katori { position: absolute; border-radius: 50%; display: grid; place-items: center; text-align: center;
-    background: radial-gradient(circle at 40% 35%, #FBFCFC, #BFC6CA 70%, #9AA2A7);
-    box-shadow: 0 6px 14px rgba(0,0,0,.25); }
-  .katori span { display: grid; place-items: center; width: 78%; aspect-ratio: 1; border-radius: 50%; font-family: var(--display); font-weight: 700; font-size: clamp(11px, 1.35vw, 15px); line-height: 1.15; color: #fff; padding: 6px; }
-  .k1 { width: 30%; aspect-ratio: 1; top: 10%; left: 18%; }
-  .k1 span { background: radial-gradient(circle at 40% 35%, #F3C24A, #D48A0C); color: var(--ink); }
-  .k2 { width: 30%; aspect-ratio: 1; top: 8%; right: 16%; }
-  .k2 span { background: radial-gradient(circle at 40% 35%, #8A4A2B, #5B2B17); }
-  .k3 { width: 28%; aspect-ratio: 1; top: 40%; right: 8%; }
-  .k3 span { background: radial-gradient(circle at 40% 35%, #4F8A3A, #2E5E22); }
-  .k4 { width: 24%; aspect-ratio: 1; bottom: 12%; right: 26%; }
-  .k4 span { background: radial-gradient(circle at 40% 35%, #FFFFFF, #E4E2DA); color: var(--ink); }
-  .rice { position: absolute; width: 36%; aspect-ratio: 1.15; left: 12%; bottom: 14%; border-radius: 50%;
-    background: radial-gradient(circle at 45% 40%, #FFFFFF, #ECE9DF 70%); display: grid; place-items: center;
-    font-family: var(--display); font-weight: 700; font-size: clamp(12px, 1.4vw, 16px); color: var(--muted); }
-  .roti { position: absolute; width: 24%; aspect-ratio: 1; top: 37%; left: 37%; border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, #E9C78F, #C99A55 75%); display: grid; place-items: center;
-    font-family: var(--display); font-weight: 700; font-size: clamp(12px, 1.4vw, 16px); color: #5B3A12;
-    box-shadow: 10px 6px 0 -2px #D7B073; }
-  .thali-caption { margin-top: 22px; text-align: center; font-size: 15px; color: #B9CDBF; }
+    background: radial-gradient(circle at 40% 35%, #FBFCFC, #B8C0C5 70%, #8E979D); box-shadow: 0 8px 18px rgba(0, 0, 0, .35); transition: transform .4s var(--ease); }
+  .katori span { display: grid; place-items: center; width: 78%; aspect-ratio: 1; border-radius: 50%; font: 600 clamp(11px, 1.3vw, 15px)/1.15 var(--body); color: #fff; padding: 6px; }
+  .thali:hover .katori { transform: translateY(-3px); }
+  .k1 { width: 30%; aspect-ratio: 1; top: 10%; left: 18%; } .k1 span { background: radial-gradient(circle at 40% 35%, #F3C24A, #D48A0C); color: #3A2400; }
+  .k2 { width: 30%; aspect-ratio: 1; top: 8%; right: 16%; } .k2 span { background: radial-gradient(circle at 40% 35%, #8A4A2B, #5B2B17); }
+  .k3 { width: 28%; aspect-ratio: 1; top: 40%; right: 8%; } .k3 span { background: radial-gradient(circle at 40% 35%, #4F8A3A, #2E5E22); }
+  .k4 { width: 24%; aspect-ratio: 1; bottom: 12%; right: 26%; } .k4 span { background: radial-gradient(circle at 40% 35%, #FFFFFF, #E4E2DA); color: #3A3A3A; }
+  .rice { position: absolute; width: 36%; aspect-ratio: 1.15; left: 12%; bottom: 14%; border-radius: 50%; background: radial-gradient(circle at 45% 40%, #FFFFFF, #ECE9DF 70%); display: grid; place-items: center; font: 600 clamp(12px, 1.4vw, 16px) var(--body); color: #6B6355; }
+  .roti { position: absolute; width: 24%; aspect-ratio: 1; top: 37%; left: 37%; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #E9C78F, #C99A55 75%); display: grid; place-items: center; font: 600 clamp(12px, 1.4vw, 16px) var(--body); color: #5B3A12; box-shadow: 10px 6px 0 -2px #D7B073; }
+  .steam { position: absolute; top: -18%; left: 22%; width: 22%; height: 30%; pointer-events: none; }
+  .steam path { fill: none; stroke: rgba(176, 101, 10, .35); stroke-width: 3; stroke-linecap: round; }
+  .feature-list { list-style: none; margin-top: 32px; border-top: 1px solid var(--line); }
+  .feature-list li { display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .feature-list li span:last-child { color: var(--ash); }
+  .price-big { display: flex; align-items: baseline; gap: 14px; margin-top: 32px; }
+  .price-big strong { font-family: var(--display); font-weight: 400; font-size: 64px; line-height: 1; background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .price-big span { color: var(--ash); }
+  .feature .btn { margin-top: 32px; }
 
+  /* ---------- Menu ---------- */
+  .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
+  .tab { font: 500 16px var(--body); color: var(--ash); background: transparent; border: 1px solid var(--line); padding: 10px 20px; border-radius: 999px; cursor: pointer; transition: all .25s var(--ease); }
+  .tab:hover { color: var(--cream); border-color: rgba(58, 20, 13, .3); }
+  .tab[aria-selected="true"] { background: var(--ember); color: #fff; border-color: var(--ember); }
+  .menu-panel { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 64px; }
+  .menu-panel[hidden] { display: none; }
+  .menu-panel.show .dish { animation: rise .5s var(--ease) both; }
+  .menu-panel.show .dish:nth-child(2) { animation-delay: .04s } .menu-panel.show .dish:nth-child(3) { animation-delay: .08s }
+  .menu-panel.show .dish:nth-child(4) { animation-delay: .12s } .menu-panel.show .dish:nth-child(5) { animation-delay: .16s }
+  .menu-panel.show .dish:nth-child(6) { animation-delay: .2s }
+  .dish { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 4px 16px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .dish-name { font-family: var(--display); font-size: 23px; display: flex; align-items: center; gap: 12px; }
+  .dish-name::after { content: ""; flex: 1; min-width: 20px; border-bottom: 1px dotted rgba(58, 20, 13, .25); transform: translateY(-5px); }
+  .dish-price { font-family: var(--display); font-size: 23px; color: var(--ember); }
+  .dish-desc { grid-column: 1 / -1; color: var(--ash); font-size: 16px; }
+  .tag { font: 600 12px var(--body); color: #3A1A00; background: var(--gold); border-radius: 999px; padding: 2px 9px; letter-spacing: .02em; }
+  .veg { flex: none; width: 15px; height: 15px; border: 1.5px solid var(--leaf); border-radius: 3px; display: grid; place-items: center; }
+  .veg::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--leaf); }
+  .menu-note { margin-top: 32px; color: var(--ash); font-size: 15px; }
+
+  /* ---------- Tiffin ---------- */
+  .tiffin { background: radial-gradient(70% 80% at 85% 10%, rgba(255, 170, 60, .18), transparent 60%), var(--kohl-2); }
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .plan { position: relative; border: 1px solid var(--line); border-radius: 22px; padding: 36px 32px 32px; background: #fff; box-shadow: 0 10px 40px rgba(90, 40, 20, .06); transition: transform .35s var(--ease), border-color .35s; }
+  .plan:hover { transform: translateY(-4px); border-color: rgba(227, 38, 27, .35); box-shadow: 0 18px 50px rgba(90, 40, 20, .1); }
+  .plan.featured { border-color: transparent; background: linear-gradient(var(--kohl-3), var(--kohl-3)) padding-box, var(--fire) border-box; border: 1.5px solid transparent; }
+  .plan .badge { position: absolute; top: -13px; left: 32px; font: 600 13px var(--body); background: var(--fire); color: #2A0A04; padding: 4px 14px; border-radius: 999px; }
+  .plan h3 { font-family: var(--display); font-weight: 400; font-size: 26px; }
+  .plan .amount { font-family: var(--display); font-size: 52px; line-height: 1; margin-top: 20px; }
+  .plan .per { color: var(--ash); font-size: 16px; margin-top: 8px; }
+  .plan ul { list-style: none; margin: 26px 0 30px; }
+  .plan li { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; font-size: 16px; }
+  .plan li svg { width: 18px; height: 18px; flex: none; margin-top: 4px; color: var(--leaf); }
+  .plan .btn { width: 100%; }
+
+  /* ---------- Steps ---------- */
+  .steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; counter-reset: s; position: relative; }
+  .steps::before { content: ""; position: absolute; top: 31px; left: 32px; right: calc(33.33% - 32px); height: 1px; background: linear-gradient(90deg, var(--gold), var(--ember)); opacity: .5; }
+  .steps li { counter-increment: s; position: relative; }
+  .steps li::before { content: counter(s); position: relative; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #fff; border: 1.5px solid var(--ember); font-family: var(--display); font-size: 26px; color: var(--ember); margin-bottom: 26px; }
+  .steps h3 { font-family: var(--display); font-weight: 400; font-size: 25px; }
+  .steps p { color: var(--ash); margin-top: 8px; }
+
+  /* ---------- CTA / Contact ---------- */
+  .contact .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 72px; align-items: start; }
+  .cta-card { border-radius: 28px; padding: 56px; background: radial-gradient(90% 120% at 0% 0%, rgba(255, 190, 80, .30), transparent 60%), radial-gradient(90% 120% at 100% 100%, rgba(227, 38, 27, .12), transparent 60%), #FFF6EA; border: 1px solid var(--line); }
+  .cta-card h2 { font-size: clamp(34px, 4vw, 50px); }
+  .cta-card p { color: var(--ash); margin-top: 16px; font-size: 19px; }
+  .cta-card .btn { margin-top: 32px; }
+  .info { list-style: none; }
+  .info li { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .info li:first-child { border-top: 1px solid var(--line); }
+  .info b { font-weight: 600; color: var(--gold-text); }
+  .info a { text-underline-offset: 4px; text-decoration-color: rgba(58, 20, 13, .3); }
+  .info a:hover { text-decoration-color: var(--ember); }
+
+  /* ---------- Footer ---------- */
+  footer { border-top: 1px solid var(--line); padding: 56px 0 40px; color: var(--ash); font-size: 15px; }
+  footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+  footer .brand img { width: 72px; height: auto; }
+  footer nav { display: flex; gap: 26px; }
+  footer nav a { text-decoration: none; } footer nav a:hover { color: var(--cream); }
+
+  /* ---------- Floating WhatsApp ---------- */
+  .wa-float { position: fixed; right: 22px; bottom: 22px; z-index: 60; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: #25D366; color: #fff; box-shadow: 0 10px 30px rgba(37, 211, 102, .35); transition: transform .25s var(--ease); }
+  .wa-float:hover { transform: scale(1.08); }
+  .wa-float svg { width: 30px; height: 30px; }
+  .wa-float::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #25D366; opacity: 0; }
+
+  /* ---------- Motion ---------- */
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: no-preference) {
-    .thali { animation: settle 1.1s cubic-bezier(.2,.8,.2,1) both; }
-    .katori, .rice, .roti { animation: drop .6s cubic-bezier(.2,.8,.2,1) both; }
-    .k1 { animation-delay: .5s } .k2 { animation-delay: .62s } .k3 { animation-delay: .74s }
-    .k4 { animation-delay: .86s } .rice { animation-delay: .98s } .roti { animation-delay: 1.1s }
-    @keyframes settle { from { transform: rotate(-25deg) scale(.9); opacity: 0 } to { transform: none; opacity: 1 } }
-    @keyframes drop { from { transform: translateY(-18px) scale(1.08); opacity: 0 } to { transform: none; opacity: 1 } }
+    .hero-logo-wrap { animation: logoIn 1.4s var(--ease) both; }
+    .hero-logo-wrap::before { animation: glow 4.5s ease-in-out 1.4s infinite; }
+    .hero h1, .hero p, .hero-actions, .hero-meta { animation: rise .9s var(--ease) both; }
+    .hero h1 { animation-delay: .55s } .hero p { animation-delay: .7s } .hero-actions { animation-delay: .85s } .hero-meta { animation-delay: 1s }
+    .embers span { animation: ember linear infinite; }
+    .scroll-cue::after { animation: cue 2s var(--ease) infinite; }
+    .marquee-track { animation: marquee 40s linear infinite; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    .steam path { stroke-dasharray: 60 140; animation: steam 3.2s ease-in-out infinite; }
+    .steam path:nth-child(2) { animation-delay: .9s } .steam path:nth-child(3) { animation-delay: 1.8s }
+    .wa-float::before { animation: ping 2.6s var(--ease) 3s infinite; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+    .reveal.in { opacity: 1; transform: none; }
+    .reveal-d1 { transition-delay: .1s } .reveal-d2 { transition-delay: .2s }
+    @keyframes logoIn { from { opacity: 0; transform: scale(.88); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+    @keyframes glow { 0%, 100% { opacity: .7; transform: scale(1); } 50% { opacity: 1; transform: scale(1.08); } }
+    @keyframes ember { 0% { opacity: 0; transform: translate(0, 0) scale(1); } 10% { opacity: .9; } 100% { opacity: 0; transform: translate(var(--dx, 20px), -85vh) scale(.3); } }
+    @keyframes cue { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    @keyframes steam { 0% { stroke-dashoffset: 200; opacity: 0; } 30% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @keyframes ping { 0% { opacity: .7; transform: scale(1); } 100% { opacity: 0; transform: scale(1.6); } }
   }
 
-  /* Sections */
-  section { padding: 96px 0; }
-  .section-head { max-width: 640px; margin-bottom: 48px; }
-  h2 { font-family: var(--display); font-weight: 800; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.05; letter-spacing: -0.015em; }
-  .section-head p { margin-top: 16px; color: var(--muted); font-size: 19px; }
-
-  /* Menu */
-  .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 72px; }
-  .menu-group h3 { font-family: var(--display); font-weight: 700; font-size: 24px; padding-bottom: 12px; border-bottom: 3px solid var(--ink); margin-bottom: 8px; }
-  .menu-group + .menu-group { }
-  .dish { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; padding: 16px 0; border-bottom: 1px solid var(--steel); }
-  .dish-name { font-weight: 600; font-size: 19px; }
-  .dish-price { font-family: var(--display); font-weight: 700; font-size: 19px; }
-  .dish-desc { grid-column: 1 / -1; color: var(--muted); font-size: 16px; }
-  .veg { display: inline-block; width: 14px; height: 14px; border: 2px solid #2E7D32; border-radius: 2px; margin-right: 8px; position: relative; top: 1px; }
-  .veg::after { content: ""; position: absolute; inset: 2px; border-radius: 50%; background: #2E7D32; }
-  .menu-foot { margin-top: 28px; font-size: 15px; color: var(--muted); }
-
-  /* Tiffin plans */
-  .tiffin { background: var(--haldi); }
-  .plans { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 3px solid var(--ink); }
-  .plan { padding: 32px 28px 8px 0; }
-  .plan + .plan { padding-left: 28px; border-left: 1px solid rgba(26,31,28,.25); }
-  .plan h3 { font-family: var(--display); font-weight: 700; font-size: 26px; }
-  .plan .price { font-family: var(--display); font-weight: 800; font-size: 48px; line-height: 1; margin-top: 18px; }
-  .plan .per { font-size: 16px; color: #4A3A12; margin-top: 6px; }
-  .plan ul { list-style: none; margin-top: 22px; }
-  .plan li { padding: 8px 0; border-top: 1px solid rgba(26,31,28,.18); font-size: 17px; }
-  .plan.popular .price { color: var(--leaf-dark); }
-  .plan-tag { display: inline-block; margin-left: 10px; font-family: var(--body); font-size: 14px; font-weight: 600; background: var(--leaf); color: #fff; padding: 2px 10px; border-radius: 999px; vertical-align: middle; }
-  .tiffin .btn { margin-top: 40px; background: var(--ink); color: #fff; }
-  .tiffin .btn:hover { background: var(--leaf-dark); }
-
-  /* How to order */
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; list-style: none; counter-reset: step; }
-  .steps li { counter-increment: step; }
-  .steps li::before { content: counter(step); display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--leaf); color: var(--haldi); font-family: var(--display); font-weight: 800; font-size: 26px; margin-bottom: 20px; }
-  .steps h3 { font-family: var(--display); font-weight: 700; font-size: 22px; }
-  .steps p { margin-top: 8px; color: var(--muted); }
-
-  /* Visit / contact */
-  .contact { background: var(--ink); color: #fff; }
-  .contact .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: start; }
-  .contact h2 { color: #fff; }
-  .contact p { margin-top: 16px; color: #C4CCC7; font-size: 19px; max-width: 30em; }
-  .contact .btn { margin-top: 32px; }
-  .info { display: grid; gap: 0; }
-  .info div { padding: 18px 0; border-bottom: 1px solid #39413C; display: grid; grid-template-columns: 110px 1fr; gap: 16px; }
-  .info dt { color: var(--haldi); font-weight: 600; }
-  .info dd { color: #E6EBE8; }
-  .info dd a { text-underline-offset: 3px; }
-
-  footer { background: var(--leaf-dark); color: #A9BFB0; font-size: 15px; padding: 28px 0; }
-  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  footer .brand-deva { font-size: 20px; }
-
-  .wa-icon { width: 20px; height: 20px; }
-
-  @media (max-width: 900px) {
-    .hero .wrap, .contact .wrap { grid-template-columns: 1fr; }
-    .hero { padding-top: 40px; }
-    .thali-wrap { max-width: 440px; margin-inline: auto; width: 100%; }
-    .menu-grid { grid-template-columns: 1fr; gap: 48px; }
-    .plans { grid-template-columns: 1fr; }
-    .plan, .plan + .plan { padding: 28px 0 8px; border-left: 0; }
-    .plan + .plan { border-top: 1px solid rgba(26,31,28,.25); }
-    .steps { grid-template-columns: 1fr; gap: 36px; }
+  /* ---------- Responsive ---------- */
+  @media (max-width: 960px) {
     .nav a:not(.btn) { display: none; }
+    .feature .wrap, .contact .wrap { grid-template-columns: 1fr; gap: 56px; }
+    .menu-panel { grid-template-columns: 1fr; }
+    .plans { grid-template-columns: 1fr; max-width: 480px; }
+    .promise-grid { grid-template-columns: 1fr; }
+    .promise, .promise + .promise { padding: 32px 0 8px; border-left: 0; }
+    .promise + .promise { border-top: 1px solid var(--line); }
+    .steps { grid-template-columns: 1fr; gap: 40px; }
+    .steps::before { display: none; }
   }
-  @media (max-width: 520px) {
+  @media (max-width: 560px) {
     body { font-size: 17px; }
-    section { padding: 72px 0; }
-    .brand-name { display: none; }
-    .info div { grid-template-columns: 1fr; gap: 2px; }
+    section { padding: 88px 0; }
+    .brand-text { display: none; }
+    .cta-card { padding: 36px 26px; }
+    .info li { grid-template-columns: 1fr; gap: 2px; }
+    .dish-name, .dish-price { font-size: 20px; }
+    footer .wrap { flex-direction: column; align-items: flex-start; }
   }
 </style>
 </head>
 <body>
 
-<header class="site-header">
+<header class="site-header" id="header">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Swaad Bhar Kitchen home">
-      <span class="brand-deva" lang="hi">स्वाद भर</span>
-      <span class="brand-name">Swaad Bhar Kitchen</span>
+    <a class="brand" href="#top" aria-label="Swaadbhar Kitchen home">
+      <img src="logo.webp" alt="" width="56" height="52">
+      <span class="brand-text">Swaadbhar<small>KITCHEN</small></span>
     </a>
     <nav class="nav" aria-label="Main">
       <a href="#menu">Menu</a>
+      <a href="#thali">Today's thali</a>
       <a href="#tiffin">Tiffin plans</a>
       <a href="#contact">Contact</a>
-      <a class="btn btn-haldi" href="https://wa.me/910000000000?text=Hi%20Swaad%20Bhar%20Kitchen%2C%20I%27d%20like%20to%20order" target="_blank" rel="noopener">Order on WhatsApp</a>
+      <a class="btn btn-fire" href="https://wa.me/910000000000?text=Hi%20Swaadbhar%20Kitchen%2C%20I%27d%20like%20to%20order" target="_blank" rel="noopener">Order now</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
   <section class="hero" aria-labelledby="hero-title">
+    <div class="embers" aria-hidden="true"></div>
     <div class="wrap">
-      <div>
-        <h1 id="hero-title">Ghar jaisa khana, delivered hot.</h1>
-        <p>Dal, sabzi, roti and rice cooked fresh every morning in small batches, with the same masalas we use at home. No shortcuts, no leftovers.</p>
-        <div class="hero-actions">
-          <a class="btn btn-haldi" href="https://wa.me/910000000000?text=Hi%20Swaad%20Bhar%20Kitchen%2C%20I%27d%20like%20to%20order" target="_blank" rel="noopener">
-            <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
-            Order on WhatsApp
-          </a>
-          <a class="btn btn-outline" href="#menu">See today's menu</a>
-        </div>
-        <p class="hero-note">Lunch orders close at 11 am. Dinner orders close at 6 pm.</p>
+      <div class="hero-logo-wrap">
+        <img class="hero-logo" src="logo.webp" alt="Swaadbhar Kitchen logo: a steaming red handi held in a golden hand, with the words Fresh, tasty, everyday" width="1158" height="1082">
       </div>
-      <div class="thali-wrap">
+      <h1 id="hero-title"><span class="deva" lang="hi">घर का स्वाद, हर रोज़</span>Homestyle Indian food, cooked fresh every morning</h1>
+      <p>Thalis, curries and tiffins made in small batches with the masalas we grew up on. Packed hot and at your door within the hour.</p>
+      <div class="hero-actions">
+        <a class="btn btn-fire" href="https://wa.me/910000000000?text=Hi%20Swaadbhar%20Kitchen%2C%20I%27d%20like%20to%20order" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
+          Order on WhatsApp
+        </a>
+        <a class="btn btn-ghost" href="#menu">Explore the menu</a>
+      </div>
+      <div class="hero-meta">
+        <span><i></i>Taking orders now</span>
+        <span>Lunch 12–3 pm</span>
+        <span>Dinner 7–10 pm</span>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#promise" aria-label="Scroll to learn more"></a>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Dal tadka</span><span class="deva">दाल मखनी</span><span>Paneer butter masala</span><span class="deva">राजमा चावल</span><span>Aloo paratha</span><span class="deva">छोले भटूरे</span><span>Jeera rice</span><span class="deva">गाजर का हलवा</span><span>Masala chaas</span>
+      <span>Dal tadka</span><span class="deva">दाल मखनी</span><span>Paneer butter masala</span><span class="deva">राजमा चावल</span><span>Aloo paratha</span><span class="deva">छोले भटूरे</span><span>Jeera rice</span><span class="deva">गाजर का हलवा</span><span>Masala chaas</span>
+    </div>
+  </div>
+
+  <section id="promise" aria-labelledby="promise-title">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="kicker" lang="hi">हमारा वादा</span>
+        <h2 id="promise-title">Food that tastes like someone at home made it</h2>
+      </div>
+      <div class="promise-grid">
+        <div class="promise reveal">
+          <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6c4 6-6 8-2 14" stroke="#FF8A1E"/><path d="M31 10c3 4-4 6-1 10" stroke="#F5B21A"/><path d="M8 24h32c0 9-7 16-16 16S8 33 8 24z" stroke="#E3261B"/><path d="M6 24h36" stroke="#E3261B"/></svg>
+          <h3>Cooked the same day</h3>
+          <p>Every batch starts at 7 am. Nothing is frozen, reheated or kept for tomorrow.</p>
+        </div>
+        <div class="promise reveal reveal-d1">
+          <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16" stroke="#F5B21A"/><circle cx="18" cy="20" r="3" stroke="#E3261B"/><circle cx="29" cy="18" r="2.5" stroke="#FF8A1E"/><circle cx="27" cy="29" r="3.5" stroke="#5BB531"/></svg>
+          <h3>Masalas ground in-house</h3>
+          <p>Whole spices roasted and ground every week, so each dish smells the way it should.</p>
+        </div>
+        <div class="promise reveal reveal-d2">
+          <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8c14 0 26 10 26 26-16 0-26-12-26-26z" stroke="#5BB531"/><path d="M12 8c6 10 14 18 26 26" stroke="#5BB531"/></svg>
+          <h3>Clean, light and honest</h3>
+          <p>Less oil, no added colour, no soda. Pure vegetarian kitchen, cleaned after every shift.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="thali" class="feature" aria-labelledby="thali-title">
+    <div class="wrap">
+      <div class="reveal">
         <div class="thali" role="img" aria-label="A steel thali with dal tadka, rajma, palak paneer, raita, jeera rice and phulka">
+          <svg class="steam" viewBox="0 0 60 100" aria-hidden="true"><path d="M15 95c-10-20 10-30 0-50s10-30 0-45"/><path d="M32 95c-10-20 10-30 0-50s10-30 0-45"/><path d="M49 95c-10-20 10-30 0-50s10-30 0-45"/></svg>
           <div class="katori k1"><span>Dal tadka</span></div>
           <div class="katori k2"><span>Rajma</span></div>
           <div class="katori k3"><span>Palak paneer</span></div>
@@ -207,101 +346,223 @@
           <div class="rice">Jeera rice</div>
           <div class="roti">Phulka</div>
         </div>
-        <p class="thali-caption">Today's thali, ₹149</p>
+      </div>
+      <div class="reveal reveal-d1">
+        <span class="kicker" lang="hi">आज की थाली</span>
+        <h2 id="thali-title">Today's thali</h2>
+        <p style="color:var(--ash);margin-top:18px;font-size:19px">A full, balanced meal that changes every day, so you never eat the same lunch twice in a week.</p>
+        <ul class="feature-list">
+          <li><span>Dal of the day</span><span>Dal tadka</span></li>
+          <li><span>Two sabzis</span><span>Rajma, palak paneer</span></li>
+          <li><span>Breads</span><span>4 phulkas with ghee</span></li>
+          <li><span>Rice and sides</span><span>Jeera rice, raita, salad, achaar</span></li>
+        </ul>
+        <div class="price-big"><strong>₹149</strong><span>per thali, packaging included</span></div>
+        <a class="btn btn-fire" href="https://wa.me/910000000000?text=Hi%2C%20I%27d%20like%20today%27s%20thali" target="_blank" rel="noopener">Order today's thali</a>
       </div>
     </div>
   </section>
 
   <section id="menu" aria-labelledby="menu-title">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="menu-title">What's cooking</h2>
-        <p>The thali changes every day. Everything is vegetarian and made the same morning.</p>
+      <div class="head reveal">
+        <span class="kicker" lang="hi">मेन्यू</span>
+        <h2 id="menu-title">The menu</h2>
+        <p>Pure vegetarian. Spice level on request.</p>
       </div>
-      <div class="menu-grid">
-        <div class="menu-group">
-          <h3>Thalis</h3>
-          <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Daily thali</span><span class="dish-price">₹149</span><span class="dish-desc">Dal, two sabzis, 4 phulkas, jeera rice, raita, salad and pickle</span></div>
-          <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Mini thali</span><span class="dish-price">₹99</span><span class="dish-desc">Dal, one sabzi, 3 phulkas and rice</span></div>
-          <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Special Sunday thali</span><span class="dish-price">₹199</span><span class="dish-desc">Paneer dish, dal makhani, puri, pulao, a sweet and papad</span></div>
-        </div>
-        <div class="menu-group">
-          <h3>On the side</h3>
-          <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Rajma chawal</span><span class="dish-price">₹119</span><span class="dish-desc">Slow-cooked Punjabi rajma over steamed rice</span></div>
-          <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Aloo paratha with curd</span><span class="dish-price">₹89</span><span class="dish-desc">Two parathas, ghee, curd and achaar</span></div>
-          <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Gajar halwa</span><span class="dish-price">₹69</span><span class="dish-desc">Made with full-cream milk, in season only</span></div>
-        </div>
+      <div class="tabs reveal" role="tablist" aria-label="Menu categories">
+        <button class="tab" role="tab" id="t-thali" aria-controls="p-thali" aria-selected="true">Thalis</button>
+        <button class="tab" role="tab" id="t-mains" aria-controls="p-mains" aria-selected="false" tabindex="-1">Curries</button>
+        <button class="tab" role="tab" id="t-breads" aria-controls="p-breads" aria-selected="false" tabindex="-1">Breads and rice</button>
+        <button class="tab" role="tab" id="t-sweets" aria-controls="p-sweets" aria-selected="false" tabindex="-1">Sweets and drinks</button>
       </div>
-      <p class="menu-foot">Prices include packaging. Ask us on WhatsApp for today's sabzis.</p>
+
+      <div class="menu-panel show" role="tabpanel" id="p-thali" aria-labelledby="t-thali">
+        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Daily thali</span><span class="dish-price">₹149</span><span class="dish-desc">Dal, two sabzis, 4 phulkas, jeera rice, raita, salad and achaar</span></div>
+        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Mini thali</span><span class="dish-price">₹99</span><span class="dish-desc">Dal, one sabzi, 3 phulkas and rice</span></div>
+        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Punjabi thali <span class="tag">Popular</span></span><span class="dish-price">₹189</span><span class="dish-desc">Dal makhani, paneer butter masala, 2 laccha parathas, jeera rice, salad and gulab jamun</span></div>
+        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Sunday special thali</span><span class="dish-price">₹219</span><span class="dish-desc">Chef's paneer dish, dal makhani, puri, pulao, papad and a sweet</span></div>
+      </div>
+
+      <div class="menu-panel" role="tabpanel" id="p-mains" aria-labelledby="t-mains" hidden>
+        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Dal makhani</span><span class="dish-price">₹149</span><span class="dish-desc">Black urad slow-cooked overnight with butter and cream</span></div>
+        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Paneer butter masala <span class="tag">Popular</span></span><span class="dish-price">₹189</span><span class="dish-desc">Soft paneer in a rich tomato and cashew gravy</span></div>
+        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Rajma masala</span><span class="dish-price">₹139</span><span class="dish-desc">Kashmiri rajma in an onion-tomato masala</span></div>
+        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Kadhai paneer</span><span class="dish-price">₹189</span><span class="dish-desc">Paneer and capsicum tossed with fresh kadhai masala</span></div>
+        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Chole</span><span class="dish-price">₹129</span><span class="dish-desc">Punjabi-style chickpeas with amchur and whole spices</span></div>
+        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Mix veg</span><span class="dish-price">₹129</span><span class="dish-desc">Seasonal vegetables in a light homestyle masala</span></div>
+      </div>
+
+      <div class="menu-panel" role="tabpanel" id="p-breads" aria-labelledby="t-breads" hidden>
+        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Phulka</span><span class="dish-price">₹12</span><span class="dish-desc">Soft whole-wheat roti, with or without ghee</span></div>
+        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Laccha paratha</span><span class="dish-price">₹35</span><span class="dish-desc">Flaky layered paratha</span></div>
+        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Aloo paratha with curd</span><span class="dish-price">₹89</span><span class="dish-desc">Two stuffed parathas with butter, curd and achaar</span></div>
+        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Jeera rice</span><span class="dish-price">₹89</span><span class="dish-desc">Basmati tempered with cumin and ghee</span></div>
+        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Veg pulao</span><span class="dish-price">₹119</span><span class="dish-desc">Basmati with peas, carrots and whole spices</span></div>
+      </div>
+
+      <div class="menu-panel" role="tabpanel" id="p-sweets" aria-labelledby="t-sweets" hidden>
+        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Gulab jamun (2)</span><span class="dish-price">₹49</span><span class="dish-desc">Warm, soft and soaked in cardamom syrup</span></div>
+        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Gajar halwa</span><span class="dish-price">₹79</span><span class="dish-desc">Slow-cooked with full-cream milk, in season only</span></div>
+        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Masala chaas</span><span class="dish-price">₹39</span><span class="dish-desc">Spiced buttermilk with roasted jeera and mint</span></div>
+        <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Sweet lassi</span><span class="dish-price">₹59</span><span class="dish-desc">Thick Punjabi lassi with a touch of rose</span></div>
+      </div>
+
+      <p class="menu-note">Prices include packaging. Ask us on WhatsApp what's cooking today.</p>
     </div>
   </section>
 
   <section id="tiffin" class="tiffin" aria-labelledby="tiffin-title">
     <div class="wrap">
-      <div class="section-head">
+      <div class="head center reveal">
+        <span class="kicker" lang="hi">टिफ़िन सेवा</span>
         <h2 id="tiffin-title">Tiffin plans</h2>
-        <p style="color:#3E3110">Fixed daily meals for students and office-goers. Pause any day by messaging us before 9 am.</p>
+        <p>A fresh meal every day for students, office-goers and families. Pause any day by messaging us before 9 am.</p>
       </div>
       <div class="plans">
-        <div class="plan">
+        <div class="plan reveal">
           <h3>Weekly</h3>
-          <div class="price">₹849</div>
+          <div class="amount">₹849</div>
           <div class="per">6 lunches, Monday to Saturday</div>
-          <ul><li>Daily thali</li><li>Free delivery nearby</li></ul>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Daily thali</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Free delivery within 5 km</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://wa.me/910000000000?text=Hi%2C%20I%27d%20like%20the%20weekly%20tiffin%20plan" target="_blank" rel="noopener">Choose weekly</a>
         </div>
-        <div class="plan popular">
-          <h3>Monthly <span class="plan-tag">Most chosen</span></h3>
-          <div class="price">₹3,199</div>
+        <div class="plan featured reveal reveal-d1">
+          <span class="badge">Most chosen</span>
+          <h3>Monthly</h3>
+          <div class="amount">₹3,199</div>
           <div class="per">26 lunches, about ₹123 a meal</div>
-          <ul><li>Daily thali</li><li>Sunday special included</li><li>Free delivery nearby</li></ul>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Daily thali</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Sunday special included</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Free delivery within 5 km</li>
+          </ul>
+          <a class="btn btn-fire" href="https://wa.me/910000000000?text=Hi%2C%20I%27d%20like%20the%20monthly%20tiffin%20plan" target="_blank" rel="noopener">Choose monthly</a>
         </div>
-        <div class="plan">
-          <h3>Lunch + dinner</h3>
-          <div class="price">₹5,999</div>
+        <div class="plan reveal reveal-d2">
+          <h3>Lunch and dinner</h3>
+          <div class="amount">₹5,999</div>
           <div class="per">26 days, two meals a day</div>
-          <ul><li>Mini thali for dinner</li><li>Free delivery nearby</li></ul>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Daily thali for lunch</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Mini thali for dinner</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Free delivery within 5 km</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://wa.me/910000000000?text=Hi%2C%20I%27d%20like%20the%20lunch%20and%20dinner%20plan" target="_blank" rel="noopener">Choose lunch and dinner</a>
         </div>
       </div>
-      <a class="btn" href="https://wa.me/910000000000?text=Hi%2C%20I%27d%20like%20to%20start%20a%20tiffin%20plan" target="_blank" rel="noopener">Start a tiffin plan</a>
     </div>
   </section>
 
   <section aria-labelledby="order-title">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="order-title">How ordering works</h2>
+      <div class="head reveal">
+        <span class="kicker" lang="hi">ऑर्डर कैसे करें</span>
+        <h2 id="order-title">Ordering takes a minute</h2>
       </div>
       <ol class="steps">
-        <li><h3>Message us</h3><p>Send "Hi" on WhatsApp. We reply with today's menu.</p></li>
-        <li><h3>Choose and pay</h3><p>Pick your meal and pay by UPI or cash on delivery.</p></li>
-        <li><h3>Eat it hot</h3><p>Your food leaves our kitchen packed and sealed, usually within 40 minutes.</p></li>
+        <li class="reveal"><h3>Message us</h3><p>Say "Hi" on WhatsApp and we'll send today's menu.</p></li>
+        <li class="reveal reveal-d1"><h3>Pick and pay</h3><p>Choose your meal. Pay by UPI or cash on delivery.</p></li>
+        <li class="reveal reveal-d2"><h3>Eat it hot</h3><p>Packed and sealed, usually at your door within 40 minutes.</p></li>
       </ol>
     </div>
   </section>
 
   <section id="contact" class="contact" aria-labelledby="contact-title">
     <div class="wrap">
-      <div>
-        <h2 id="contact-title">Hungry? Say hi.</h2>
-        <p>We deliver within 5 km of our kitchen. For office lunches or small parties, message us a day ahead.</p>
-        <a class="btn btn-haldi" href="https://wa.me/910000000000?text=Hi%20Swaad%20Bhar%20Kitchen%2C%20I%27d%20like%20to%20order" target="_blank" rel="noopener">Order on WhatsApp</a>
+      <div class="cta-card reveal">
+        <span class="kicker" lang="hi">भूख लगी?</span>
+        <h2 id="contact-title">Hungry? Your thali is one message away.</h2>
+        <p>We deliver within 5 km of our kitchen. For office lunches, parties and bulk orders, message us a day ahead.</p>
+        <a class="btn btn-fire" href="https://wa.me/910000000000?text=Hi%20Swaadbhar%20Kitchen%2C%20I%27d%20like%20to%20order" target="_blank" rel="noopener">Order on WhatsApp</a>
       </div>
-      <dl class="info">
-        <div><dt>Phone</dt><dd><a href="tel:+910000000000">+91 00000 00000</a></dd></div>
-        <div><dt>Hours</dt><dd>Lunch 12–3 pm, dinner 7–10 pm. Closed Mondays for dinner.</dd></div>
-        <div><dt>Kitchen</dt><dd>Your kitchen address, City, PIN</dd></div>
-        <div><dt>Email</dt><dd><a href="mailto:hello@swaadbharkitchen.com">hello@swaadbharkitchen.com</a></dd></div>
-      </dl>
+      <ul class="info reveal reveal-d1">
+        <li><b>Phone</b><a href="tel:+910000000000">+91 00000 00000</a></li>
+        <li><b>Email</b><a href="mailto:hello@swaadbharkitchen.com">hello@swaadbharkitchen.com</a></li>
+        <li><b>Hours</b><span>Lunch 12–3 pm, dinner 7–10 pm. Closed Monday dinner.</span></li>
+        <li><b>Kitchen</b><span>Your kitchen address, City, PIN</span></li>
+        <li><b>Payment</b><span>UPI, cards and cash on delivery</span></li>
+      </ul>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span><span class="brand-deva" lang="hi">स्वाद भर</span> Swaad Bhar Kitchen</span>
-    <span>&copy; 2026 swaadbharkitchen.com</span>
+    <a class="brand" href="#top" aria-label="Back to top">
+      <img src="logo.webp" alt="" width="72" height="67">
+      <span class="brand-text">Swaadbhar<small>KITCHEN</small></span>
+    </a>
+    <nav aria-label="Footer">
+      <a href="#menu">Menu</a><a href="#tiffin">Tiffin plans</a><a href="#contact">Contact</a>
+    </nav>
+    <span>&copy; 2026 Swaadbhar Kitchen. Fresh, tasty, everyday.</span>
   </div>
 </footer>
 
+<a class="wa-float" href="https://wa.me/910000000000?text=Hi%20Swaadbhar%20Kitchen%2C%20I%27d%20like%20to%20order" target="_blank" rel="noopener" aria-label="Order on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
+</a>
+
+<script>
+  // Header background on scroll
+  const header = document.getElementById('header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 20);
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Rising embers in the hero
+  if (!reduce) {
+    const box = document.querySelector('.embers');
+    for (let i = 0; i < 18; i++) {
+      const s = document.createElement('span');
+      s.style.left = (30 + Math.random() * 40) + '%';
+      s.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');
+      s.style.animationDuration = (6 + Math.random() * 6) + 's';
+      s.style.animationDelay = (Math.random() * 8) + 's';
+      const size = 2 + Math.random() * 3;
+      s.style.width = s.style.height = size + 'px';
+      box.appendChild(s);
+    }
+  }
+
+  // Reveal on scroll
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(el => io.observe(el));
+  } else {
+    items.forEach(el => el.classList.add('in'));
+  }
+
+  // Menu tabs
+  const tabs = [...document.querySelectorAll('.tab')];
+  const select = (tab) => {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute('aria-controls'));
+      panel.hidden = !on;
+      panel.classList.remove('show');
+      if (on) { void panel.offsetWidth; panel.classList.add('show'); }
+    });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+        select(next); next.focus();
+      }
+    });
+  });
+</script>
 </body>
 </html>
