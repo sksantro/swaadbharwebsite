@@ -1,215 +1,194 @@
-/* Interactive Odisha culinary map */
-import { FOOD_STORIES, MESSAGES, MAP_DATA_URL, waLink } from './config.js';
+/* Odisha culinary atlas: map interaction.
+   Geography: assets/odisha-districts.json · Food data: assets/odisha-food.js · Panel: assets/story-panel.js */
+import { MAP_DATA_URL } from './config.js';
+import { DISTRICT_FOOD, DISPLAY_NAMES } from './odisha-food.js';
+import { createStoryPanel, preloadImage } from './story-panel.js';
 
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const SVGNS = 'http://www.w3.org/2000/svg';
-
-function storyCard(d, s, { closable = false, tray = false } = {}) {
-  const img = s.image
-    ? `<figure class="card-ph"><img src="${s.image.src}" alt="${esc(s.image.alt)}" loading="lazy" decoding="async">
-        <figcaption>Photo: <a href="${s.image.page}" target="_blank" rel="noopener">${esc(s.image.credit)}</a>, ${esc(s.image.license)}</figcaption></figure>`
-    : `<div class="card-ph card-noimg"><div><b>${esc(s.dish)}</b><small>We haven't found an openly licensed photo of this dish yet.</small></div></div>`;
-  let cta, note;
-  if (s.availableAtRestaurant === true) {
-    cta = `<a class="btn btn-wa" href="${waLink(MESSAGES.dishAvailable(s.dish))}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Order on WhatsApp</a>`;
-    note = 'On the Swaadbhar menu.';
-  } else if (s.availableAtRestaurant === false) {
-    cta = ''; note = "Part of Odisha's food story. Not on our menu right now.";
-  } else {
-    cta = `<a class="btn btn-wa" href="${waLink(MESSAGES.dish(s.dish))}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask About This Dish</a>`;
-    note = "Featured from Odisha's food culture. Ask us if it's being made today.";
-  }
-  return `<article class="card" data-id="${d.id}" ${tray ? 'role="listitem"' : ''} aria-label="${esc(d.name)}: ${esc(s.dish)}">
-    ${closable ? `<button class="card-x" type="button" data-unlock aria-label="Close story"><svg aria-hidden="true"><use href="#i-x"/></svg></button>` : ''}
-    ${img}
-    <div class="card-body">
-      <span class="card-dist"><svg aria-hidden="true"><use href="#i-pin"/></svg>${esc(d.name)}, Odisha</span>
-      <h3>${esc(s.dish)}</h3>
-      <span class="assoc">${esc(s.association)}</span>
-      <p class="story">${esc(s.story)}</p>
-      <div class="card-acts">${cta}<span class="card-note">${note}</span></div>
-    </div></article>`;
-}
-
-function neutralCard(d, closable) {
-  const msg = `Hi Swaadbhar Kitchen, I have a food suggestion for ${d.name} district on your Odisha food map.`;
-  return `<div class="neutral-card" style="position:relative">
-    ${closable ? `<button class="card-x" type="button" data-unlock aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>` : ''}
-    <span class="card-dist"><svg aria-hidden="true"><use href="#i-pin"/></svg>Odisha</span>
-    <h3>${esc(d.name)}</h3>
-    <p>We're still gathering ${esc(d.name)}'s food story, and we'd rather get it right than guess. Know a dish that defines it?</p>
-    <div class="card-acts"><a class="btn btn-line" href="${waLink(msg)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Suggest a dish</a></div>
-  </div>`;
-}
+const el = (tag, attrs = {}) => { const n = document.createElementNS(SVGNS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 export async function initOdishaMap() {
-  const host = document.getElementById('odMap');
-  const panel = document.getElementById('odPanel');
-  const tray = document.getElementById('odTray');
-  const tip = document.getElementById('odTip');
-  const select = document.getElementById('odSelect');
-  const hoverMQ = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 901px)');
+  const mapBox = document.getElementById('odMap');
+  const storyBox = document.getElementById('odStory');
+  if (!mapBox || !storyBox) return;
 
   let data;
   try {
     data = await (await fetch(MAP_DATA_URL)).json();
   } catch {
-    host.innerHTML = '<p class="od-loading">The map could not load. Please refresh the page.</p>';
+    mapBox.removeAttribute('aria-busy');
+    mapBox.innerHTML = '<p class="od-loading">The map could not load. Please refresh the page.</p>';
     return;
   }
-  const byId = Object.fromEntries(data.districts.map(d => [d.id, d]));
-  const featured = data.districts.filter(d => FOOD_STORIES[d.id]);
 
-  // ---- build SVG ----
-  const svg = document.createElementNS(SVGNS, 'svg');
-  svg.setAttribute('viewBox', data.viewBox.join(' '));
-  svg.setAttribute('role', 'img');
-  svg.setAttribute('aria-label', 'Map of Odisha showing its 30 districts, with featured food stories marked by pins');
-  const gD = document.createElementNS(SVGNS, 'g');
-  const gP = document.createElementNS(SVGNS, 'g');
-  data.districts.forEach(d => {
-    const p = document.createElementNS(SVGNS, 'path');
-    p.setAttribute('d', d.d);
-    p.setAttribute('class', 'dist' + (FOOD_STORIES[d.id] ? ' feat' : ''));
-    p.dataset.id = d.id;
-    const t = document.createElementNS(SVGNS, 'title'); t.textContent = d.name; p.appendChild(t);
-    gD.appendChild(p);
-  });
-  featured.forEach(d => {
-    const s = FOOD_STORIES[d.id];
-    const g = document.createElementNS(SVGNS, 'g');
-    g.setAttribute('class', 'pin'); g.dataset.id = d.id;
-    g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
-    g.setAttribute('aria-label', `${d.name}: ${s.dish}`);
-    const [x, y] = d.pin;
-    const leftLabel = x > data.viewBox[2] * 0.72;
-    g.innerHTML = `<circle class="halo" cx="${x}" cy="${y}" r="24"/><circle cx="${x}" cy="${y}" r="26" fill="transparent"/>
-      <circle class="ring" cx="${x}" cy="${y}" r="11"/><circle class="core" cx="${x}" cy="${y}" r="5"/>
-      <text class="lbl" x="${leftLabel ? x - 18 : x + 18}" y="${y + 6}" text-anchor="${leftLabel ? 'end' : 'start'}">${esc(s.dish)}</text>`;
-    gP.appendChild(g);
-  });
-  svg.append(gD, gP);
-  host.innerHTML = ''; host.appendChild(svg); host.removeAttribute('aria-busy');
+  const [vx, vy, vw, vh] = data.viewBox;
+  const svg = el('svg', { viewBox: `${vx} ${vy} ${vw} ${vh}`, role: 'group', 'aria-label': 'Map of Odisha’s 30 districts. Use arrow keys to move between districts.' });
+  const defs = el('defs');
+  defs.innerHTML = `
+    <linearGradient id="odSel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C6281E"/><stop offset="1" stop-color="#8E1612"/></linearGradient>
+    <filter id="odLift" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#5a1410" flood-opacity=".32"/></filter>`;
+  svg.append(defs);
+  const gD = el('g', { class: 'od-dists' });
+  const gHit = el('g', { class: 'od-hits', 'aria-hidden': 'true' });
+  const gFx = el('g', { class: 'od-fx', 'aria-hidden': 'true' });
+  const act = el('path', { class: 'od-act', filter: 'url(#odLift)' });
+  const pulse = el('circle', { class: 'od-pulse', r: 30 });
+  const lblBg = el('text', { class: 'od-lbl', 'text-anchor': 'middle' });
+  gFx.append(act, pulse, lblBg);
+  svg.append(gD, gHit, gFx);
+  mapBox.textContent = '';
+  mapBox.append(svg);
+  mapBox.removeAttribute('aria-busy');
 
-  // dropdown of all 30 districts
-  select.innerHTML = '<option value="">Choose a district</option>' + [...data.districts]
-    .sort((a, b) => a.name.localeCompare(b.name))
-    .map(d => `<option value="${d.id}">${esc(d.name)}${FOOD_STORIES[d.id] ? ' · ' + esc(FOOD_STORIES[d.id].dish) : ''}</option>`).join('');
-
-  // ---- state ----
-  let locked = null, hovered = null, suppressUntil = 0;
-  const pathOf = id => gD.querySelector(`[data-id="${id}"]`);
-  const pinOf = id => gP.querySelector(`[data-id="${id}"]`);
-
-  function paint() {
-    const active = hovered || locked;
-    gD.querySelectorAll('.dist').forEach(p => {
-      p.classList.toggle('hov', p.dataset.id === hovered);
-      p.classList.toggle('sel', p.dataset.id === locked);
-      p.classList.toggle('neutral', p.dataset.id === locked && !FOOD_STORIES[locked]);
-    });
-    gP.querySelectorAll('.pin').forEach(g => g.classList.toggle('act', g.dataset.id === active));
-    // keep the active pin drawn on top
-    const ap = active && pinOf(active); if (ap && gP.lastChild !== ap) gP.appendChild(ap);
+  const districts = new Map();
+  for (const raw of data.districts) {
+    const name = DISPLAY_NAMES[raw.id] || raw.name;
+    const s = DISTRICT_FOOD[raw.id] || { status: 'review' };
+    const label = s.status === 'review' ? `${name}: food story in review` : `${name}: ${s.dish}`;
+    const p = el('path', { d: raw.d, class: 'dist', 'data-id': raw.id, role: 'button', tabindex: '-1', 'aria-label': label, 'aria-pressed': 'false' });
+    gD.append(p);
+    districts.set(raw.id, { id: raw.id, name, d: raw.d, pin: raw.pin, path: p });
   }
-
-  function showTip(id) {
-    if (!id) { tip.classList.remove('on'); return; }
-    const d = byId[id], r = svg.getBoundingClientRect(), wr = host.parentElement.getBoundingClientRect();
-    const sx = r.width / data.viewBox[2], sy = r.height / data.viewBox[3];
-    tip.textContent = FOOD_STORIES[id] ? `${d.name} · ${FOOD_STORIES[id].dish}` : d.name;
-    tip.style.left = (r.left - wr.left + d.pin[0] * sx) + 'px';
-    tip.style.top = (r.top - wr.top + d.pin[1] * sy) + 'px';
-    tip.classList.add('on');
-  }
-
-  function intro() {
-    return `<div class="intro"><h3>Follow the flavours.</h3>
-      <p>Hover over a glowing pin to meet a dish and its story. Click to keep it open.</p>
-      <ul>${featured.map(d => { const s = FOOD_STORIES[d.id]; return `<li><button type="button" data-pick="${d.id}">
-        ${s.image ? `<img src="${s.image.src}" alt="" loading="lazy">` : '<span class="ph0"></span>'}
-        <span><b>${esc(s.dish)}</b><small>${esc(d.name)}</small></span></button></li>`; }).join('')}</ul></div>`;
-  }
-
-  let panelFor = undefined;
-  function renderPanel() {
-    const id = hovered || locked || null;
-    if (id === panelFor) return;
-    panelFor = id;
-    if (!id) { panel.innerHTML = intro(); return; }
-    const d = byId[id], s = FOOD_STORIES[id], closable = id === locked;
-    panel.innerHTML = s ? storyCard(d, s, { closable }) : neutralCard(d, closable);
-  }
-
-  // desktop: hover previews, click locks
-  function setHover(id) { if (id === hovered) return; hovered = id; paint(); renderPanel(); showTip(id); }
-  function lock(id) {
-    locked = id || null; hovered = null; paint(); panelFor = undefined; renderPanel(); showTip(null);
-    select.value = locked || '';
-  }
-
-  // mobile: tap selects and syncs with the tray
-  const note = document.createElement('p'); note.className = 'od-note'; note.hidden = true;
-  tray.after(note);
-  function selectMobile(id, fromTray) {
-    locked = id; paint();
-    select.value = id || '';
-    if (!id) return;
-    if (FOOD_STORIES[id]) {
-      note.hidden = true;
-      tray.querySelectorAll('.card').forEach(c => c.classList.toggle('act', c.dataset.id === id));
-      if (!fromTray) { suppressUntil = performance.now() + 900; const c = tray.querySelector(`[data-id="${id}"]`); tray.scrollTo({ left: c.offsetLeft - 18, behavior: 'smooth' }); }
-    } else {
-      tray.querySelectorAll('.card').forEach(c => c.classList.remove('act'));
-      note.innerHTML = `<b>${esc(byId[id].name)}</b>: we're still gathering this district's food story. <a href="${waLink(`Hi Swaadbhar Kitchen, I have a food suggestion for ${byId[id].name} district on your Odisha food map.`)}" target="_blank" rel="noopener" style="color:var(--wa);font-weight:700">Suggest a dish</a>`;
-      note.hidden = false;
+  for (const d of districts.values()) {
+    d.bbox = d.path.getBBox();
+    // small districts get a slightly larger invisible touch target around their centre (shapes unchanged)
+    if (d.bbox.width * d.bbox.height < 9000) {
+      gHit.append(el('circle', { cx: d.pin[0], cy: d.pin[1], r: 24, class: 'hit', 'data-id': d.id }));
     }
   }
+  const ids = [...districts.keys()];
 
-  tray.innerHTML = featured.map(d => storyCard(d, FOOD_STORIES[d.id], { tray: true })).join('');
+  const panel = createStoryPanel(storyBox, { getDistrict: id => districts.get(id), onStart: id => { lock(id); focusDistrict(id); } });
 
-  const isDesktop = () => hoverMQ.matches;
-  const idFrom = e => e.target.closest('[data-id]')?.dataset.id;
+  /* ---- state ---- */
+  let locked = null, shown = null, hoverTimer, leaveTimer, interacted = false;
 
-  svg.addEventListener('pointerover', e => { if (isDesktop()) { const id = idFrom(e); if (id) setHover(id); } });
-  svg.addEventListener('pointerleave', () => { if (isDesktop()) setHover(null); });
+  function nearest(id, n = 3) {
+    const [x, y] = districts.get(id).pin;
+    return ids.filter(o => o !== id).map(o => { const [a, b] = districts.get(o).pin; return [o, (a - x) ** 2 + (b - y) ** 2]; })
+      .sort((a, b) => a[1] - b[1]).slice(0, n).map(a => a[0]);
+  }
+
+  function paint(id) {
+    for (const d of districts.values()) {
+      d.path.classList.toggle('is-sel', d.id === locked);
+      d.path.classList.toggle('is-hov', d.id === id && id !== locked);
+      d.path.setAttribute('aria-pressed', d.id === locked ? 'true' : 'false');
+    }
+    if (!id) { gFx.classList.remove('on'); return; }
+    const d = districts.get(id);
+    act.setAttribute('d', d.d);
+    act.classList.toggle('locked', id === locked);
+    const [x, y] = d.pin;
+    pulse.setAttribute('cx', x); pulse.setAttribute('cy', y);
+    pulse.classList.remove('go'); void pulse.getBBox(); pulse.classList.add('go');
+    const lx = Math.min(Math.max(x, 70), vw - 70), ly = Math.max(y - 30, 30);
+    lblBg.setAttribute('x', lx); lblBg.setAttribute('y', ly);
+    lblBg.textContent = d.name;
+    gFx.classList.add('on');
+  }
+
+  function show(id) {
+    if (id === shown) return;
+    shown = id;
+    paint(id);
+    panel.render(id);
+    if (id) { preloadImage(id); nearest(id).forEach(preloadImage); }
+  }
+
+  function lock(id) {
+    locked = id;
+    shown = undefined; // force repaint of locked state
+    show(id);
+    if (!interacted) { interacted = true; idlePreloadAll(); }
+  }
+
+  function idlePreloadAll() {
+    const go = () => ids.forEach(preloadImage);
+    'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 3000 }) : setTimeout(go, 1500);
+  }
+
+  const idFrom = t => t?.closest?.('[data-id]')?.dataset.id;
+
+  /* ---- pointer: hover intent on fine pointers, tap/click everywhere ---- */
+  svg.addEventListener('pointerover', e => {
+    if (e.pointerType !== 'mouse' || !finePointer.matches) return;
+    const id = idFrom(e.target); if (!id) return;
+    clearTimeout(leaveTimer); clearTimeout(hoverTimer);
+    preloadImage(id);
+    hoverTimer = setTimeout(() => show(id), shown && shown !== locked ? 60 : 110);
+  });
+  svg.addEventListener('pointerleave', e => {
+    if (e.pointerType !== 'mouse') return;
+    clearTimeout(hoverTimer);
+    leaveTimer = setTimeout(() => show(locked), 240);
+  });
   svg.addEventListener('click', e => {
-    const id = idFrom(e); if (!id) return;
-    if (isDesktop()) lock(locked === id ? null : id); else selectMobile(id);
+    const id = idFrom(e.target); if (!id) return;
+    clearTimeout(hoverTimer); clearTimeout(leaveTimer);
+    lock(id);
+    setRoving(id);
   });
-  gP.addEventListener('keydown', e => {
-    if (e.key !== 'Enter' && e.key !== ' ') return;
-    e.preventDefault(); const id = idFrom(e);
-    isDesktop() ? lock(id) : selectMobile(id);
+
+  /* ---- keyboard: roving focus across districts, arrows move spatially ---- */
+  function setRoving(id) {
+    for (const d of districts.values()) d.path.setAttribute('tabindex', d.id === id ? '0' : '-1');
+  }
+  function focusDistrict(id) { setRoving(id); districts.get(id).path.focus({ preventScroll: true }); }
+  setRoving('cuttack');
+
+  const DIRS = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+  function step(fromId, [dx, dy]) {
+    const [x, y] = districts.get(fromId).pin;
+    let best = null, bestScore = Infinity;
+    for (const d of districts.values()) {
+      if (d.id === fromId) continue;
+      const ax = d.pin[0] - x, ay = d.pin[1] - y;
+      const fwd = ax * dx + ay * dy; if (fwd <= 4) continue;
+      const side = Math.abs(ax * dy - ay * dx);
+      const score = fwd + side * 2.2;
+      if (score < bestScore) { bestScore = score; best = d.id; }
+    }
+    return best;
+  }
+  svg.addEventListener('keydown', e => {
+    const id = idFrom(e.target); if (!id) return;
+    if (DIRS[e.key]) {
+      e.preventDefault();
+      const next = step(id, DIRS[e.key]);
+      if (next) { focusDistrict(next); lock(next); }
+    } else if (e.key === 'Home' || e.key === 'End') {
+      e.preventDefault();
+      const next = e.key === 'Home' ? ids[0] : ids[ids.length - 1];
+      focusDistrict(next); lock(next);
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault(); lock(id);
+    } else if (e.key === 'Escape') {
+      locked = null; shown = undefined; show(null);
+    }
   });
-  gP.addEventListener('focusin', e => { if (isDesktop()) { const id = idFrom(e); hovered = null; if (id) { hovered = id; paint(); renderPanel(); } } });
-  gP.addEventListener('focusout', () => { if (isDesktop()) { hovered = null; paint(); renderPanel(); } });
-
-  panel.addEventListener('click', e => {
-    if (e.target.closest('[data-unlock]')) { lock(null); return; }
-    const p = e.target.closest('[data-pick]'); if (p) { lock(p.dataset.pick); pinOf(p.dataset.pick)?.focus({ preventScroll: true }); }
+  svg.addEventListener('focusin', e => {
+    const id = idFrom(e.target);
+    if (id && id !== locked && e.target.matches(':focus-visible')) lock(id);
   });
-  select.addEventListener('change', () => { const id = select.value || null; isDesktop() ? lock(id) : selectMobile(id); });
 
-  // tray → map sync while swiping (ignores the tray's own programmatic scrolling)
-  let trayT;
-  tray.addEventListener('scroll', () => {
-    clearTimeout(trayT);
-    trayT = setTimeout(() => {
-      if (isDesktop() || performance.now() < suppressUntil) return;
-      const tr = tray.getBoundingClientRect();
-      const vis = [...tray.querySelectorAll('.card')].map(c => {
-        const r = c.getBoundingClientRect();
-        return { id: c.dataset.id, f: Math.max(0, Math.min(r.right, tr.right) - Math.max(r.left, tr.left)) / r.width };
-      });
-      const cur = vis.find(v => v.id === locked);
-      if (cur && cur.f > 0.9) return;                    // selected card is still fully in view
-      const best = vis.reduce((a, b) => (b.f > a.f + 0.05 ? b : a));
-      if (best.f > 0.6) selectMobile(best.id, true);
-    }, 140);
-  }, { passive: true });
-  if (!isDesktop()) selectMobile(featured[0].id, true);
-
-  renderPanel();
-  hoverMQ.addEventListener('change', () => { hovered = null; note.hidden = true; lock(null); });
+  /* ---- one gentle demonstration when the map first comes into view ---- */
+  if (!reduceMotion.matches) {
+    new IntersectionObserver(([en], o) => {
+      if (!en.isIntersecting) return;
+      o.disconnect();
+      setTimeout(() => {
+        if (interacted || shown) return;
+        const demo = districts.get('cuttack');
+        demo.path.classList.add('is-demo');
+        paint('cuttack'); act.classList.add('demo');
+        setTimeout(() => {
+          demo.path.classList.remove('is-demo'); act.classList.remove('demo');
+          if (!interacted && !shown) paint(null);
+        }, 1900);
+      }, 900);
+    }, { threshold: 0.45 }).observe(mapBox);
+  }
 }

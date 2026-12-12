@@ -93,52 +93,6 @@ export const FOOD_CATEGORIES = [
     message: 'Hi Swaadbhar Kitchen, I would like to enquire about a party/bulk food order.' }
 ];
 
-/* Odisha food stories, keyed by district id (see assets/odisha-districts.json).
-   `association` states how the dish is linked to the district: origin only where sources say so.
-   `availableAtRestaurant`: true = confirmed on Swaadbhar's menu, false = not served, null = not confirmed yet.
-   Districts without an entry stay selectable and show a neutral "story coming soon" state. */
-export const FOOD_STORIES = {
-  cuttack: {
-    dish: 'Dahibara Aloodam',
-    association: "Cuttack's signature street food",
-    story: 'Soft baras soaked in tempered curd, crowned with spicy aloo dum, ghuguni and crunchy sev. A breakfast and evening ritual that Cuttack carries with pride.',
-    image: { src: WM('b/bd', 'Dahibara_Aludam.jpg', 960), alt: 'Dahibara topped with aloo dum, onion and sev', credit: 'Saileshpat', license: 'CC BY-SA 4.0', page: 'https://commons.wikimedia.org/wiki/File:Dahibara_Aludam.jpg' },
-    availableAtRestaurant: null,
-    sources: ['https://www.orissapost.com/gi-tag-eludes-nayagarh-chhenapoda', 'https://www.incredibleindia.gov.in/en/odisha/cuttack/savour-the-flavours-of-authentic-odia-cuisine-in-cuttack']
-  },
-  mayurbhanj: {
-    dish: 'Mudhi Mansa',
-    association: 'Iconic in Baripada, Mayurbhanj',
-    story: 'Crisp Baripada puffed rice under a fiery mutton curry, finished with onion, green chilli and coriander. A dish the people of Mayurbhanj speak of like family.',
-    image: { src: 'https://upload.wikimedia.org/wikipedia/commons/7/79/Mudhi_Mansha_-2.jpg', alt: 'Puffed rice with mutton curry in a steel plate', credit: 'Radhadwibedi', license: 'CC BY-SA 4.0', page: 'https://commons.wikimedia.org/wiki/File:Mudhi_Mansha_-2.jpg' },
-    availableAtRestaurant: null,
-    sources: ['https://odishabytes.com/mudhi-mansa-iconic-identity-of-odishas-mayurbhanj', 'https://www.incredibleindia.gov.in/en/odisha/puri/15-famous-dishes-of-odisha-to-try-while-visiting-puri']
-  },
-  nayagarh: {
-    dish: 'Chhena Poda',
-    association: 'Born in Daspalla, Nayagarh district',
-    story: 'Fresh chhena, sugar and cardamom, baked slowly until the outside caramelises and the inside stays soft. Odisha’s own baked cheese dessert, first made in the 1940s.',
-    image: { src: WM('f/fe', 'ChennaPoda.jpg', 960), alt: 'Squares of caramelised chhena poda on a plate', credit: 'Subhransuphotography', license: 'CC BY-SA 4.0', page: 'https://commons.wikimedia.org/wiki/File:ChennaPoda.jpg' },
-    availableAtRestaurant: null,
-    sources: ['https://www.orissapost.com/odisha-observes-chhena-poda-dibasa-know-this-iconic-sweets-history/', 'https://odishatv.in/news/odisha/odisha-celebrates-chhenapoda-dibasa-know-origin-and-significance-260059']
-  },
-  sambalpur: {
-    dish: 'Sarsatia',
-    association: 'A rare Sambalpur speciality',
-    story: 'Fine, crisp strands of rice flour and ganjer tree resin, fried into a delicate sweet. So particular to Sambalpur that the district is seeking a GI tag for it.',
-    image: null, // no openly licensed photo found yet
-    availableAtRestaurant: null,
-    sources: ['https://www.orissapost.com/sambalpurs-legacy-shop-wants-gi-tag-for-sarsatia/', 'https://odishabytes.com/sambalpurs-sarsatia-edges-closer-to-gi-tag-as-admin-kicks-off-process/']
-  },
-  puri: {
-    dish: 'Khaja',
-    association: 'Closely tied to the Jagannath Temple, Puri',
-    story: 'Flaky, layered and lightly sweet. Khaja is part of the temple’s dry offering, and the lanes leading to Srimandir are lined with shops making it fresh.',
-    image: { src: WM('8/86', 'Khaja_Sweet_from_Puri%2C_Odisha.jpg', 960), alt: 'Stacks of khaja at a sweet shop in Puri', credit: 'Jit.roy.chowdhury', license: 'CC BY-SA 4.0', page: 'https://commons.wikimedia.org/wiki/File:Khaja_Sweet_from_Puri,_Odisha.jpg' },
-    availableAtRestaurant: null,
-    sources: ['https://odishatv.in/news/odisha/puri-s-famous-khaja-faces-quality-challenges-amid-gi-tag-efforts-251202']
-  }
-};
-
+/* Odisha district food stories live in assets/odisha-food.js */
 export const MAP_DATA_URL = 'assets/odisha-districts.json';
 export const MAP_CREDIT = 'District boundaries: geoBoundaries (LGD / Pathways Data, 2021), ODbL 1.0';

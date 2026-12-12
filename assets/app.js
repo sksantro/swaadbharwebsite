@@ -1,7 +1,8 @@
 /* Swaadbhar Kitchen — landing page entry point */
-import { RESTAURANT, MESSAGES, NAV, HERO_SLIDES, FOOD_STORIES, MAP_CREDIT, waLink, telLink, directionsLink, mapEmbedSrc } from './config.js';
+import { RESTAURANT, MESSAGES, NAV, HERO_SLIDES, MAP_CREDIT, waLink, telLink, directionsLink, mapEmbedSrc } from './config.js';
 import { initHero } from './hero.js';
 import { initOdishaMap } from './map.js';
+import { DISTRICT_FOOD } from './odisha-food.js';
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -56,16 +57,16 @@ if (RESTAURANT.instagramUrl) { const ig = document.getElementById('igLink'); ig.
 /* ---- credits (required by the photo and map licences) ---- */
 const photoCredits = [
   ...HERO_SLIDES.filter(s => s.image.credit).map(s => `${esc(s.image.alt)}: ${esc(s.image.credit)} (Wikimedia Commons)`),
-  ...Object.values(FOOD_STORIES).filter(s => s.image).map(s => `${esc(s.dish)}: <a href="${s.image.page}" target="_blank" rel="noopener">${esc(s.image.credit)}</a>, ${esc(s.image.license)}, via Wikimedia Commons`)
+  ...Object.values(DISTRICT_FOOD).filter(s => s.image).map(s => `${esc(s.dish)}: <a href="${s.image.page}" target="_blank" rel="noopener">${esc(s.image.credit)}</a>, ${esc(s.image.license)}, via Wikimedia Commons`)
 ];
 document.getElementById('credits').innerHTML =
   `${photoCredits.join('<br>')}<br>Other photos: Unsplash (representative images, not Swaadbhar's own dishes).<br>${esc(MAP_CREDIT)}. <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoboundaries.org</a>`;
 
-/* ---- floating WhatsApp: hidden over the story tray and the Visit buttons, so it never covers them ---- */
+/* ---- floating WhatsApp: hidden over the story panel and the Visit buttons, so it never covers them ---- */
 const fab = document.querySelector('.fab');
 const hideFab = new Set();
 const fabWatch = (el, key) => new IntersectionObserver(([e]) => { e.isIntersecting ? hideFab.add(key) : hideFab.delete(key); fab.classList.toggle('hide', hideFab.size > 0); }, { threshold: 0.15 }).observe(el);
-fabWatch(document.getElementById('odTray'), 'tray');
+fabWatch(document.getElementById('odStory'), 'story');
 fabWatch(document.querySelector('.visit-acts'), 'visit');
 
 initHero({ reduceMotion });
