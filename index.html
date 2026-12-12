@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swaad Bhar Kitchen · Homestyle thalis and tiffins</title>
+<meta name="description" content="Swaad Bhar Kitchen cooks fresh, homestyle Indian thalis and daily tiffins. Order on WhatsApp.">
+<meta name="theme-color" content="#1F4D2B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hind:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --leaf: #1F4D2B;
+    --leaf-dark: #143520;
+    --haldi: #E8A317;
+    --steel: #D5DADD;
+    --steel-light: #EEF1EF;
+    --ink: #1A1F1C;
+    --mirch: #B3261E;
+    --muted: #55605A;
+    --display: "Bricolage Grotesque", "Hind", sans-serif;
+    --body: "Hind", system-ui, sans-serif;
+    --deva: "Tiro Devanagari Hindi", serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--body); font-size: 18px; line-height: 1.6; color: var(--ink); background: var(--steel-light); }
+  a { color: inherit; }
+  img, svg { display: block; max-width: 100%; }
+  :focus-visible { outline: 3px solid var(--haldi); outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
+
+  /* Header */
+  .site-header { background: var(--leaf); color: #fff; }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 18px; }
+  .brand { display: flex; align-items: baseline; gap: 12px; text-decoration: none; }
+  .brand-deva { font-family: var(--deva); font-size: 28px; line-height: 1; color: var(--haldi); }
+  .brand-name { font-family: var(--display); font-weight: 700; font-size: 18px; }
+  .nav { display: flex; gap: 28px; align-items: center; font-weight: 500; }
+  .nav a { text-decoration: none; opacity: .88; }
+  .nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; font-family: var(--body); font-weight: 600; font-size: 17px; text-decoration: none; padding: 12px 22px; border-radius: 999px; border: 2px solid transparent; cursor: pointer; }
+  .btn-haldi { background: var(--haldi); color: var(--ink); }
+  .btn-haldi:hover { background: #F2B53A; }
+  .btn-outline { border-color: currentColor; }
+  .btn-outline:hover { background: rgba(255,255,255,.1); }
+
+  /* Hero */
+  .hero { background: var(--leaf); color: #fff; padding: 56px 0 96px; overflow: hidden; }
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+  .hero h1 { font-family: var(--display); font-weight: 800; font-size: clamp(44px, 6.4vw, 84px); line-height: .98; letter-spacing: -0.02em; }
+  .hero p { margin-top: 24px; font-size: 20px; max-width: 30em; color: #DCE7DF; }
+  .hero-actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px; }
+  .hero-note { margin-top: 22px; font-size: 15px; color: #B9CDBF; }
+
+  /* Thali (signature element) */
+  .thali-wrap { position: relative; }
+  .thali { position: relative; aspect-ratio: 1; width: min(100%, 500px); margin-inline: auto; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #F7F9FA 0%, #D9DEE1 45%, #AEB5BA 100%);
+    box-shadow: inset 0 0 0 14px #C3C9CD, inset 0 0 0 16px #E9ECEE, 0 30px 60px rgba(0,0,0,.35); }
+  .katori { position: absolute; border-radius: 50%; display: grid; place-items: center; text-align: center;
+    background: radial-gradient(circle at 40% 35%, #FBFCFC, #BFC6CA 70%, #9AA2A7);
+    box-shadow: 0 6px 14px rgba(0,0,0,.25); }
+  .katori span { display: grid; place-items: center; width: 78%; aspect-ratio: 1; border-radius: 50%; font-family: var(--display); font-weight: 700; font-size: clamp(11px, 1.35vw, 15px); line-height: 1.15; color: #fff; padding: 6px; }
+  .k1 { width: 30%; aspect-ratio: 1; top: 10%; left: 18%; }
+  .k1 span { background: radial-gradient(circle at 40% 35%, #F3C24A, #D48A0C); color: var(--ink); }
+  .k2 { width: 30%; aspect-ratio: 1; top: 8%; right: 16%; }
+  .k2 span { background: radial-gradient(circle at 40% 35%, #8A4A2B, #5B2B17); }
+  .k3 { width: 28%; aspect-ratio: 1; top: 40%; right: 8%; }
+  .k3 span { background: radial-gradient(circle at 40% 35%, #4F8A3A, #2E5E22); }
+  .k4 { width: 24%; aspect-ratio: 1; bottom: 12%; right: 26%; }
+  .k4 span { background: radial-gradient(circle at 40% 35%, #FFFFFF, #E4E2DA); color: var(--ink); }
+  .rice { position: absolute; width: 36%; aspect-ratio: 1.15; left: 12%; bottom: 14%; border-radius: 50%;
+    background: radial-gradient(circle at 45% 40%, #FFFFFF, #ECE9DF 70%); display: grid; place-items: center;
+    font-family: var(--display); font-weight: 700; font-size: clamp(12px, 1.4vw, 16px); color: var(--muted); }
+  .roti { position: absolute; width: 24%; aspect-ratio: 1; top: 37%; left: 37%; border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #E9C78F, #C99A55 75%); display: grid; place-items: center;
+    font-family: var(--display); font-weight: 700; font-size: clamp(12px, 1.4vw, 16px); color: #5B3A12;
+    box-shadow: 10px 6px 0 -2px #D7B073; }
+  .thali-caption { margin-top: 22px; text-align: center; font-size: 15px; color: #B9CDBF; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .thali { animation: settle 1.1s cubic-bezier(.2,.8,.2,1) both; }
+    .katori, .rice, .roti { animation: drop .6s cubic-bezier(.2,.8,.2,1) both; }
+    .k1 { animation-delay: .5s } .k2 { animation-delay: .62s } .k3 { animation-delay: .74s }
+    .k4 { animation-delay: .86s } .rice { animation-delay: .98s } .roti { animation-delay: 1.1s }
+    @keyframes settle { from { transform: rotate(-25deg) scale(.9); opacity: 0 } to { transform: none; opacity: 1 } }
+    @keyframes drop { from { transform: translateY(-18px) scale(1.08); opacity: 0 } to { transform: none; opacity: 1 } }
+  }
+
+  /* Sections */
+  section { padding: 96px 0; }
+  .section-head { max-width: 640px; margin-bottom: 48px; }
+  h2 { font-family: var(--display); font-weight: 800; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.05; letter-spacing: -0.015em; }
+  .section-head p { margin-top: 16px; color: var(--muted); font-size: 19px; }
+
+  /* Menu */
+  .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 72px; }
+  .menu-group h3 { font-family: var(--display); font-weight: 700; font-size: 24px; padding-bottom: 12px; border-bottom: 3px solid var(--ink); margin-bottom: 8px; }
+  .menu-group + .menu-group { }
+  .dish { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; padding: 16px 0; border-bottom: 1px solid var(--steel); }
+  .dish-name { font-weight: 600; font-size: 19px; }
+  .dish-price { font-family: var(--display); font-weight: 700; font-size: 19px; }
+  .dish-desc { grid-column: 1 / -1; color: var(--muted); font-size: 16px; }
+  .veg { display: inline-block; width: 14px; height: 14px; border: 2px solid #2E7D32; border-radius: 2px; margin-right: 8px; position: relative; top: 1px; }
+  .veg::after { content: ""; position: absolute; inset: 2px; border-radius: 50%; background: #2E7D32; }
+  .menu-foot { margin-top: 28px; font-size: 15px; color: var(--muted); }
+
+  /* Tiffin plans */
+  .tiffin { background: var(--haldi); }
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 3px solid var(--ink); }
+  .plan { padding: 32px 28px 8px 0; }
+  .plan + .plan { padding-left: 28px; border-left: 1px solid rgba(26,31,28,.25); }
+  .plan h3 { font-family: var(--display); font-weight: 700; font-size: 26px; }
+  .plan .price { font-family: var(--display); font-weight: 800; font-size: 48px; line-height: 1; margin-top: 18px; }
+  .plan .per { font-size: 16px; color: #4A3A12; margin-top: 6px; }
+  .plan ul { list-style: none; margin-top: 22px; }
+  .plan li { padding: 8px 0; border-top: 1px solid rgba(26,31,28,.18); font-size: 17px; }
+  .plan.popular .price { color: var(--leaf-dark); }
+  .plan-tag { display: inline-block; margin-left: 10px; font-family: var(--body); font-size: 14px; font-weight: 600; background: var(--leaf); color: #fff; padding: 2px 10px; border-radius: 999px; vertical-align: middle; }
+  .tiffin .btn { margin-top: 40px; background: var(--ink); color: #fff; }
+  .tiffin .btn:hover { background: var(--leaf-dark); }
+
+  /* How to order */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; list-style: none; counter-reset: step; }
+  .steps li { counter-increment: step; }
+  .steps li::before { content: counter(step); display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--leaf); color: var(--haldi); font-family: var(--display); font-weight: 800; font-size: 26px; margin-bottom: 20px; }
+  .steps h3 { font-family: var(--display); font-weight: 700; font-size: 22px; }
+  .steps p { margin-top: 8px; color: var(--muted); }
+
+  /* Visit / contact */
+  .contact { background: var(--ink); color: #fff; }
+  .contact .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: start; }
+  .contact h2 { color: #fff; }
+  .contact p { margin-top: 16px; color: #C4CCC7; font-size: 19px; max-width: 30em; }
+  .contact .btn { margin-top: 32px; }
+  .info { display: grid; gap: 0; }
+  .info div { padding: 18px 0; border-bottom: 1px solid #39413C; display: grid; grid-template-columns: 110px 1fr; gap: 16px; }
+  .info dt { color: var(--haldi); font-weight: 600; }
+  .info dd { color: #E6EBE8; }
+  .info dd a { text-underline-offset: 3px; }
+
+  footer { background: var(--leaf-dark); color: #A9BFB0; font-size: 15px; padding: 28px 0; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer .brand-deva { font-size: 20px; }
+
+  .wa-icon { width: 20px; height: 20px; }
+
+  @media (max-width: 900px) {
+    .hero .wrap, .contact .wrap { grid-template-columns: 1fr; }
+    .hero { padding-top: 40px; }
+    .thali-wrap { max-width: 440px; margin-inline: auto; width: 100%; }
+    .menu-grid { grid-template-columns: 1fr; gap: 48px; }
+    .plans { grid-template-columns: 1fr; }
+    .plan, .plan + .plan { padding: 28px 0 8px; border-left: 0; }
+    .plan + .plan { border-top: 1px solid rgba(26,31,28,.25); }
+    .steps { grid-template-columns: 1fr; gap: 36px; }
+    .nav a:not(.btn) { display: none; }
+  }
+  @media (max-width: 520px) {
+    body { font-size: 17px; }
+    section { padding: 72px 0; }
+    .brand-name { display: none; }
+    .info div { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Swaad Bhar Kitchen home">
+      <span class="brand-deva" lang="hi">स्वाद भर</span>
+      <span class="brand-name">Swaad Bhar Kitchen</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#menu">Menu</a>
+      <a href="#tiffin">Tiffin plans</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-haldi" href="https://wa.me/910000000000?text=Hi%20Swaad%20Bhar%20Kitchen%2C%20I%27d%20like%20to%20order" target="_blank" rel="noopener">Order on WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <h1 id="hero-title">Ghar jaisa khana, delivered hot.</h1>
+        <p>Dal, sabzi, roti and rice cooked fresh every morning in small batches, with the same masalas we use at home. No shortcuts, no leftovers.</p>
+        <div class="hero-actions">
+          <a class="btn btn-haldi" href="https://wa.me/910000000000?text=Hi%20Swaad%20Bhar%20Kitchen%2C%20I%27d%20like%20to%20order" target="_blank" rel="noopener">
+            <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
+            Order on WhatsApp
+          </a>
+          <a class="btn btn-outline" href="#menu">See today's menu</a>
+        </div>
+        <p class="hero-note">Lunch orders close at 11 am. Dinner orders close at 6 pm.</p>
+      </div>
+      <div class="thali-wrap">
+        <div class="thali" role="img" aria-label="A steel thali with dal tadka, rajma, palak paneer, raita, jeera rice and phulka">
+          <div class="katori k1"><span>Dal tadka</span></div>
+          <div class="katori k2"><span>Rajma</span></div>
+          <div class="katori k3"><span>Palak paneer</span></div>
+          <div class="katori k4"><span>Raita</span></div>
+          <div class="rice">Jeera rice</div>
+          <div class="roti">Phulka</div>
+        </div>
+        <p class="thali-caption">Today's thali, ₹149</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" aria-labelledby="menu-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="menu-title">What's cooking</h2>
+        <p>The thali changes every day. Everything is vegetarian and made the same morning.</p>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-group">
+          <h3>Thalis</h3>
+          <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Daily thali</span><span class="dish-price">₹149</span><span class="dish-desc">Dal, two sabzis, 4 phulkas, jeera rice, raita, salad and pickle</span></div>
+          <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Mini thali</span><span class="dish-price">₹99</span><span class="dish-desc">Dal, one sabzi, 3 phulkas and rice</span></div>
+          <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Special Sunday thali</span><span class="dish-price">₹199</span><span class="dish-desc">Paneer dish, dal makhani, puri, pulao, a sweet and papad</span></div>
+        </div>
+        <div class="menu-group">
+          <h3>On the side</h3>
+          <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Rajma chawal</span><span class="dish-price">₹119</span><span class="dish-desc">Slow-cooked Punjabi rajma over steamed rice</span></div>
+          <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Aloo paratha with curd</span><span class="dish-price">₹89</span><span class="dish-desc">Two parathas, ghee, curd and achaar</span></div>
+          <div class="dish"><span class="dish-name"><i class="veg" aria-label="Vegetarian"></i>Gajar halwa</span><span class="dish-price">₹69</span><span class="dish-desc">Made with full-cream milk, in season only</span></div>
+        </div>
+      </div>
+      <p class="menu-foot">Prices include packaging. Ask us on WhatsApp for today's sabzis.</p>
+    </div>
+  </section>
+
+  <section id="tiffin" class="tiffin" aria-labelledby="tiffin-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="tiffin-title">Tiffin plans</h2>
+        <p style="color:#3E3110">Fixed daily meals for students and office-goers. Pause any day by messaging us before 9 am.</p>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <h3>Weekly</h3>
+          <div class="price">₹849</div>
+          <div class="per">6 lunches, Monday to Saturday</div>
+          <ul><li>Daily thali</li><li>Free delivery nearby</li></ul>
+        </div>
+        <div class="plan popular">
+          <h3>Monthly <span class="plan-tag">Most chosen</span></h3>
+          <div class="price">₹3,199</div>
+          <div class="per">26 lunches, about ₹123 a meal</div>
+          <ul><li>Daily thali</li><li>Sunday special included</li><li>Free delivery nearby</li></ul>
+        </div>
+        <div class="plan">
+          <h3>Lunch + dinner</h3>
+          <div class="price">₹5,999</div>
+          <div class="per">26 days, two meals a day</div>
+          <ul><li>Mini thali for dinner</li><li>Free delivery nearby</li></ul>
+        </div>
+      </div>
+      <a class="btn" href="https://wa.me/910000000000?text=Hi%2C%20I%27d%20like%20to%20start%20a%20tiffin%20plan" target="_blank" rel="noopener">Start a tiffin plan</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="order-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="order-title">How ordering works</h2>
+      </div>
+      <ol class="steps">
+        <li><h3>Message us</h3><p>Send "Hi" on WhatsApp. We reply with today's menu.</p></li>
+        <li><h3>Choose and pay</h3><p>Pick your meal and pay by UPI or cash on delivery.</p></li>
+        <li><h3>Eat it hot</h3><p>Your food leaves our kitchen packed and sealed, usually within 40 minutes.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div>
+        <h2 id="contact-title">Hungry? Say hi.</h2>
+        <p>We deliver within 5 km of our kitchen. For office lunches or small parties, message us a day ahead.</p>
+        <a class="btn btn-haldi" href="https://wa.me/910000000000?text=Hi%20Swaad%20Bhar%20Kitchen%2C%20I%27d%20like%20to%20order" target="_blank" rel="noopener">Order on WhatsApp</a>
+      </div>
+      <dl class="info">
+        <div><dt>Phone</dt><dd><a href="tel:+910000000000">+91 00000 00000</a></dd></div>
+        <div><dt>Hours</dt><dd>Lunch 12–3 pm, dinner 7–10 pm. Closed Mondays for dinner.</dd></div>
+        <div><dt>Kitchen</dt><dd>Your kitchen address, City, PIN</dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:hello@swaadbharkitchen.com">hello@swaadbharkitchen.com</a></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><span class="brand-deva" lang="hi">स्वाद भर</span> Swaad Bhar Kitchen</span>
+    <span>&copy; 2026 swaadbharkitchen.com</span>
+  </div>
+</footer>
+
+</body>
+</html>
