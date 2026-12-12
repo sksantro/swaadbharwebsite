@@ -28,14 +28,19 @@ addEventListener('scroll', () => {
 }, { passive: true });
 
 // highlight the nav item for the section in view
-const sections = ['home', 'taste-odisha', 'visit'].map(id => document.getElementById(id));
-new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  nav.querySelectorAll('a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id));
-}), { threshold: 0.5 }).observe(sections[0]) ;
-sections.slice(1).forEach(s => new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) nav.querySelectorAll('a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id));
-}), { threshold: 0.35 }).observe(s));
+const sections = ['home', 'ourFood', 'taste-odisha', 'visit'].map(id => document.getElementById(id));
+let navTick = false;
+function markNav() {
+  navTick = false;
+  const line = innerHeight * 0.4;
+  let cur = sections[0];
+  for (const s of sections) if (s && s.getBoundingClientRect().top <= line) cur = s;
+  if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) cur = sections[3];
+  if (cur.id === 'ourFood') cur = sections[0].getBoundingClientRect().bottom > line ? sections[0] : cur;
+  nav.querySelectorAll('a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + cur.id));
+}
+addEventListener('scroll', () => { if (!navTick) { navTick = true; requestAnimationFrame(markNav); } }, { passive: true });
+markNav();
 
 /* ---- shared links ---- */
 document.querySelectorAll('[data-logo]').forEach(img => img.src = RESTAURANT.logo);
