@@ -11,7 +11,7 @@ export const RESTAURANT = {
   phoneTel: '+919573315703',
   address: '35, Shivbagh Colony Road, near Bhaskara Physiotherapy Clinic, ShivBagh, Balkampet, Hyderabad, Telangana 500016',
   addressLines: ['35, Shivbagh Colony Road', 'near Bhaskara Physiotherapy Clinic', 'ShivBagh, Balkampet', 'Hyderabad, Telangana 500016'],
-  services: ['Dine-in', 'Takeaway', 'Party & bulk orders'],
+  services: [{ label: 'Dine In', icon: 'i-dine' }, { label: 'Takeaway', icon: 'i-bag' }, { label: 'Party & Bulk Orders', icon: 'i-group' }],
   // Add real timings when confirmed, e.g. [{ days: 'Mon – Sun', time: '7:00 am – 11:00 pm' }]
   openingHours: null,
   // Add the correct account URL when available; the link stays hidden until then.
@@ -23,6 +23,7 @@ export const RESTAURANT = {
 
 export const MESSAGES = {
   general: 'Hi Swaadbhar Kitchen, I would like to enquire about food.',
+  order: 'Hi Swaadbhar Kitchen, I would like to place an order.',
   party: 'Hi Swaadbhar Kitchen, I would like to enquire about a party/bulk food order.',
   dish: dish => `Hi Swaadbhar Kitchen, I discovered ${dish} on your Odisha food map. Is it available?`,
   dishAvailable: dish => `Hi Swaadbhar Kitchen, I would like to order ${dish}.`
@@ -41,8 +42,8 @@ export const mapEmbedSrc = () => RESTAURANT.googleMapsCid
    Future pages: add { label, href: '/menu' } here once they are live. */
 export const NAV = [
   { label: 'Home', target: '#home' },
-  { label: 'Our Food', action: 'open-food' },
-  { label: 'Taste Odisha', target: '#taste-odisha' },
+  { label: 'Our Food', target: '#ourFood' },
+  { label: 'Taste of Odisha', target: '#taste-odisha' },
   { label: 'Visit Us', target: '#visit' }
 ];
 
@@ -54,27 +55,25 @@ const WM = (path, file, w) => `https://upload.wikimedia.org/wikipedia/commons/th
 export const HERO_SLIDES = [
   {
     id: 'everyday',
-    eyebrow: 'Everyday Swaadbhar',
-    title: 'Food that feels familiar.',
+    title: 'Food that feels', accent: 'familiar.',
     text: 'Fresh breakfast, comforting meals, evening cravings and food made with care.',
-    image: { src: U('1585937421612-70a008356fbe', 1920), mobile: U('1585937421612-70a008356fbe', 900), alt: 'Bowls of freshly cooked Indian curries with rice', placeholder: true },
-    ctas: [{ label: 'Explore Our Food', action: 'open-food', style: 'light' }, { label: 'WhatsApp Us', wa: 'general', style: 'ghost' }]
+    image: { src: WM('b/bd', 'Dahibara_Aludam.jpg', 1920), mobile: WM('b/bd', 'Dahibara_Aludam.jpg', 960), alt: 'Dahibara with aloo dum, sev and onion', credit: 'Saileshpat, CC BY-SA 4.0', focus: '72% 50%' },
+    steam: true,
+    ctas: [{ label: 'Explore Our Food', target: '#ourFood', style: 'red', arrow: true }, { label: 'WhatsApp Us', wa: 'general', style: 'ghost' }]
   },
   {
     id: 'odisha',
-    eyebrow: 'The Odisha Connection',
-    title: 'From Odisha, with memories.',
+    title: 'From Odisha,', accent: 'with memories.',
     text: 'Every flavour has a story. Discover the tastes and traditions that feel like home.',
-    image: { src: WM('d/d1', 'Authentic_Oriya_Food.jpg', 1920), mobile: WM('d/d1', 'Authentic_Oriya_Food.jpg', 960), alt: 'A traditional Odia meal with rice, dal and several side dishes', placeholder: true, credit: 'Sampanna.pani, CC BY-SA 4.0' },
-    ctas: [{ label: 'Explore Odisha Flavours', target: '#taste-odisha', style: 'light' }]
+    image: { src: WM('d/d1', 'Authentic_Oriya_Food.jpg', 1920), mobile: WM('d/d1', 'Authentic_Oriya_Food.jpg', 960), alt: 'A traditional Odia meal with rice, dal and several side dishes', placeholder: true, credit: 'Sampanna.pani, CC BY-SA 4.0', focus: '60% 50%' },
+    ctas: [{ label: 'Explore Odisha Flavours', target: '#taste-odisha', style: 'red', arrow: true }, { label: 'WhatsApp Us', wa: 'general', style: 'ghost' }]
   },
   {
     id: 'occasions',
-    eyebrow: 'Food for Every Occasion',
-    title: 'From everyday hunger to special gatherings.',
+    title: 'Every occasion,', accent: 'well fed.',
     text: 'Breakfast, lunch, dinner, family meals, office lunches and party orders.',
-    image: { src: U('1728910156510-77488f19b152', 1920), mobile: U('1728910156510-77488f19b152', 900), alt: 'A table filled with dishes for a family gathering', placeholder: true },
-    ctas: [{ label: 'Enquire on WhatsApp', wa: 'party', style: 'light' }]
+    image: { src: U('1728910156510-77488f19b152', 1920), mobile: U('1728910156510-77488f19b152', 900), alt: 'A table filled with dishes for a family gathering', placeholder: true, focus: '50% 50%' },
+    ctas: [{ label: 'Enquire on WhatsApp', wa: 'party', style: 'red' }, { label: 'Visit Us', target: '#visit', style: 'ghost' }]
   }
 ];
 

@@ -1,15 +1,17 @@
-/* Hero slider + food-category preview */
+/* Hero slider + "Our Food" category bar */
 import { HERO_SLIDES, FOOD_CATEGORIES, MESSAGES, waLink } from './config.js';
 
-const INTERVAL = 6000;
+const INTERVAL = 7000;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function ctaHTML(c) {
   const cls = `btn btn-${c.style || 'light'}`;
+  const arrow = c.arrow ? '<svg class="btn-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>' : '';
   if (c.wa) return `<a class="${cls}" href="${waLink(MESSAGES[c.wa])}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>${esc(c.label)}</a>`;
-  if (c.target) return `<a class="${cls}" href="${c.target}">${esc(c.label)}</a>`;
-  return `<button class="${cls}" type="button" data-action="${c.action}">${esc(c.label)}</button>`;
+  return `<a class="${cls}" href="${c.target}">${esc(c.label)}${arrow}</a>`;
 }
+
+const swoosh = `<svg class="swoosh" viewBox="0 0 120 30" aria-hidden="true"><path d="M4 24 C 30 4, 80 0, 116 18" /></svg>`;
 
 export function initHero({ reduceMotion }) {
   const hero = document.getElementById('home');
@@ -20,62 +22,47 @@ export function initHero({ reduceMotion }) {
     <div class="slide${i === 0 ? ' on' : ''}" id="slide-${s.id}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${HERO_SLIDES.length}" ${i ? 'aria-hidden="true"' : ''}>
       <div class="slide-img"><picture>
         <source media="(max-width: 767px)" srcset="${s.image.mobile}">
-        <img src="${s.image.src}" alt="${esc(s.image.alt)}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
+        <img src="${s.image.src}" alt="${esc(s.image.alt)}" style="object-position:${s.image.focus || '50% 50%'}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
       </picture></div>
       ${s.image.credit ? `<span class="credit-tag">Photo: ${esc(s.image.credit)}</span>` : ''}
       <div class="slide-copy">
-        <span class="slide-eyebrow">${esc(s.eyebrow)}</span>
-        ${i === 0 ? `<h1>${esc(s.title)}</h1>` : `<h2>${esc(s.title)}</h2>`}
+        ${i === 0 ? '<h1' : '<h2'} class="slide-title"><span class="t1">${esc(s.title)}</span> <span class="t2">${esc(s.accent)}${swoosh}</span>${i === 0 ? '</h1>' : '</h2>'}
         <p>${esc(s.text)}</p>
         <div class="slide-ctas">${s.ctas.map(ctaHTML).join('')}</div>
       </div>
     </div>`).join('');
 
   dots.innerHTML = HERO_SLIDES.map((s, i) =>
-    `<button class="dot" type="button" role="tab" aria-selected="${i === 0}" aria-controls="slide-${s.id}" aria-label="Slide ${i + 1}: ${esc(s.eyebrow)}"><i></i></button>`).join('');
+    `<button class="dot" type="button" role="tab" aria-selected="${i === 0}" aria-controls="slide-${s.id}" aria-label="Slide ${i + 1}"></button>`).join('');
 
   const slides = [...wrap.children], dotEls = [...dots.children];
-  let cur = 0, timer = null, started = 0, remaining = INTERVAL;
+  let cur = 0, timer = null;
   const pausers = new Set();
   const autoplay = !reduceMotion;
+  hero.classList.toggle('has-steam', !!HERO_SLIDES[0].steam);
 
-  function show(n, fromUser) {
+  function show(n) {
     n = (n + slides.length) % slides.length;
-    if (n === cur && !fromUser) return;
-    slides[cur].classList.remove('on'); slides[cur].setAttribute('aria-hidden', 'true');
+    if (n === cur) return;
+    const prev = slides[cur];
+    prev.classList.remove('on'); prev.classList.add('off'); prev.setAttribute('aria-hidden', 'true');
+    setTimeout(() => prev.classList.remove('off'), 1100);
     slides[n].classList.add('on'); slides[n].removeAttribute('aria-hidden');
-    // restart text/scale animations on the incoming slide
-    slides[n].querySelectorAll('.slide-copy > *, .slide-img img').forEach(el => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; });
-    dotEls.forEach((d, i) => { d.setAttribute('aria-selected', i === n); const b = d.querySelector('i'); b.style.transition = 'none'; b.style.width = '0'; });
-    cur = n; remaining = INTERVAL; schedule();
+    dotEls.forEach((d, i) => d.setAttribute('aria-selected', i === n));
+    hero.classList.toggle('has-steam', !!HERO_SLIDES[n].steam);
+    cur = n; schedule();
   }
   function schedule() {
     clearTimeout(timer);
-    const d = dotEls[cur].querySelector('i');
-    if (!autoplay) { d.style.transition = 'none'; d.style.width = '100%'; return; }
-    if (pausers.size) { hero.classList.add('paused'); d.style.transition = 'none'; return; }
-    hero.classList.remove('paused');
-    // animate progress for the remaining time
-    const done = 1 - remaining / INTERVAL;
-    d.style.transition = 'none'; d.style.width = (done * 100) + '%'; void d.offsetWidth;
-    d.style.transition = `width ${remaining}ms linear`; d.style.width = '100%';
-    started = performance.now();
-    timer = setTimeout(() => show(cur + 1), remaining);
+    if (!autoplay || pausers.size) return;
+    timer = setTimeout(() => show(cur + 1), INTERVAL);
   }
-  function pause(reason) {
-    if (pausers.has(reason)) return;
-    if (!pausers.size && autoplay) {
-      remaining = Math.max(400, remaining - (performance.now() - started));
-      const d = dotEls[cur].querySelector('i');
-      d.style.width = getComputedStyle(d).width; d.style.transition = 'none';
-    }
-    pausers.add(reason); clearTimeout(timer); hero.classList.add('paused');
-  }
-  function resume(reason) { if (!pausers.delete(reason)) return; if (!pausers.size) schedule(); }
+  const pause = r => { pausers.add(r); clearTimeout(timer); };
+  const resume = r => { if (pausers.delete(r) && !pausers.size) schedule(); };
 
-  document.getElementById('prev').onclick = () => show(cur - 1, true);
-  document.getElementById('next').onclick = () => show(cur + 1, true);
-  dotEls.forEach((d, i) => d.onclick = () => show(i, true));
+  document.getElementById('prev').onclick = () => show(cur - 1);
+  document.getElementById('next').onclick = () => show(cur + 1);
+  dotEls.forEach((d, i) => d.onclick = () => show(i));
   hero.addEventListener('mouseenter', () => pause('hover'));
   hero.addEventListener('mouseleave', () => resume('hover'));
   hero.addEventListener('focusin', () => pause('focus'));
@@ -83,54 +70,66 @@ export function initHero({ reduceMotion }) {
   document.addEventListener('visibilitychange', () => document.hidden ? pause('hidden') : resume('hidden'));
   new IntersectionObserver(([e]) => e.isIntersecting ? resume('offscreen') : pause('offscreen'), { threshold: 0.2 }).observe(hero);
   hero.addEventListener('keydown', e => {
-    if (e.target.closest('.food-panel')) return;
-    if (e.key === 'ArrowRight') { show(cur + 1, true); e.preventDefault(); }
-    if (e.key === 'ArrowLeft') { show(cur - 1, true); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { show(cur + 1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { show(cur - 1); e.preventDefault(); }
   });
-  // swipe on touch screens
   let tx = null;
   wrap.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
-  wrap.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1), true); tx = null; });
+  wrap.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
+
+  // gentle parallax on the photo while scrolling past the hero
+  if (!reduceMotion) {
+    let ticking = false;
+    addEventListener('scroll', () => {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(() => {
+        const y = Math.min(scrollY, innerHeight);
+        hero.style.setProperty('--par', `${y * 0.18}px`);
+        ticking = false;
+      });
+    }, { passive: true });
+  }
 
   schedule();
-  initFoodPreview({ pause, resume });
+  initCategories();
 }
 
-function initFoodPreview({ pause, resume }) {
-  const toggle = document.getElementById('foodToggle');
-  const panel = document.getElementById('foodPanel');
-  const grid = document.getElementById('foodGrid');
-  const detail = document.getElementById('foodDetail');
-
-  grid.innerHTML = FOOD_CATEGORIES.map(c => `
-    <button class="fcat" type="button" role="listitem" aria-pressed="false" data-cat="${c.id}">
-      <img src="${c.image}" alt="" loading="lazy" width="56" height="56">
-      <span><b>${esc(c.label)}</b><small>${esc(c.line)}</small></span>
+function initCategories() {
+  const bar = document.getElementById('catBar');
+  const pop = document.getElementById('catPop');
+  bar.innerHTML = FOOD_CATEGORIES.map((c, i) => `
+    <button class="cat" type="button" aria-expanded="false" aria-controls="catPop" data-cat="${c.id}" style="--i:${i}">
+      <span class="cat-img"><img src="${c.image}" alt="" loading="lazy" width="72" height="72"></span>
+      <span class="cat-lbl">${esc(c.label)}</span>
     </button>`).join('');
 
-  function open(state) {
-    const isOpen = state ?? panel.hidden;
-    panel.hidden = !isOpen;
-    toggle.setAttribute('aria-expanded', isOpen);
-    isOpen ? pause('food') : resume('food');
-    if (isOpen) grid.querySelector('.fcat').focus({ preventScroll: true });
+  let openId = null;
+  function close() {
+    openId = null; pop.classList.remove('in');
+    bar.querySelectorAll('.cat').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-expanded', 'false'); });
+    setTimeout(() => { if (!openId) pop.hidden = true; }, 220);
   }
-  toggle.onclick = () => open();
-  grid.addEventListener('click', e => {
-    const b = e.target.closest('.fcat'); if (!b) return;
+  function open(b) {
     const c = FOOD_CATEGORIES.find(x => x.id === b.dataset.cat);
-    grid.querySelectorAll('.fcat').forEach(x => x.setAttribute('aria-pressed', x === b));
-    detail.innerHTML = `<p><b>${esc(c.label)}.</b> ${esc(c.line)} Our full menu page is on its way; for now, ask us what's cooking today.</p>
+    if (openId === c.id) return close();
+    openId = c.id;
+    bar.querySelectorAll('.cat').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-expanded', x === b); });
+    pop.innerHTML = `<p><b>${esc(c.label)}.</b> ${esc(c.line)} Ask us what's cooking today.</p>
       <a class="btn btn-wa" href="${waLink(c.message)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask about ${esc(c.label)}</a>`;
-  });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { open(false); toggle.focus(); } });
-  document.addEventListener('click', e => { if (!panel.hidden && !e.target.closest('#food') && !e.target.closest('[data-action="open-food"]')) open(false); });
+    const br = bar.getBoundingClientRect(), r = b.getBoundingClientRect();
+    pop.style.setProperty('--x', `${r.left - br.left + r.width / 2}px`);
+    pop.hidden = false; void pop.offsetWidth; pop.classList.add('in');
+  }
+  bar.addEventListener('click', e => { const b = e.target.closest('.cat'); if (b) open(b); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && openId) close(); });
+  document.addEventListener('click', e => { if (openId && !e.target.closest('#ourFood')) close(); });
 
-  // anything with data-action="open-food" (nav item, slide CTA) opens this preview
+  // links to #ourFood scroll the bar into view and give it a little nudge
   document.addEventListener('click', e => {
-    const t = e.target.closest('[data-action="open-food"]'); if (!t) return;
+    const a = e.target.closest('a[href="#ourFood"]'); if (!a) return;
     e.preventDefault();
-    const go = () => open(true);
-    if (window.scrollY > 40) { window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(go, 450); } else go();
+    const top = bar.getBoundingClientRect().top + scrollY - innerHeight * 0.35;
+    scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    bar.classList.remove('nudge'); void bar.offsetWidth; bar.classList.add('nudge');
   });
 }

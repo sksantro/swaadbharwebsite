@@ -44,11 +44,18 @@ document.querySelectorAll('[data-tel]').forEach(a => a.href = telLink());
 document.querySelectorAll('[data-dir]').forEach(a => a.href = directionsLink());
 
 /* ---- visit section ---- */
-document.getElementById('addr').innerHTML = `<b>${esc(RESTAURANT.name)}</b>${RESTAURANT.addressLines.map(l => `<span>${esc(l)}</span>`).join('<br>')}`;
-document.getElementById('services').innerHTML = RESTAURANT.services.map(s => `<li>${esc(s)}</li>`).join('');
+document.getElementById('addr').textContent = RESTAURANT.address;
+document.getElementById('services').innerHTML = RESTAURANT.services.map(s => `<li><span class="v-ico"><svg aria-hidden="true"><use href="#${s.icon}"/></svg></span>${esc(s.label)}</li>`).join('');
 document.getElementById('hours').textContent = RESTAURANT.openingHours
   ? RESTAURANT.openingHours.map(h => `${h.days}: ${h.time}`).join(' · ')
   : 'Call or WhatsApp us for today’s timings.';
+
+/* ---- reveal-on-scroll (one gentle entrance per block) ---- */
+if (!reduceMotion && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('rv-on');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('rv-in'); io.unobserve(e.target); } }), { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('[data-rv]').forEach(el => io.observe(el));
+}
 const gmap = document.getElementById('gmap');
 new IntersectionObserver(([e], o) => { if (e.isIntersecting) { gmap.src = mapEmbedSrc(); o.disconnect(); } }, { rootMargin: '400px' }).observe(gmap);
 document.getElementById('yr').textContent = new Date().getFullYear();
@@ -65,9 +72,9 @@ document.getElementById('credits').innerHTML =
 /* ---- floating WhatsApp: hidden over the story panel and the Visit buttons, so it never covers them ---- */
 const fab = document.querySelector('.fab');
 const hideFab = new Set();
-const fabWatch = (el, key) => new IntersectionObserver(([e]) => { e.isIntersecting ? hideFab.add(key) : hideFab.delete(key); fab.classList.toggle('hide', hideFab.size > 0); }, { threshold: 0.15 }).observe(el);
+const fabWatch = (el, key) => el && new IntersectionObserver(([e]) => { e.isIntersecting ? hideFab.add(key) : hideFab.delete(key); fab.classList.toggle('hide', hideFab.size > 0); }, { threshold: 0.15 }).observe(el);
 fabWatch(document.getElementById('odStory'), 'story');
-fabWatch(document.querySelector('.visit-acts'), 'visit');
+fabWatch(document.querySelector('.v-acts'), 'visit');
 
 initHero({ reduceMotion });
 initOdishaMap();
