@@ -18,6 +18,7 @@
 <link rel="preload" as="image" href="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Dahibara_Aludam.jpg/960px-Dahibara_Aludam.jpg" media="(max-width: 767px)">
 <link rel="stylesheet" href="assets/app.css">
 <link rel="stylesheet" href="assets/atlas.css">
+<link rel="stylesheet" href="assets/nav.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"Swaadbhar Kitchen","telephone":"+91 95733 15703","url":"https://www.swaadbharkitchen.com","address":{"@type":"PostalAddress","streetAddress":"35, Shivbagh Colony Road, near Bhaskara Physiotherapy Clinic, ShivBagh, Balkampet","addressLocality":"Hyderabad","addressRegion":"Telangana","postalCode":"500016","addressCountry":"IN"}}
 </script>
@@ -31,11 +32,10 @@
       <img data-logo width="64" height="64" alt="Swaadbhar Kitchen logo">
     </a>
     <span class="hdr-div" aria-hidden="true"></span>
-    <nav class="nav" id="nav" aria-label="Main"></nav>
-    <a class="btn btn-wa hdr-wa" data-wa="general" href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp Us</span></a>
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="Main"><ul class="nav-list" id="navList"></ul></nav>
+    <a class="btn btn-wa hdr-wa" data-wa="general" href="#" aria-label="WhatsApp Us"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp Us</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mdrawer" aria-label="Open menu"><span></span><span></span><span></span></button>
   </div>
-  <nav class="mnav" id="mnav" aria-label="Mobile" hidden></nav>
 </header>
 
 <main>
