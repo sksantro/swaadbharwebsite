@@ -57,7 +57,7 @@ export const HERO_SLIDES = [
     id: 'everyday',
     title: 'Food that feels', accent: 'familiar.',
     text: 'Fresh breakfast, comforting meals, evening cravings and food made with care.',
-    image: { src: WM('3/3e', 'Dahi_Bara_Aludam.jpg', 1920), mobile: WM('3/3e', 'Dahi_Bara_Aludam.jpg', 960), alt: 'Dahibara aloodum served in leaf bowls, topped with sev and onion', author: 'Prateek Pattanaik', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', page: 'https://commons.wikimedia.org/wiki/File:Dahi_Bara_Aludam.jpg', focus: '62% 50%' },
+    image: { src: U('1680993032090-1ef7ea9b51e5', 1920), mobile: U('1680993032090-1ef7ea9b51e5', 900), alt: 'A steel thali with rice, puri, dal and curries', author: 'Zoshua Colah', source: 'Unsplash', license: 'Unsplash License', licenseUrl: 'https://unsplash.com/license', page: 'https://unsplash.com/photos/a-silver-plate-topped-with-rice-and-different-types-of-food-dncjnYtmWHo', focus: '62% 50%' },
     steam: true,
     ctas: [{ label: 'Explore Our Food', target: '#ourFood', style: 'red', arrow: true }, { label: 'WhatsApp Us', wa: 'general', style: 'ghost' }]
   },
@@ -65,14 +65,14 @@ export const HERO_SLIDES = [
     id: 'odisha',
     title: 'From Odisha,', accent: 'with memories.',
     text: 'Every flavour has a story. Discover the tastes and traditions that feel like home.',
-    image: { src: WM('e/e1', 'Pakhala_with_assorted_side_dishes_03.jpg', 1920), mobile: WM('e/e1', 'Pakhala_with_assorted_side_dishes_03.jpg', 960), alt: 'A bowl of pakhala with bilati poda, saru bharta, kadali bhaja and other sides', author: 'Subhashish Panigrahi', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', page: 'https://commons.wikimedia.org/wiki/File:Pakhala_with_assorted_side_dishes_03.jpg', focus: '60% 50%' },
+    image: { src: U('1777613112957-a43891adf2fd', 1920), mobile: U('1777613112957-a43891adf2fd', 900), alt: 'Rice and curries served in clay pots', author: 'Adil Murshed', source: 'Unsplash', license: 'Unsplash License', licenseUrl: 'https://unsplash.com/license', page: 'https://unsplash.com/photos/a-spread-of-indian-food-in-clay-pots-AQ_tgzujXzE', focus: '62% 50%' },
     ctas: [{ label: 'Explore Odisha Flavours', target: '#taste-odisha', style: 'red', arrow: true }, { label: 'WhatsApp Us', wa: 'general', style: 'ghost' }]
   },
   {
     id: 'occasions',
     title: 'Every occasion,', accent: 'well fed.',
     text: 'Breakfast, lunch, dinner, family meals, office lunches and party orders.',
-    image: { src: WM('d/d1', 'One_of_the_many_kinds_of_Odia_lunch_or_dinner_meals_consisting_of_Bhato%2C_Dali%2C_Ghanto_and_Khota.jpg', 1920), mobile: WM('d/d1', 'One_of_the_many_kinds_of_Odia_lunch_or_dinner_meals_consisting_of_Bhato%2C_Dali%2C_Ghanto_and_Khota.jpg', 960), alt: 'An Odia meal of rice, dal, ghanta and khatta in bowls on the table', author: 'Subhashish Panigrahi', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', page: 'https://commons.wikimedia.org/wiki/File:One_of_the_many_kinds_of_Odia_lunch_or_dinner_meals_consisting_of_Bhato,_Dali,_Ghanto_and_Khota.jpg', focus: '58% 55%' },
+    image: { src: U('1736239092023-ba677fd6751c', 1920), mobile: U('1736239092023-ba677fd6751c', 900), alt: 'A feast of curries, breads and sides laid out on a banana leaf', author: 'Anil Sharma', source: 'Unsplash', license: 'Unsplash License', licenseUrl: 'https://unsplash.com/license', page: 'https://unsplash.com/photos/a-table-topped-with-lots-of-different-types-of-food-1aahKeCCBIQ', focus: '58% 50%' },
     ctas: [{ label: 'Enquire on WhatsApp', wa: 'party', style: 'red' }, { label: 'Visit Us', target: '#visit', style: 'ghost' }]
   }
 ];

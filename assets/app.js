@@ -38,7 +38,7 @@ if (RESTAURANT.instagramUrl) { const ig = document.getElementById('igLink'); ig.
 
 /* ---- credits (required by the photo and map licences) ---- */
 const photoCredits = [
-  ...HERO_SLIDES.filter(s => s.image.author).map(s => `${esc(s.image.alt)}: <a href="${s.image.page}" target="_blank" rel="noopener">${esc(s.image.author)}</a>, <a href="${s.image.licenseUrl}" target="_blank" rel="noopener">${esc(s.image.license)}</a>, via Wikimedia Commons`),
+  ...HERO_SLIDES.filter(s => s.image.author).map(s => `${esc(s.image.alt)}: <a href="${s.image.page}" target="_blank" rel="noopener">${esc(s.image.author)}</a>, <a href="${s.image.licenseUrl}" target="_blank" rel="noopener">${esc(s.image.license)}</a>, via ${esc(s.image.source || 'Wikimedia Commons')}`),
   ...Object.values(NAV_PHOTOS).filter(p => p.credit && !Object.values(DISTRICT_FOOD).some(s => s.image?.src === p.src)).map(p => `${esc(p.alt)}: <a href="${p.page}" target="_blank" rel="noopener">${esc(p.credit)}</a>, via Wikimedia Commons`),
   ...Object.values(DISTRICT_FOOD).filter(s => s.image).map(s => `${esc(s.dish)}: <a href="${s.image.page}" target="_blank" rel="noopener">${esc(s.image.credit)}</a>, ${esc(s.image.license)}, via Wikimedia Commons`)
 ];
