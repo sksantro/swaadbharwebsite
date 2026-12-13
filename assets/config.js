@@ -57,7 +57,7 @@ export const HERO_SLIDES = [
     id: 'everyday',
     title: 'Food that feels', accent: 'familiar.',
     text: 'Fresh breakfast, comforting meals, evening cravings and food made with care.',
-    image: { src: WM('b/bd', 'Dahibara_Aludam.jpg', 1920), mobile: WM('b/bd', 'Dahibara_Aludam.jpg', 960), alt: 'Dahibara with aloo dum, sev and onion', credit: 'Saileshpat, CC BY-SA 4.0', focus: '72% 50%' },
+    image: { src: WM('3/3e', 'Dahi_Bara_Aludam.jpg', 1920), mobile: WM('3/3e', 'Dahi_Bara_Aludam.jpg', 960), alt: 'Dahibara aloodum served in leaf bowls, topped with sev and onion', author: 'Prateek Pattanaik', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', page: 'https://commons.wikimedia.org/wiki/File:Dahi_Bara_Aludam.jpg', focus: '62% 50%' },
     steam: true,
     ctas: [{ label: 'Explore Our Food', target: '#ourFood', style: 'red', arrow: true }, { label: 'WhatsApp Us', wa: 'general', style: 'ghost' }]
   },
@@ -65,14 +65,14 @@ export const HERO_SLIDES = [
     id: 'odisha',
     title: 'From Odisha,', accent: 'with memories.',
     text: 'Every flavour has a story. Discover the tastes and traditions that feel like home.',
-    image: { src: WM('d/d1', 'Authentic_Oriya_Food.jpg', 1920), mobile: WM('d/d1', 'Authentic_Oriya_Food.jpg', 960), alt: 'A traditional Odia meal with rice, dal and several side dishes', placeholder: true, credit: 'Sampanna.pani, CC BY-SA 4.0', focus: '60% 50%' },
+    image: { src: WM('e/e1', 'Pakhala_with_assorted_side_dishes_03.jpg', 1920), mobile: WM('e/e1', 'Pakhala_with_assorted_side_dishes_03.jpg', 960), alt: 'A bowl of pakhala with bilati poda, saru bharta, kadali bhaja and other sides', author: 'Subhashish Panigrahi', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', page: 'https://commons.wikimedia.org/wiki/File:Pakhala_with_assorted_side_dishes_03.jpg', focus: '60% 50%' },
     ctas: [{ label: 'Explore Odisha Flavours', target: '#taste-odisha', style: 'red', arrow: true }, { label: 'WhatsApp Us', wa: 'general', style: 'ghost' }]
   },
   {
     id: 'occasions',
     title: 'Every occasion,', accent: 'well fed.',
     text: 'Breakfast, lunch, dinner, family meals, office lunches and party orders.',
-    image: { src: U('1728910156510-77488f19b152', 1920), mobile: U('1728910156510-77488f19b152', 900), alt: 'A table filled with dishes for a family gathering', placeholder: true, focus: '50% 50%' },
+    image: { src: WM('d/d1', 'One_of_the_many_kinds_of_Odia_lunch_or_dinner_meals_consisting_of_Bhato%2C_Dali%2C_Ghanto_and_Khota.jpg', 1920), mobile: WM('d/d1', 'One_of_the_many_kinds_of_Odia_lunch_or_dinner_meals_consisting_of_Bhato%2C_Dali%2C_Ghanto_and_Khota.jpg', 960), alt: 'An Odia meal of rice, dal, ghanta and khatta in bowls on the table', author: 'Subhashish Panigrahi', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', page: 'https://commons.wikimedia.org/wiki/File:One_of_the_many_kinds_of_Odia_lunch_or_dinner_meals_consisting_of_Bhato,_Dali,_Ghanto_and_Khota.jpg', focus: '58% 55%' },
     ctas: [{ label: 'Enquire on WhatsApp', wa: 'party', style: 'red' }, { label: 'Visit Us', target: '#visit', style: 'ghost' }]
   }
 ];

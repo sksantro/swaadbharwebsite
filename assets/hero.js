@@ -24,7 +24,7 @@ export function initHero({ reduceMotion }) {
         <source media="(max-width: 767px)" srcset="${s.image.mobile}">
         <img src="${s.image.src}" alt="${esc(s.image.alt)}" style="object-position:${s.image.focus || '50% 50%'}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
       </picture></div>
-      ${s.image.credit ? `<span class="credit-tag">Photo: ${esc(s.image.credit)}</span>` : ''}
+      ${s.image.author ? `<span class="credit-tag">Photo: <a href="${s.image.page}" target="_blank" rel="noopener">${esc(s.image.author)}</a>, <a href="${s.image.licenseUrl}" target="_blank" rel="noopener">${esc(s.image.license)}</a>, via Wikimedia Commons</span>` : ''}
       <div class="slide-copy">
         ${i === 0 ? '<h1' : '<h2'} class="slide-title"><span class="t1">${esc(s.title)}</span> <span class="t2">${esc(s.accent)}${swoosh}</span>${i === 0 ? '</h1>' : '</h2>'}
         <p>${esc(s.text)}</p>
