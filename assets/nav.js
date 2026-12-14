@@ -313,7 +313,7 @@ function trackHeader() {
   let tick = false;
   const update = () => {
     tick = false;
-    hdr.classList.toggle('solid', scrollY > 40);
+    hdr.classList.toggle('solid', scrollY > 40 || document.documentElement.classList.contains('hero-banners'));
     const line = innerHeight * 0.4;
     let cur = watched[0];
     for (const w of watched) if (w.el.getBoundingClientRect().top <= line) cur = w;
@@ -325,6 +325,21 @@ function trackHeader() {
   };
   addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
   update();
+}
+
+/* Open one menu from elsewhere on the page (used by the hero banner buttons):
+   the mega panel where the desktop nav is showing, the drawer otherwise. */
+export function openMenu(id) {
+  const trig = navList && navList.querySelector(`[data-menu="${id}"]`);
+  if (trig && trig.offsetParent !== null) {
+    if (scrollY > 0) scrollTo({ top: 0, behavior: 'smooth' });
+    if (openId !== id) openMega(id);
+    return;
+  }
+  if (!drawer) return;
+  if (drawer.hidden) openDrawer();
+  const t = document.getElementById(`mdt-${id}`);
+  if (t && t.getAttribute('aria-expanded') !== 'true') toggleGroup(t);
 }
 
 export function initNavigation() {

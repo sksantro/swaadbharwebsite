@@ -1,5 +1,6 @@
 /* Hero slider + "Our Food" category bar */
-import { HERO_SLIDES, FOOD_CATEGORIES, MESSAGES, waLink } from './config.js';
+import { HERO_SLIDES, BANNER_SIZE, FOOD_CATEGORIES, MESSAGES, waLink } from './config.js';
+import { openMenu } from './nav.js';
 
 const INTERVAL = 7000;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -18,19 +19,38 @@ export function initHero({ reduceMotion }) {
   const wrap = document.getElementById('slides');
   const dots = document.getElementById('dots');
 
+  const [BW, BH] = BANNER_SIZE;
+  const pct = (v, of) => `${(v / of * 100).toFixed(3)}%`;
+  // a real link laid exactly over the button drawn into the banner artwork
+  function bannerCta(c) {
+    const [x, y, w, h] = c.box;
+    const pos = `left:${pct(x, BW)};top:${pct(y, BH)};width:${pct(w, BW)};height:${pct(h, BH)}`;
+    const href = c.wa ? waLink(MESSAGES[c.wa]) : (c.target || '#');
+    const ext = c.wa ? ' target="_blank" rel="noopener"' : '';
+    const menu = c.menu ? ` data-menu-open="${c.menu}"` : '';
+    return `<a class="bn-cta" href="${href}"${ext}${menu} style="${pos}" aria-label="${esc(c.label)}"></a>`;
+  }
+  hero.classList.add('banners');
+  document.documentElement.classList.add('hero-banners');
+
   wrap.innerHTML = HERO_SLIDES.map((s, i) => `
-    <div class="slide${i === 0 ? ' on' : ''}" id="slide-${s.id}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${HERO_SLIDES.length}" ${i ? 'aria-hidden="true"' : ''}>
-      <div class="slide-img"><picture>
-        <source media="(max-width: 767px)" srcset="${s.image.mobile}">
-        <img src="${s.image.src}" alt="${esc(s.image.alt)}" style="object-position:${s.image.focus || '50% 50%'}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
-      </picture></div>
-      ${s.image.bannerCredit ? `<span class="credit-tag">Photo: <a href="${s.image.page}" target="_blank" rel="noopener">${esc(s.image.author)}</a>, ${esc(s.image.license)}</span>` : ''}
-      <div class="slide-copy">
+    <div class="slide${i === 0 ? ' on' : ''}${s.banner ? ' is-banner' : ''}" id="slide-${s.id}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${HERO_SLIDES.length}" ${i ? 'aria-hidden="true"' : ''}>
+      <div class="slide-img"><div class="bn bn-${s.anchor || 'left'}"><picture>
+        <img src="${s.image.src}" alt="${esc(s.image.alt)}" width="${BW}" height="${BH}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
+      </picture>${s.banner ? bannerCta(s.cta) : ''}</div></div>
+      ${s.banner ? (i === 0 ? '<h1 class="sr-only">Swaadbhar Kitchen</h1>' : '') : `<div class="slide-copy">
         ${i === 0 ? '<h1' : '<h2'} class="slide-title"><span class="t1">${esc(s.title)}</span> <span class="t2">${esc(s.accent)}${swoosh}</span>${i === 0 ? '</h1>' : '</h2>'}
         <p>${esc(s.text)}</p>
         <div class="slide-ctas">${s.ctas.map(ctaHTML).join('')}</div>
-      </div>
+      </div>`}
     </div>`).join('');
+
+  wrap.addEventListener('click', e => {
+    const a = e.target.closest('[data-menu-open]');
+    if (!a) return;
+    e.preventDefault(); e.stopPropagation();
+    openMenu(a.dataset.menuOpen);
+  });
 
   dots.innerHTML = HERO_SLIDES.map((s, i) =>
     `<button class="dot" type="button" role="tab" aria-selected="${i === 0}" aria-controls="slide-${s.id}" aria-label="Slide ${i + 1}"></button>`).join('');

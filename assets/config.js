@@ -52,29 +52,28 @@ export const NAV = [
 const U = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=70`;
 const WM = (path, file, w) => `https://upload.wikimedia.org/wikipedia/commons/thumb/${path}/${file}/${w}px-${file}`;
 
+/* Landing banners. Four are finished artwork with the button drawn into the image:
+   `cta.box` is that button's position in the 2048x768 artwork ([x, y, width, height] px),
+   and a real link is laid exactly over it. The two festive photos carry live text instead. */
+const BN = name => ({ src: `assets/banner-${name}.jpg` });
+export const BANNER_SIZE = [2048, 768];
 export const HERO_SLIDES = [
-  {
-    id: 'everyday',
-    title: 'Food that feels', accent: 'familiar.',
-    text: 'Fresh breakfast, comforting meals, evening cravings and food made with care.',
-    image: { src: U('1680993032090-1ef7ea9b51e5', 1920), mobile: U('1680993032090-1ef7ea9b51e5', 900), alt: 'A steel thali with rice, puri, dal and curries', author: 'Zoshua Colah', source: 'Unsplash', license: 'Unsplash License', licenseUrl: 'https://unsplash.com/license', page: 'https://unsplash.com/photos/a-silver-plate-topped-with-rice-and-different-types-of-food-dncjnYtmWHo', focus: '62% 50%' },
-    steam: true,
-    ctas: [{ label: 'Explore Our Food', target: '#ourFood', style: 'red', arrow: true }, { label: 'WhatsApp Us', wa: 'general', style: 'ghost' }]
-  },
-  {
-    id: 'odisha',
-    title: 'From Odisha,', accent: 'with memories.',
-    text: 'Every flavour has a story. Discover the tastes and traditions that feel like home.',
-    image: { src: U('1777613112957-a43891adf2fd', 1920), mobile: U('1777613112957-a43891adf2fd', 900), alt: 'Rice and curries served in clay pots', author: 'Adil Murshed', source: 'Unsplash', license: 'Unsplash License', licenseUrl: 'https://unsplash.com/license', page: 'https://unsplash.com/photos/a-spread-of-indian-food-in-clay-pots-AQ_tgzujXzE', focus: '62% 50%' },
-    ctas: [{ label: 'Explore Odisha Flavours', target: '#taste-odisha', style: 'red', arrow: true }, { label: 'WhatsApp Us', wa: 'general', style: 'ghost' }]
-  },
-  {
-    id: 'occasions',
-    title: 'Every occasion,', accent: 'well fed.',
+  { id: 'sweet', banner: true, image: { ...BN('sweet-cravings'), alt: 'Sweet cravings? Let\u2019s have a Rasogola! Rasagola in a brass bowl with Chhena Poda' },
+    cta: { label: 'Discover our desserts', box: [230, 535, 610, 102], menu: 'sweet' } },
+  { id: 'odisha', banner: true, image: { ...BN('taste-of-odisha'), alt: 'The taste of Odisha: from street favourites to traditional classics. Dahibara with Chhena Poda and Kheeri' },
+    cta: { label: 'Explore Odia specials', box: [170, 558, 608, 100], target: '#taste-odisha' } },
+  { id: 'celebration', banner: true, image: { ...BN('celebration'), alt: 'Planning a celebration? Birthdays, anniversaries, family gatherings, office lunch and house parties' },
+    cta: { label: 'Enquire for party orders', box: [206, 547, 586, 96], wa: 'party' } },
+  { id: 'odia', banner: true, image: { ...BN('odia-flavours'), alt: 'Authentic Odia flavours on your plate: breakfast, lunch, dinner and fast food' },
+    cta: { label: 'Explore our food', box: [293, 604, 499, 91], target: '#ourFood' } },
+  { id: 'feast', anchor: 'right', title: 'Every occasion,', accent: 'well fed.',
     text: 'Breakfast, lunch, dinner, family meals, office lunches and party orders.',
-    image: { src: U('1736239092023-ba677fd6751c', 1920), mobile: U('1736239092023-ba677fd6751c', 900), alt: 'A feast of curries, breads and sides laid out on a banana leaf', author: 'Anil Sharma', source: 'Unsplash', license: 'Unsplash License', licenseUrl: 'https://unsplash.com/license', page: 'https://unsplash.com/photos/a-table-topped-with-lots-of-different-types-of-food-1aahKeCCBIQ', focus: '58% 50%' },
-    ctas: [{ label: 'Enquire on WhatsApp', wa: 'party', style: 'red' }, { label: 'Visit Us', target: '#visit', style: 'ghost' }]
-  }
+    image: { ...BN('festive-feast'), alt: 'A festive spread of fish fry, chicken curry, biryani, dal and rasagola' },
+    ctas: [{ label: 'Enquire on WhatsApp', wa: 'party', style: 'red' }, { label: 'Visit Us', target: '#visit', style: 'ghost' }] },
+  { id: 'season', anchor: 'right', title: 'Food that feels', accent: 'familiar.',
+    text: 'Fresh breakfast, comforting meals, evening cravings and food made with care.',
+    image: { ...BN('festive-season'), alt: 'Chicken curry, biryani, raita and fish fry on a festive table' },
+    ctas: [{ label: 'Explore Our Food', target: '#ourFood', style: 'red', arrow: true }, { label: 'WhatsApp Us', wa: 'general', style: 'ghost' }] }
 ];
 
 export const FOOD_CATEGORIES = [

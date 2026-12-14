@@ -233,3 +233,48 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;line-hei
   .swoosh path{stroke-dashoffset:0}
   .steam{display:none}
 }
+
+/* ---------------- banner hero ----------------
+   Finished banner artwork is shown whole (never cropped on desktop) under a solid header,
+   with a real link laid over the button drawn into each banner. */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.hero.banners{height:auto;min-height:0;aspect-ratio:2048/768;margin-top:70px}
+.hero.banners .slide.on{z-index:1}
+.hero.banners .slide-img{inset:0;transform:none}
+.hero.banners .slide-img img,.hero.banners .slide.on .slide-img img,.hero.banners .slide.off .slide-img img{transform:none}
+.bn{position:absolute;top:0;bottom:0;height:100%;width:auto;aspect-ratio:2048/768}
+.bn-left{left:0}
+.bn-right{right:0}
+.bn picture,.bn img{display:block;width:100%;height:100%}
+.slide.is-banner::after{display:none}
+.bn-cta{position:absolute;z-index:3;border-radius:999px;transition:box-shadow .3s var(--ease),background-color .3s}
+.bn-cta:hover{background:rgba(255,255,255,.08);box-shadow:0 0 0 3px rgba(255,217,120,.6),0 10px 30px -8px rgba(198,40,30,.7)}
+.bn-cta:active{background:rgba(0,0,0,.12)}
+.bn-cta:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hero.banners .hc-btn{width:46px;height:46px;margin-top:-23px}
+.hero.banners .hc-prev{left:12px}
+.hero.banners .hc-next{right:12px}
+.hero.banners .dots{bottom:14px}
+.hero.banners .slide-copy{max-width:44%}
+.hero.banners .slide-title{font-size:clamp(34px,4.4vw,72px)}
+.hero.banners .slide p{margin-top:14px}
+.hero.banners .slide-ctas{margin-top:22px}
+html.hero-banners .cats{margin-top:22px}
+@media (max-width:900px){
+  .hero.banners{margin-top:60px}
+  .hero.banners .slide-copy{left:16px;max-width:none;width:calc(100% - 32px);bottom:34px}
+  .hero.banners .slide-title{font-size:clamp(26px,5.6vw,44px)}
+  .hero.banners .slide-ctas .btn{height:42px;padding:0 16px;font-size:14px}
+  .hero.banners .dots{bottom:10px;left:50%;transform:translateX(-50%)}
+  html.hero-banners .cats{margin-top:16px}
+}
+@media (max-width:600px){
+  /* phones: show the text side of each banner (left 60%) so the words stay readable */
+  .hero.banners{aspect-ratio:1229/768}
+  .hero.banners .slide p{display:none}
+  .hero.banners .slide-ctas{margin-top:12px}
+  .hero.banners .slide-ctas .btn{height:38px;padding:0 14px;font-size:13px}
+  .hero.banners .dots{bottom:8px}
+  .hero.banners .dot{width:9px;height:9px}
+  .hero.banners .dot[aria-selected=true]{width:22px}
+}
