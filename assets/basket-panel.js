@@ -8,21 +8,21 @@ const sheetMode = matchMedia('(max-width: 900px)');
 export function initBasketPanel({ panel, bar, basket }) {
   panel.innerHTML = `
     <div class="eb-head">
-      <h2 id="ebTitle">Your enquiry</h2>
+      <h2 id="ebTitle">Your plate</h2>
       <span class="eb-count" aria-live="polite"></span>
-      <button class="eb-x" type="button" aria-label="Close enquiry"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+      <button class="eb-x" type="button" aria-label="Close your plate"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
-    <p class="eb-empty">Add dishes from the list, then send them to us in one WhatsApp message.</p>
+    <div class="eb-empty"><span class="eb-plate" aria-hidden="true">🍽️</span><p><b>Your plate is empty.</b> Add a few favourites and send them to us in one WhatsApp message.</p></div>
     <ul class="eb-lines"></ul>
     <div class="eb-foot">
       <label class="eb-note"><span>Note for the kitchen <i>(optional)</i></span>
         <textarea rows="2" maxlength="300" placeholder="e.g. Takeaway around 1 pm"></textarea></label>
-      <a class="btn btn-wa eb-send" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Send enquiry on WhatsApp</span></a>
-      <p class="eb-fine">We reply on WhatsApp to confirm what’s available today.</p>
+      <a class="btn btn-wa eb-send" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Send order on WhatsApp</span></a>
+      <p class="eb-fine">We’ll confirm what’s cooking today and reply on WhatsApp.</p>
       <button class="eb-clear" type="button">Clear all</button>
     </div>`;
   panel.setAttribute('aria-labelledby', 'ebTitle');
-  bar.innerHTML = `<span class="eb-bar-txt"></span><button class="btn btn-red eb-open" type="button">Review enquiry</button>`;
+  bar.innerHTML = `<span class="eb-bar-ico" aria-hidden="true">🍽️</span><span class="eb-bar-txt"></span><button class="btn btn-red eb-open" type="button">View plate</button>`;
 
   const lines = panel.querySelector('.eb-lines'), count = panel.querySelector('.eb-count');
   const send = panel.querySelector('.eb-send'), note = panel.querySelector('textarea');
@@ -30,16 +30,19 @@ export function initBasketPanel({ panel, bar, basket }) {
   panel.before(backdrop);
   note.value = basket.note;
 
+  let lastN = basket.count();
   function render() {
     const ls = basket.lines(), n = basket.count();
     panel.classList.toggle('is-empty', !ls.length);
     count.textContent = ls.length ? `${n} item${n === 1 ? '' : 's'}` : '';
     lines.innerHTML = ls.map(({ dish, qty }) => `<li data-id="${dish.id}">
-      ${dietMark(dish.diet)}<span class="eb-name">${esc(dish.name)}</span>${stepperHTML(dish, qty, { small: true })}
+      <span class="eb-ico" aria-hidden="true">${dish.icon}</span><span class="eb-name">${dietMark(dish.diet)}${esc(dish.name)}</span>${stepperHTML(dish, qty, { small: true })}
     </li>`).join('');
-    if (ls.length) { send.href = basket.whatsappUrl(); send.removeAttribute('aria-disabled'); send.querySelector('span').textContent = 'Send enquiry on WhatsApp'; }
-    else { send.removeAttribute('href'); send.setAttribute('aria-disabled', 'true'); send.querySelector('span').textContent = 'Add a dish to send'; }
-    bar.querySelector('.eb-bar-txt').innerHTML = `<b>${n}</b> item${n === 1 ? '' : 's'} · ${ls.length} dish${ls.length === 1 ? '' : 'es'}`;
+    if (ls.length) { send.href = basket.whatsappUrl(); send.removeAttribute('aria-disabled'); send.querySelector('span').textContent = 'Send order on WhatsApp'; }
+    else { send.removeAttribute('href'); send.setAttribute('aria-disabled', 'true'); send.querySelector('span').textContent = 'Add a dish to start'; }
+    bar.querySelector('.eb-bar-txt').innerHTML = `<b>${n} item${n === 1 ? '' : 's'}</b> on your plate`;
+    if (n !== lastN && !document.hidden) { bar.classList.remove('bump'); void bar.offsetWidth; bar.classList.add('bump'); }
+    lastN = n;
     bar.hidden = !ls.length;
     document.body.classList.toggle('has-basket', !!ls.length);
     if (!ls.length && panel.classList.contains('open')) close();

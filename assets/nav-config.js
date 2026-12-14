@@ -78,10 +78,10 @@ export const NAVIGATION = [
     intro: 'Everyday food, made fresh.',
     items: [
       { title: 'Breakfast on the Table', desc: 'Puri, bara, upma and Odia morning favourites.', dest: 'breakfast', photo: 'breakfast' },
-      { title: 'Lunch Sorted', desc: 'Rice, roti, dal and fresh curries for the middle of the day.', dest: 'lunch', photo: 'meals' },
+      { title: 'Lunch Sorted', desc: 'Biryani, rice, dal and fresh curries for the middle of the day.', dest: 'lunch', photo: 'meals' },
       { title: 'No Swiggy Tonight?', desc: 'Comforting dinners, closer to home cooking.', dest: 'dinner', photo: 'curry' },
-      { title: 'Evening Cravings', desc: 'Bara, dahibara, rolls and something crunchy.', dest: 'snacks', photo: 'fastfood' },
-      { title: 'Just One More Bite', desc: 'Fried rice, noodles, rolls and quick bites.', dest: 'quickBites', photo: 'dahibara' }
+      { title: 'Evening Cravings', desc: 'Aloo chop, mirchi bajji, pakoda and rolls.', dest: 'snacks', photo: 'fastfood' },
+      { title: 'Just One More Bite', desc: 'Fried rice, chowmein, rolls and chilli starters.', dest: 'quickBites', photo: 'dahibara' }
     ]
   },
   {

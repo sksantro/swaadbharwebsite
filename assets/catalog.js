@@ -1,74 +1,151 @@
 /* ==========================================================================
-   FoodCatalog — the one list of Swaadbhar dishes. Every food experience on the
-   site (Eat Now today; Celebrate, Odia Soul, Sweet Cravings and Something
-   Special later) reads from this file. Never copy a dish into another file:
-   add a tag or collection to it here instead.
+   FoodCatalog — the one list of Swaadbhar dishes, taken from the kitchen's
+   printed menus (names only: the website never shows prices).
+   Every food experience on the site reads from this file. A dish appears once;
+   to show it somewhere else, add a meal time or tag, never a copy.
 
-   Only dishes Swaadbhar has named are listed. No prices, ever.
-
-   Fields
-     id        stable key, used in links and the enquiry basket
-     name      as the customer reads it
-     aka       other spellings people search for
-     desc      one plain line: what the dish is (not a promise about today)
-     diet      'veg' | 'egg' | 'nonveg' | 'both' (veg and non-veg versions)
-     meals     meal times it belongs to: see MEALS
-     tags      collections for later experiences (e.g. 'odia', 'curry-point')
+   Row format inside each section:  'Name | diet | search words | short line'
+     diet: v = veg, e = egg, n = non-veg
+   Sections say which meal times (tabs) they belong to.
    ========================================================================== */
 
 export const MEALS = [
-  { id: 'breakfast', label: 'Breakfast' },
-  { id: 'lunch', label: 'Lunch' },
-  { id: 'dinner', label: 'Dinner' },
-  { id: 'evening', label: 'Evening Snacks' },
-  { id: 'fastfood', label: 'Fast Food' }
+  { id: 'breakfast', label: 'Breakfast', icon: '🌅' },
+  { id: 'lunch', label: 'Lunch', icon: '🍛' },
+  { id: 'dinner', label: 'Dinner', icon: '🌙' },
+  { id: 'evening', label: 'Evening Snacks', icon: '☕' },
+  { id: 'fastfood', label: 'Fast Food', icon: '🍜' }
 ];
 
 export const DIETS = {
   veg: { label: 'Veg' },
   egg: { label: 'Egg' },
-  nonveg: { label: 'Non-veg' },
-  both: { label: 'Veg & non-veg' }
+  nonveg: { label: 'Non-veg' }
 };
 
-export const CATALOG = [
-  // Swaadbhar special breakfast
-  { id: 'dahibara-aloodam', name: 'Dahibara Aloodam', aka: ['dahi bara', 'dahibara', 'aloo dum', 'aludam', 'alu dum'], desc: 'Lentil bara soaked in spiced curd, with potato aloodam.', diet: 'veg', meals: ['breakfast', 'evening'], tags: ['odia', 'street'] },
-  { id: 'upma-ghuguni', name: 'Upma Ghuguni', aka: ['upma', 'ghugni', 'ghuguni'], desc: 'Semolina upma with ghuguni, a spiced dried-pea curry.', diet: 'veg', meals: ['breakfast'], tags: ['odia'] },
-  { id: 'chicken-chakuli', name: 'Chicken Chakuli', aka: ['chakuli', 'chakuli pitha', 'chicken'], desc: 'Thin rice-and-lentil chakuli pitha with chicken curry.', diet: 'nonveg', meals: ['breakfast'], tags: ['odia'] },
-  { id: 'chole-bhature', name: 'Chole Bhature', aka: ['chole', 'chhole', 'bhatura', 'bhature', 'chana'], desc: 'Spiced chickpea curry with fried bhature.', diet: 'veg', meals: ['breakfast'], tags: [] },
-  { id: 'puri', name: 'Puri', aka: ['poori', 'puri bhaji'], desc: 'Puffed, deep-fried wheat bread.', diet: 'veg', meals: ['breakfast'], tags: [] },
-  { id: 'bara', name: 'Bara', aka: ['vada', 'bada', 'vadai'], desc: 'Crisp fried lentil bara, the Odia vada.', diet: 'veg', meals: ['breakfast', 'evening'], tags: ['odia', 'street'] },
+const LD = ['lunch', 'dinner'];
+const FF = ['fastfood'];
 
-  // Lunch & dinner: rice, breads and the Curry Point (curries change daily)
-  { id: 'rice', name: 'Rice', aka: ['bhata', 'plain rice', 'steamed rice'], desc: 'Steamed rice.', diet: 'veg', meals: ['lunch', 'dinner'], tags: [] },
-  { id: 'roti', name: 'Roti', aka: ['chapati', 'chapathi', 'phulka'], desc: 'Wheat flatbread.', diet: 'veg', meals: ['lunch', 'dinner'], tags: [] },
-  { id: 'dal', name: 'Dal', aka: ['daal', 'dali', 'lentils'], desc: 'Everyday lentils.', diet: 'veg', meals: ['lunch', 'dinner'], tags: [] },
-  { id: 'veg-curry', name: 'Vegetable Curry', aka: ['veg curry', 'sabzi', 'tarkari', 'vegetables'], desc: 'From the Curry Point; the vegetables change daily.', diet: 'veg', meals: ['lunch', 'dinner'], tags: ['curry-point'] },
-  { id: 'paneer-curry', name: 'Paneer Curry', aka: ['paneer'], desc: 'From the Curry Point; ask which preparation is on today.', diet: 'veg', meals: ['lunch', 'dinner'], tags: ['curry-point'] },
-  { id: 'chicken-curry', name: 'Chicken Curry', aka: ['chicken', 'kukuda'], desc: 'From the Curry Point; ask which preparation is on today.', diet: 'nonveg', meals: ['lunch', 'dinner'], tags: ['curry-point'] },
-  { id: 'fish-curry', name: 'Fish Curry', aka: ['fish', 'machha', 'macha'], desc: 'From the Curry Point; ask which preparation is on today.', diet: 'nonveg', meals: ['lunch', 'dinner'], tags: ['curry-point'] },
-
-  // Fast food
-  { id: 'fried-rice', name: 'Fried Rice', aka: ['fried rice', 'chinese'], desc: 'Wok-tossed rice; ask which varieties are on today.', diet: 'both', meals: ['fastfood', 'dinner'], tags: [] },
-  { id: 'noodles', name: 'Noodles', aka: ['chowmein', 'chow mein', 'hakka', 'chinese'], desc: 'Wok-tossed noodles; ask which varieties are on today.', diet: 'both', meals: ['fastfood', 'dinner'], tags: [] },
-  { id: 'rolls', name: 'Rolls', aka: ['roll', 'kathi', 'wrap', 'frankie'], desc: 'Filled, rolled flatbread; ask which fillings are on today.', diet: 'both', meals: ['fastfood', 'evening'], tags: [] },
-  { id: 'starters', name: 'Starters', aka: ['starter', 'snacks', 'manchurian', 'chilli'], desc: 'Fried and tossed starters; ask what is on today.', diet: 'both', meals: ['fastfood', 'evening'], tags: [] },
-  { id: 'egg-dishes', name: 'Egg Dishes', aka: ['egg', 'anda', 'omelette', 'omelet', 'egg curry'], desc: 'Egg preparations; ask what is on today.', diet: 'egg', meals: ['fastfood', 'evening'], tags: [] }
+export const SECTIONS = [
+  { id: 'breakfast', title: 'Swaadbhar Breakfast', line: 'Odia mornings and everyday favourites.', icon: '🌅', tint: 'sun', meals: ['breakfast'], items: [
+    'Dahibara Aloodam | v | dahi bara, dahibara, aloo dum, aludam | Lentil bara soaked in spiced curd, with potato aloodam.',
+    'Upma Ghuguni | v | upma, ghugni | Semolina upma with ghuguni, a spiced dried-pea curry.',
+    'Chicken Chakuli | n | chakuli, chakuli pitha | Thin rice-and-lentil chakuli pitha with chicken curry.',
+    'Chole Bhature | v | chole, chhole, bhatura, chana | Spiced chickpea curry with fried bhature.',
+    'Puri | v | poori | Puffed, deep-fried wheat bread.',
+    'Bara | v | vada, bada | Crisp fried lentil bara, the Odia vada.'
+  ] },
+  { id: 'biryani', title: 'Biryani Specials', line: 'Fragrant biryanis, made to satisfy.', icon: '🍛', tint: 'saffron', meals: LD, items: [
+    'Veg Biryani | v | biriyani', 'Paneer Biryani | v | biriyani', 'Mushroom Biryani | v | biriyani', 'Egg Biryani | e | anda biriyani',
+    'Chicken Dum Biryani | n | biriyani', 'Chicken Fry Piece Biryani | n | biriyani', 'Chicken 65 Biryani | n | biriyani',
+    'Mutton Biryani | n | biriyani goat', 'Prawn Biryani | n | biriyani prawns shrimp jhinga', 'Fish Biryani | n | biriyani'
+  ] },
+  { id: 'rice', title: 'Rice Favourites', line: 'Pulao, plain rice and comfort rice bowls.', icon: '🍚', tint: 'cream', meals: LD, items: [
+    'Veg Pulao | v | pulav', 'Egg Pulao | e | pulav', 'Chicken Pulao | n | pulav',
+    'Plain Rice | v | steamed rice bhata', 'Jeera Rice | v | cumin rice',
+    'Lemon Rice | v | nimbu', 'Curd Rice | v | dahi rice'
+  ] },
+  { id: 'dal', title: 'Dal Corner', line: 'The everyday bowl that completes the meal.', icon: '🥣', tint: 'sun', meals: LD, items: [
+    'Dal Fry | v | daal dali', 'Dalma | v | dalma dal | Dal cooked with vegetables, the Odia way.', 'Veg Tadka | v | tadka dal', 'Yellow Moong Dal | v | moong daal'
+  ] },
+  { id: 'veg', title: 'Veg Curry', line: 'Comforting veg favourites for everyday cravings.', icon: '🥦', tint: 'leaf', meals: LD, items: [
+    'Veg Fry | v | sabji bhaja', 'Veg Chips | v | aloo chips', 'Veg Ghanta | v | ghanta tarkari | Mixed vegetables cooked together, Odia style.',
+    'Mix Veg | v | mixed vegetable', 'Besan Curry | v | besara | Vegetables in a gram-flour gravy.', 'Kudi Curry | v | kundru tindora',
+    'Soya Chunk Curry | v | soyabean soya', 'Matar Ghuguni | v | ghugni matar | Spiced dried-pea curry.', 'Choley (Chana Masala) | v | chole chana chhole', 'Gobi Aloo | v | aloo gobi cauliflower'
+  ] },
+  { id: 'aloo', title: 'Aloo Specials', line: 'Because potatoes make everything better.', icon: '🥔', tint: 'sun', meals: LD, items: [
+    'Aloo Kasa | v | alu kasha', 'Methi Aloo | v | alu methi', 'Dahi Aloo | v | alu dahi', 'Aloo Matar | v | alu mutter', 'Aloo Bhujia | v | alu bhujia', 'French Fries | v | fries chips'
+  ] },
+  { id: 'paneer', title: 'Paneer Delights', line: 'Soft paneer, rich gravies.', icon: '🧀', tint: 'cream', meals: LD, items: [
+    'Matar Paneer | v | mutter paneer', 'Paneer Do Pyaza | v | dopyaza', 'Palak Paneer | v | spinach', 'Paneer Methi Malai | v | methi',
+    'Paneer Bhurji | v | bhurji', 'Butter Paneer | v | paneer butter masala', 'Paneer Pepper Fry | v | pepper', 'Paneer Khurchan | v | khurchan'
+  ] },
+  { id: 'mushroom', title: 'Mushroom Specials', line: 'For the mushroom lovers.', icon: '🍄', tint: 'earth', meals: LD, items: [
+    'Mushroom Masala | v | mashroom', 'Mushroom Do Pyaza | v | mashroom dopyaza', 'Mushroom Chilly | v | mashroom chilli'
+  ] },
+  { id: 'chicken', title: 'Chicken Specials', line: 'Rich and flavourful chicken for every appetite.', icon: '🍗', tint: 'chilli', meals: LD, items: [
+    'Chicken Curry | n | kukuda', 'Chicken Kasa | n | kasha', 'Bhuna Chicken | n | bhuna', 'Chicken Butter Masala | n | butter chicken',
+    'Chicken Methi Malai | n | methi', 'Guntur Chicken | n | andhra', 'Palak Chicken | n | spinach', 'Chicken Afgani | n | afghani',
+    'Dahi Chicken | n | curd chicken', 'Chicken Hyderabadi | n | hydrabadi', 'Chicken Patta Poda | n | patra poda | Chicken cooked wrapped in leaves, Odia style.', 'Handi Chicken | n | handi'
+  ] },
+  { id: 'mutton', title: 'Mutton Specials', line: 'Hearty mutton, slow-cooked.', icon: '🍖', tint: 'chilli', meals: LD, items: [
+    'Mutton Curry | n | goat mansa', 'Mutton Kasa | n | kasha mansa', 'Mutton Kala Bhuna | n | kala bhuna', 'Handi Mutton | n | handi'
+  ] },
+  { id: 'fish', title: 'Fish Specials', line: 'Fresh fish, the way home makes it.', icon: '🐟', tint: 'sea', meals: LD, items: [
+    'Fish Curry | n | machha macha', 'Fish Ghanta | n | machha ghanta', 'Fish Besara | n | besara mustard | Fish in a mustard gravy, Odia style.',
+    'Fish Teljhal | n | tel jhal | Fish in a fiery oil-and-chilli gravy.', 'Bhala Fish Sorse | n | sorse mustard bhala', 'Fish Oil Fry | n | machha bhaja fry', 'Fish Tawa Fry | n | tawa fry'
+  ] },
+  { id: 'sides', title: 'Salads & Papad', line: 'Small essentials that complete every meal.', icon: '🥗', tint: 'leaf', meals: LD, items: [
+    'Plain Papad | v | papadum', 'Masala Papad | v | papadum', 'Achari Onion Salad | v | onion pickle', 'Green Salad | v | salad', 'Dahi Salad | v | raita curd'
+  ] },
+  { id: 'friedrice', title: 'Fried Rice', line: 'Ask for veg, egg, double egg, paneer and chicken options.', icon: '🥡', tint: 'saffron', meals: [...FF, 'dinner'], items: [
+    'Veg Fried Rice | v | chinese', 'Single Egg Fried Rice | e | chinese', 'Double Egg Fried Rice | e | chinese', 'Paneer Fried Rice | v | chinese',
+    'Chicken Fried Rice | n | chinese', 'Single Egg Chicken Fried Rice | n | chinese', 'Double Egg Chicken Fried Rice | n | chinese'
+  ] },
+  { id: 'noodles', title: 'Noodles & Chowmein', line: 'Wok-tossed and slurp-worthy.', icon: '🍜', tint: 'saffron', meals: [...FF, 'dinner'], items: [
+    'Veg Hakka Noodles | v | chowmein chinese', 'Single Egg Chowmein | e | noodles chinese', 'Double Egg Chowmein | e | noodles chinese', 'Paneer Chowmein | v | noodles chinese',
+    'Chicken Chowmein | n | noodles chinese', 'Single Egg Chicken Chowmein | n | noodles chinese', 'Double Egg Chicken Chowmein | n | noodles chinese'
+  ] },
+  { id: 'rolls', title: 'Rolls', line: 'Rolled, wrapped, ready to go.', icon: '🌯', tint: 'sun', meals: [...FF, 'evening'], items: [
+    'Veg Roll | v | kathi wrap frankie', 'Egg Roll | e | kathi wrap anda', 'Double Egg Roll | e | kathi wrap', 'Paneer Roll | v | kathi wrap',
+    'Chicken Roll | n | kathi wrap', 'Egg Chicken Roll | n | kathi wrap', 'Double Egg Chicken Roll | n | kathi wrap', 'Mix Roll | n | kathi wrap mixed'
+  ] },
+  { id: 'chilli', title: 'Manchurian & Chilli', line: 'Indo-Chinese, hot and saucy.', icon: '🌶️', tint: 'chilli', meals: FF, items: [
+    'Veg Manchurian | v | gobi manchurian chinese', 'Egg Manchurian | e | chinese', 'Paneer Manchurian | v | chinese', 'Chicken Manchurian | n | chinese',
+    'Chilli Paneer | v | paneer chilly chinese', 'Chilli Chicken | n | chilly chicken chinese'
+  ] },
+  { id: 'starters', title: 'Chicken Starters', line: 'Crispy, spicy, impossible to share.', icon: '🍗', tint: 'chilli', meals: [...FF, 'evening'], items: [
+    'Chicken 65 | n | sixty five starter', 'Chicken Lollipop | n | lolipop starter', 'Chicken Pakoda | n | pakora starter | Full or half plate.',
+    'Chicken Pepper Fry | n | papper fry starter', 'Chicken Leg Ghee Roast | n | ghee roast leg'
+  ] },
+  { id: 'snacks', title: 'Evening Snacks', line: 'Perfect for evening cravings.', icon: '☕', tint: 'sun', meals: ['evening'], items: [
+    'Aloo Chop | v | alu chop', 'Mirchi Bajji | v | mirchi bhajji bajji chilli', 'Bread Pakoda | v | bread pakora', 'Onion Pakoda | v | pyaz pakora bhajia', 'Egg Chop | e | anda chop'
+  ] }
 ];
 
+/* dish icons: the first matching rule wins, then the section's icon */
+const ICON_RULES = [
+  [/roll/i, '🌯'], [/biryani/i, '🍛'], [/fried rice/i, '🥡'], [/noodle|chowmein/i, '🍜'], [/pulao/i, '🍚'],
+  [/prawn/i, '🦐'], [/fish/i, '🐟'], [/mutton/i, '🍖'], [/lollipop|65|pakoda.*chicken|chicken pakoda|leg|pepper fry/i, '🍗'],
+  [/manchurian/i, '🥟'], [/chilli|chilly|mirchi/i, '🌶️'], [/chicken|chakuli/i, '🍗'],
+  [/egg chop|egg/i, '🥚'], [/mushroom/i, '🍄'], [/palak/i, '🥬'], [/paneer/i, '🧀'],
+  [/french fries/i, '🍟'], [/onion/i, '🧅'], [/bread/i, '🍞'], [/aloo|chop/i, '🥔'], [/gobi|mix veg/i, '🥦'],
+  [/lemon/i, '🍋'], [/curd|dahi salad/i, '🥛'], [/rice/i, '🍚'], [/salad/i, '🥗'], [/papad|puri|bhature/i, '🫓'],
+  [/dahibara/i, '🥣'], [/bara/i, '🍩'], [/dal|dalma|tadka/i, '🥣'], [/ghuguni|choley|chana|soya/i, '🥘'],
+  [/veg fry|veg chips|ghanta|kudi|besan/i, '🥕']
+];
+const ICON_FOR = { 'dahibara-aloodam': '🥣', 'upma-ghuguni': '🍲', 'chicken-chakuli': '🥞', 'paneer-pepper-fry': '🧀', 'gobi-aloo': '🥦', 'mushroom-chilly': '🍄' };
+const ODIA = new Set(['dahibara-aloodam', 'upma-ghuguni', 'chicken-chakuli', 'bara', 'dalma', 'veg-ghanta', 'matar-ghuguni', 'besan-curry',
+  'aloo-kasa', 'chicken-kasa', 'chicken-patta-poda', 'mutton-kasa', 'fish-ghanta', 'fish-besara', 'fish-teljhal', 'bhala-fish-sorse']);
+// a few dishes also belong to another meal time (no duplicate records)
+const EXTRA_MEALS = {};
+
+const slug = s => s.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const DIET = { v: 'veg', e: 'egg', n: 'nonveg' };
+
+export const CATALOG = SECTIONS.flatMap(sec => sec.items.map(row => {
+  const [name, d, aka = '', desc = ''] = row.split('|').map(s => s.trim());
+  const id = slug(name);
+  const icon = ICON_FOR[id] || (ICON_RULES.find(([re]) => re.test(name)) || [, sec.icon])[1];
+  return {
+    id, name, desc, icon, section: sec.id, diet: DIET[d],
+    aka: aka ? aka.split(/[\s,]+/) : [],
+    meals: [...new Set([...sec.meals, ...(EXTRA_MEALS[id] || [])])],
+    tags: ODIA.has(id) ? ['odia'] : []
+  };
+}));
+
 /* --------------------------------------------------------------------------
-   TODAY — verified availability. Leave `date` as null until the kitchen
-   confirms the day's food; the site then makes no availability claim and
-   every enquiry asks the kitchen to confirm.
-   When confirmed, set e.g.
+   TODAY — verified availability. Leave `date` null until the kitchen confirms
+   the day's food; the site then makes no availability claim and every
+   enquiry asks the kitchen to confirm. When confirmed, set e.g.
      date: '2026-12-15', available: ['puri', 'bara'], notToday: ['fish-curry']
    Anything older than today is ignored automatically.
    -------------------------------------------------------------------------- */
 export const TODAY = { date: null, available: [], notToday: [] };
 
 const todayISO = () => {
-  const d = new Date(); // kitchen's local day
+  const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
 /** 'available' | 'not-today' | 'unconfirmed' */
@@ -79,3 +156,4 @@ export function availability(id) {
   return 'unconfirmed';
 }
 export const byId = id => CATALOG.find(d => d.id === id);
+export const sectionOf = id => SECTIONS.find(s => s.id === id);
