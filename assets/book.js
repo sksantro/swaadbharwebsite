@@ -2,13 +2,13 @@
    Desktop: a two-page spread (hero dish on the left, dish list on the right) with
    real 3D page turns. Phones: a single page you swipe through.
    Data: the shared catalog (assets/catalog.js); selections: the shared EnquiryBasket. */
-import { CATALOG, SECTIONS, MEALS, CHAPTERS, DIETS, availability, byId } from './catalog.js';
+import { CATALOG, SECTIONS, MEALS, MEAL_ALIASES, CHAPTERS, PHOTOS, DIETS, availability, byId } from './catalog.js';
 import { waLink } from './config.js';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '');
 const sentence = s => s.charAt(0) + s.slice(1).toLowerCase();
-const PAGE_SIZE = 6;
+const PAGE_SIZE = 7; // dishes per spread: one hero on the left, the rest listed on the right
 const TURN_MS = 780;
 
 /* ---------- small pieces shared with the enquiry panel ---------- */
@@ -36,10 +36,9 @@ export function stepperHTML(d, qty, { hero = false } = {}) {
 /* chapter tab icons (thin line drawings, in the spirit of the printed menu) */
 const TAB_ICONS = {
   breakfast: '<path d="M5 13h14a7 7 0 0 1-14 0Z"/><path d="M9 9c0-1 1-1.4 1-2.5S9 5 9 4M12.5 9c0-1 1-1.4 1-2.5s-1-1.5-1-2.5"/><path d="M8 20h8"/>',
-  lunch: '<path d="M4 17h16"/><path d="M5.5 17a6.5 6.5 0 0 1 13 0"/><path d="M12 8.5V7M10.5 7h3"/>',
-  dinner: '<path d="M7 3v7a2 2 0 0 0 2 2v9M9 3v6M5 3v6a2 2 0 0 0 2 2"/><path d="M17 21V3c-2 1.4-3 4-3 7v4h3"/>',
-  evening: '<path d="M4 11h16l-1.5 6.5a2 2 0 0 1-2 1.5h-9a2 2 0 0 1-2-1.5Z"/><path d="M9 8 8 4M12 8V3.5M15 8l1-4"/>',
-  fastfood: '<path d="M4.5 11a7.5 4.5 0 0 1 15 0Z"/><path d="M4 14h16M5 17h14a0 0 0 0 1 0 0 2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Z"/>',
+  meals: '<path d="M4 17h16"/><path d="M5.5 17a6.5 6.5 0 0 1 13 0"/><path d="M12 8.5V7M10.5 7h3"/>',
+  snacks: '<path d="M4.5 11a7.5 4.5 0 0 1 15 0Z"/><path d="M4 14h16M5 17h14a0 0 0 0 1 0 0 2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Z"/>',
+  sweets: '<path d="M7 11h10l-1.6 8.2a1 1 0 0 1-1 .8H9.6a1 1 0 0 1-1-.8Z"/><path d="M6 11a6 6 0 0 1 12 0"/><path d="M12 5V3"/>',
   search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>'
 };
 const tabIcon = id => `<svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${TAB_ICONS[id]}</svg>`;
@@ -47,8 +46,9 @@ const tabIcon = id => `<svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fi
 /* ---------- the book ---------- */
 export function initMenuBook({ root, search, dietGroup, basket, preset = {}, onChange = () => {} }) {
   const order = MEALS.map(m => m.id);
+  const canon = m => MEAL_ALIASES[m] || m;
   const state = {
-    meal: order.includes(preset.meal) ? preset.meal : order[0],
+    meal: order.includes(canon(preset.meal)) ? canon(preset.meal) : order[0],
     diet: ['veg', 'nonveg'].includes(preset.diet) ? preset.diet : 'all',
     q: (preset.q || '').slice(0, 60),
     page: 0
@@ -86,42 +86,59 @@ export function initMenuBook({ root, search, dietGroup, basket, preset = {}, onC
   const searching = () => !!state.q.trim();
   const secIndex = id => SECTIONS.findIndex(s => s.id === id);
   function listFor(meal) {
-    if (searching()) return CATALOG.filter(d => dietOk(d) && matches(d)).sort((a, b) => secIndex(a.section) - secIndex(b.section));
-    const lead = s => (SECTIONS[secIndex(s)].meals[0] === meal ? 0 : 1);
-    const hero = CHAPTERS[meal].hero;
-    return CATALOG.filter(d => d.meals.includes(meal) && d.id !== hero && dietOk(d))
-      .sort((a, b) => lead(a.section) - lead(b.section) || secIndex(a.section) - secIndex(b.section));
+    const all = searching() ? CATALOG.filter(d => dietOk(d) && matches(d)) : CATALOG.filter(d => d.meals.includes(meal) && dietOk(d));
+    return all.sort((a, b) => secIndex(a.section) - secIndex(b.section));
   }
-  const chunk = list => { const out = []; for (let i = 0; i < list.length; i += PAGE_SIZE) out.push(list.slice(i, i + PAGE_SIZE)); return out.length ? out : [[]]; };
-  // a "page" in the book's own terms: desktop = one spread; phone = one sheet (the cover comes first)
+  // each spread: up to PAGE_SIZE dishes; the hero (left page) is one of them, preferring a dish with a photo
+  function spreads(meal) {
+    const list = listFor(meal), out = [];
+    for (let i = 0; i < list.length; i += PAGE_SIZE) {
+      const chunk = list.slice(i, i + PAGE_SIZE);
+      const hero = chunk.find(d => PHOTOS[d.id]) || chunk.find(d => d.tags.includes('odia')) || chunk.find(d => !/single|double/i.test(d.name)) || chunk[0];
+      out.push({ hero, items: chunk.filter(d => d !== hero) });
+    }
+    return out.length ? out : [{ hero: null, items: [] }];
+  }
+  // a "page" in the book's own terms: desktop = one spread; phone = one sheet (hero sheet, then list sheet)
   const view = (meal = state.meal) => {
-    const lists = chunk(listFor(meal));
-    return { lists, count: single.matches ? lists.length + 1 : lists.length };
+    const sp = spreads(meal);
+    return { sp, count: single.matches ? sp.length * 2 : sp.length };
   };
 
-  function coverHTML(meal) {
-    if (searching()) {
-      const n = listFor(meal).length;
-      return `<div class="pg-in cover cover-search">
+  const EMBLEM = '<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="78" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="100" cy="100" r="62" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 5"/><path d="M78 124c0-28 17-46 46-49-2 29-19 46-46 49Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M80 122l26-26" stroke="currentColor" stroke-width="1.2"/></svg>';
+  function coverHTML(meal, sp) {
+    const title = searching()
+      ? `“${esc(state.q.trim())}”`
+      : `${esc(CHAPTERS[meal].title[0])}<br>${esc(CHAPTERS[meal].title[1])}<svg class="cv-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20C5 11 10 5.5 19.5 4.5 18.8 13.8 13.6 19.6 5 20Z" fill="currentColor"/></svg>`;
+    const d = sp.hero;
+    if (!d) {
+      return `<div class="pg-in cover">
         <span class="kicker-rule" aria-hidden="true"></span>
-        <h2 class="cv-title">“${esc(state.q.trim())}”</h2>
-        <p class="cv-note">${n ? `${n} ${n === 1 ? 'dish' : 'dishes'} across our menu.` : 'Not on our printed menu yet.'}</p>
-        <p class="cv-ask">Can’t find it? <a href="${waLink(`Hi Swaadbhar Kitchen, do you have ${state.q.trim()} today?`)}" target="_blank" rel="noopener">Ask us on WhatsApp</a></p>
-        <button type="button" class="cv-clear" data-clear>Back to the menu</button>
+        <h2 class="cv-title">${title}</h2>
+        <p class="cv-note">${searching() ? 'Not on our printed menu yet.' : 'Nothing here with this filter.'}</p>
+        <p class="cv-ask">Can’t find it? <a href="${waLink(searching() ? `Hi Swaadbhar Kitchen, do you have ${state.q.trim()} today?` : "Hi Swaadbhar Kitchen, what's cooking today?")}" target="_blank" rel="noopener">Ask us on WhatsApp</a></p>
+        ${searching() ? '<button type="button" class="cv-clear" data-clear>Back to the menu</button>' : ''}
       </div>`;
     }
-    const ch = CHAPTERS[meal], d = byId(ch.hero);
+    const photo = PHOTOS[d.id];
     return `<div class="pg-in cover">
       <span class="kicker-rule" aria-hidden="true"></span>
-      <h2 class="cv-title">${esc(ch.title[0])}<br>${esc(ch.title[1])}<svg class="cv-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20C5 11 10 5.5 19.5 4.5 18.8 13.8 13.6 19.6 5 20Z" fill="currentColor"/></svg></h2>
-      <figure class="cv-photo"><img src="${ch.img}" alt="${esc(d.name)}" decoding="async"></figure>
+      <h2 class="cv-title">${title}</h2>
+      ${searching() ? `<p class="cv-count">${listFor(meal).length} on our menu · <button type="button" class="cv-clear" data-clear>back to the menu</button></p>` : ''}
+      ${photo
+        ? `<figure class="cv-photo"><img src="${photo}" alt="${esc(d.name)}" decoding="async"></figure>`
+        : `<figure class="cv-photo cv-emblem">${EMBLEM}<figcaption>${esc(d.desc || sentence(SECTIONS[secIndex(d.section)].line))}</figcaption></figure>`}
       <div class="cv-dish" data-id="${d.id}">
         <span class="cv-name">${esc(d.name)}</span>${dietIcon(d.diet)}
         <span class="act">${stepperHTML(d, basket.qty(d.id), { hero: true })}</span>
       </div>
     </div>`;
   }
-  function listHTML(items) {
+  function listHTML(items, hero) {
+    if (!items.length && hero) {
+      return `<div class="pg-in list"><header class="pg-head"><h3>${esc(sentence(SECTIONS[secIndex(hero.section)].title))}</h3><span class="rule" aria-hidden="true"></span></header>
+        <p class="em-s">${esc(SECTIONS[secIndex(hero.section)].line)}</p></div>`;
+    }
     if (!items.length) {
       return `<div class="pg-in list empty">
         <p class="em-t">Nothing here with this filter.</p>
@@ -146,9 +163,10 @@ export function initMenuBook({ root, search, dietGroup, basket, preset = {}, onC
   }
   // what each physical page shows for (meal, page)
   function contentFor(meal, page) {
-    const { lists } = view(meal);
-    if (single.matches) return { one: page === 0 ? coverHTML(meal) : listHTML(lists[page - 1] || []) };
-    return { left: coverHTML(meal), right: listHTML(lists[page] || []) };
+    const { sp } = view(meal);
+    if (single.matches) { const s1 = sp[Math.floor(page / 2)] || sp[0]; return { one: page % 2 === 0 ? coverHTML(meal, s1) : listHTML(s1.items, s1.hero) }; }
+    const s2 = sp[page] || sp[0];
+    return { left: coverHTML(meal, s2), right: listHTML(s2.items, s2.hero) };
   }
 
   /* ----- chrome ----- */
@@ -307,10 +325,11 @@ export function initMenuBook({ root, search, dietGroup, basket, preset = {}, onC
   search.value = state.q;
   paint();
   return {
-    open(meal) { if (order.includes(meal)) openChapter(meal); },
+    open(meal) { meal = canon(meal); if (order.includes(meal)) openChapter(meal); },
     setFilters({ meal, diet, q }) {
       if (diet !== undefined) state.diet = ['veg', 'nonveg'].includes(diet) ? diet : 'all';
       if (q) { search.value = q; setQuery(q); return; }
+      meal = canon(meal);
       if (meal && order.includes(meal)) openChapter(meal); else paint();
     }
   };

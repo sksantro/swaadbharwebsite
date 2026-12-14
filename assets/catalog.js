@@ -9,25 +9,35 @@
    Sections say which meal times (tabs) they belong to.
    ========================================================================== */
 
+/* Menu book chapters (tabs). Each dish belongs to exactly one chapter. */
 export const MEALS = [
-  { id: 'breakfast', label: 'Breakfast', icon: '🌅' },
-  { id: 'lunch', label: 'Lunch', icon: '🍛' },
-  { id: 'dinner', label: 'Dinner', icon: '🌙' },
-  { id: 'evening', label: 'Evening Bites', icon: '☕' },
-  { id: 'fastfood', label: 'Fast Food', icon: '🍜' }
+  { id: 'breakfast', label: 'Breakfast' },
+  { id: 'meals', label: 'Lunch & Dinner' },
+  { id: 'snacks', label: 'Snacks & Fast Food' },
+  { id: 'sweets', label: 'Desserts & Drinks' }
 ];
+// older links (?meal=lunch etc.) still land in the right chapter
+export const MEAL_ALIASES = { lunch: 'meals', dinner: 'meals', evening: 'snacks', fastfood: 'snacks', desserts: 'sweets' };
 
-/* Menu book chapters: one per meal time. The left page shows the hero dish.
-   Photos: Swaadbhar's own banner artwork, or Unsplash (Unsplash License, no credit needed). */
-const UNS = (id, w = 960) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=72`;
 export const CHAPTERS = {
-  breakfast: { title: ['Breakfast', 'on the table'], hero: 'dahibara-aloodam', img: 'assets/hero-breakfast.jpg' },
-  lunch:     { title: ['Lunch,', 'sorted'], hero: 'chicken-curry', img: 'assets/hero-lunch.jpg' },
-  dinner:    { title: ['No Swiggy', 'tonight?'], hero: 'chicken-dum-biryani', img: 'assets/hero-dinner.jpg' },
-  evening:   { title: ['Evening', 'bites'], hero: 'chicken-pakoda', img: UNS('1765360024331-25b63e85272e'),
-               credit: { by: 'Abhijit Biswas', page: 'https://unsplash.com/photos/a-plate-of-golden-brown-pakora-appetizers-inz8vyeEumY' } },
-  fastfood:  { title: ['Just one', 'more bite'], hero: 'chicken-chowmein', img: UNS('1772729219168-af0f0e57bb9c'),
-               credit: { by: 'Mohammad Fahim', page: 'https://unsplash.com/photos/a-plate-of-delicious-noodles-with-vegetables-and-chicken--q8D0-ELL3E' } }
+  breakfast: { title: ['Breakfast', 'on the table'] },
+  meals:     { title: ['Lunch & dinner,', 'sorted'] },
+  snacks:    { title: ['Just one', 'more bite'] },
+  sweets:    { title: ['Something', 'sweet'] }
+};
+
+/* Dish photos for the left page. A page's hero is a dish from that page, preferring one
+   with a photo. Swaadbhar's own artwork, or Unsplash (Unsplash License, no credit needed).
+   Add a line here for every new photo: 'dish-id': 'assets/photos/dish-id.jpg' */
+const UNS = (id, w = 960) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=72`;
+export const PHOTOS = {
+  'dahibara-aloodam': 'assets/hero-breakfast.jpg',
+  'chicken-curry': 'assets/hero-lunch.jpg',
+  'chicken-dum-biryani': 'assets/hero-dinner.jpg',
+  'chicken-pakoda': UNS('1765360024331-25b63e85272e'),
+  'chicken-chowmein': UNS('1772729219168-af0f0e57bb9c'),
+  'rasogola': 'assets/hero-rasogola.jpg',
+  'chhena-poda': 'assets/hero-chhena-poda.jpg'
 };
 
 export const DIETS = {
@@ -48,71 +58,75 @@ export const SECTIONS = [
     'Puri | v | poori | Puffed, deep-fried wheat bread.',
     'Bara | v | vada, bada | Crisp fried lentil bara, the Odia vada.'
   ] },
-  { id: 'biryani', title: 'Biryani Specials', line: 'Fragrant biryanis, made to satisfy.', icon: '🍛', tint: 'saffron', meals: LD, items: [
+  { id: 'biryani', title: 'Biryani Specials', line: 'Fragrant biryanis, made to satisfy.', icon: '🍛', tint: 'saffron', meals: ['meals'], items: [
     'Veg Biryani | v | biriyani', 'Paneer Biryani | v | biriyani', 'Mushroom Biryani | v | biriyani', 'Egg Biryani | e | anda biriyani',
     'Chicken Dum Biryani | n | biriyani', 'Chicken Fry Piece Biryani | n | biriyani', 'Chicken 65 Biryani | n | biriyani',
     'Mutton Biryani | n | biriyani goat', 'Prawn Biryani | n | biriyani prawns shrimp jhinga', 'Fish Biryani | n | biriyani'
   ] },
-  { id: 'rice', title: 'Rice Favourites', line: 'Pulao, plain rice and comfort rice bowls.', icon: '🍚', tint: 'cream', meals: LD, items: [
+  { id: 'rice', title: 'Rice Favourites', line: 'Pulao, plain rice and comfort rice bowls.', icon: '🍚', tint: 'cream', meals: ['meals'], items: [
     'Veg Pulao | v | pulav', 'Egg Pulao | e | pulav', 'Chicken Pulao | n | pulav',
     'Plain Rice | v | steamed rice bhata', 'Jeera Rice | v | cumin rice',
     'Lemon Rice | v | nimbu', 'Curd Rice | v | dahi rice'
   ] },
-  { id: 'dal', title: 'Dal Corner', line: 'The everyday bowl that completes the meal.', icon: '🥣', tint: 'sun', meals: LD, items: [
+  { id: 'dal', title: 'Dal Corner', line: 'The everyday bowl that completes the meal.', icon: '🥣', tint: 'sun', meals: ['meals'], items: [
     'Dal Fry | v | daal dali', 'Dalma | v | dalma dal | Dal cooked with vegetables, the Odia way.', 'Veg Tadka | v | tadka dal', 'Yellow Moong Dal | v | moong daal'
   ] },
-  { id: 'veg', title: 'Veg Curry', line: 'Comforting veg favourites for everyday cravings.', icon: '🥦', tint: 'leaf', meals: LD, items: [
+  { id: 'veg', title: 'Veg Curry', line: 'Comforting veg favourites for everyday cravings.', icon: '🥦', tint: 'leaf', meals: ['meals'], items: [
     'Veg Fry | v | sabji bhaja', 'Veg Chips | v | aloo chips', 'Veg Ghanta | v | ghanta tarkari | Mixed vegetables cooked together, Odia style.',
     'Mix Veg | v | mixed vegetable', 'Besan Curry | v | besara | Vegetables in a gram-flour gravy.', 'Kudi Curry | v | kundru tindora',
     'Soya Chunk Curry | v | soyabean soya', 'Matar Ghuguni | v | ghugni matar | Spiced dried-pea curry.', 'Choley (Chana Masala) | v | chole chana chhole', 'Gobi Aloo | v | aloo gobi cauliflower'
   ] },
-  { id: 'aloo', title: 'Aloo Specials', line: 'Because potatoes make everything better.', icon: '🥔', tint: 'sun', meals: LD, items: [
+  { id: 'aloo', title: 'Aloo Specials', line: 'Because potatoes make everything better.', icon: '🥔', tint: 'sun', meals: ['meals'], items: [
     'Aloo Kasa | v | alu kasha', 'Methi Aloo | v | alu methi', 'Dahi Aloo | v | alu dahi', 'Aloo Matar | v | alu mutter', 'Aloo Bhujia | v | alu bhujia', 'French Fries | v | fries chips'
   ] },
-  { id: 'paneer', title: 'Paneer Delights', line: 'Soft paneer, rich gravies.', icon: '🧀', tint: 'cream', meals: LD, items: [
+  { id: 'paneer', title: 'Paneer Delights', line: 'Soft paneer, rich gravies.', icon: '🧀', tint: 'cream', meals: ['meals'], items: [
     'Matar Paneer | v | mutter paneer', 'Paneer Do Pyaza | v | dopyaza', 'Palak Paneer | v | spinach', 'Paneer Methi Malai | v | methi',
     'Paneer Bhurji | v | bhurji', 'Butter Paneer | v | paneer butter masala', 'Paneer Pepper Fry | v | pepper', 'Paneer Khurchan | v | khurchan'
   ] },
-  { id: 'mushroom', title: 'Mushroom Specials', line: 'For the mushroom lovers.', icon: '🍄', tint: 'earth', meals: LD, items: [
+  { id: 'mushroom', title: 'Mushroom Specials', line: 'For the mushroom lovers.', icon: '🍄', tint: 'earth', meals: ['meals'], items: [
     'Mushroom Masala | v | mashroom', 'Mushroom Do Pyaza | v | mashroom dopyaza', 'Mushroom Chilly | v | mashroom chilli'
   ] },
-  { id: 'chicken', title: 'Chicken Specials', line: 'Rich and flavourful chicken for every appetite.', icon: '🍗', tint: 'chilli', meals: LD, items: [
+  { id: 'chicken', title: 'Chicken Specials', line: 'Rich and flavourful chicken for every appetite.', icon: '🍗', tint: 'chilli', meals: ['meals'], items: [
     'Chicken Curry | n | kukuda', 'Chicken Kasa | n | kasha', 'Bhuna Chicken | n | bhuna', 'Chicken Butter Masala | n | butter chicken',
     'Chicken Methi Malai | n | methi', 'Guntur Chicken | n | andhra', 'Palak Chicken | n | spinach', 'Chicken Afgani | n | afghani',
     'Dahi Chicken | n | curd chicken', 'Chicken Hyderabadi | n | hydrabadi', 'Chicken Patta Poda | n | patra poda | Chicken cooked wrapped in leaves, Odia style.', 'Handi Chicken | n | handi'
   ] },
-  { id: 'mutton', title: 'Mutton Specials', line: 'Hearty mutton, slow-cooked.', icon: '🍖', tint: 'chilli', meals: LD, items: [
+  { id: 'mutton', title: 'Mutton Specials', line: 'Hearty mutton, slow-cooked.', icon: '🍖', tint: 'chilli', meals: ['meals'], items: [
     'Mutton Curry | n | goat mansa', 'Mutton Kasa | n | kasha mansa', 'Mutton Kala Bhuna | n | kala bhuna', 'Handi Mutton | n | handi'
   ] },
-  { id: 'fish', title: 'Fish Specials', line: 'Fresh fish, the way home makes it.', icon: '🐟', tint: 'sea', meals: LD, items: [
+  { id: 'fish', title: 'Fish Specials', line: 'Fresh fish, the way home makes it.', icon: '🐟', tint: 'sea', meals: ['meals'], items: [
     'Fish Curry | n | machha macha', 'Fish Ghanta | n | machha ghanta', 'Fish Besara | n | besara mustard | Fish in a mustard gravy, Odia style.',
     'Fish Teljhal | n | tel jhal | Fish in a fiery oil-and-chilli gravy.', 'Bhala Fish Sorse | n | sorse mustard bhala', 'Fish Oil Fry | n | machha bhaja fry', 'Fish Tawa Fry | n | tawa fry'
   ] },
-  { id: 'sides', title: 'Salads & Papad', line: 'Small essentials that complete every meal.', icon: '🥗', tint: 'leaf', meals: LD, items: [
+  { id: 'sides', title: 'Salads & Papad', line: 'Small essentials that complete every meal.', icon: '🥗', tint: 'leaf', meals: ['meals'], items: [
     'Plain Papad | v | papadum', 'Masala Papad | v | papadum', 'Achari Onion Salad | v | onion pickle', 'Green Salad | v | salad', 'Dahi Salad | v | raita curd'
   ] },
-  { id: 'friedrice', title: 'Fried Rice', line: 'Ask for veg, egg, double egg, paneer and chicken options.', icon: '🥡', tint: 'saffron', meals: [...FF, 'dinner'], items: [
+  { id: 'snacks', title: 'Evening snacks', line: 'Perfect for evening cravings.', icon: '☕', tint: 'sun', meals: ['snacks'], items: [
+    'Aloo Chop | v | alu chop', 'Mirchi Bajji | v | mirchi bhajji bajji chilli', 'Bread Pakoda | v | bread pakora', 'Onion Pakoda | v | pyaz pakora bhajia', 'Egg Chop | e | anda chop'
+  ] },
+  { id: 'friedrice', title: 'Fried Rice', line: 'Ask for veg, egg, double egg, paneer and chicken options.', icon: '🥡', tint: 'saffron', meals: ['snacks'], items: [
     'Veg Fried Rice | v | chinese', 'Single Egg Fried Rice | e | chinese', 'Double Egg Fried Rice | e | chinese', 'Paneer Fried Rice | v | chinese',
     'Chicken Fried Rice | n | chinese', 'Single Egg Chicken Fried Rice | n | chinese', 'Double Egg Chicken Fried Rice | n | chinese'
   ] },
-  { id: 'noodles', title: 'Noodles & Chowmein', line: 'Wok-tossed and slurp-worthy.', icon: '🍜', tint: 'saffron', meals: [...FF, 'dinner'], items: [
+  { id: 'noodles', title: 'Noodles & Chowmein', line: 'Wok-tossed and slurp-worthy.', icon: '🍜', tint: 'saffron', meals: ['snacks'], items: [
     'Veg Hakka Noodles | v | chowmein chinese', 'Single Egg Chowmein | e | noodles chinese', 'Double Egg Chowmein | e | noodles chinese', 'Paneer Chowmein | v | noodles chinese',
     'Chicken Chowmein | n | noodles chinese', 'Single Egg Chicken Chowmein | n | noodles chinese', 'Double Egg Chicken Chowmein | n | noodles chinese'
   ] },
-  { id: 'rolls', title: 'Rolls', line: 'Rolled, wrapped, ready to go.', icon: '🌯', tint: 'sun', meals: [...FF, 'evening'], items: [
+  { id: 'rolls', title: 'Rolls', line: 'Rolled, wrapped, ready to go.', icon: '🌯', tint: 'sun', meals: ['snacks'], items: [
     'Veg Roll | v | kathi wrap frankie', 'Egg Roll | e | kathi wrap anda', 'Double Egg Roll | e | kathi wrap', 'Paneer Roll | v | kathi wrap',
     'Chicken Roll | n | kathi wrap', 'Egg Chicken Roll | n | kathi wrap', 'Double Egg Chicken Roll | n | kathi wrap', 'Mix Roll | n | kathi wrap mixed'
   ] },
-  { id: 'chilli', title: 'Manchurian & Chilli', line: 'Indo-Chinese, hot and saucy.', icon: '🌶️', tint: 'chilli', meals: FF, items: [
+  { id: 'chilli', title: 'Manchurian & Chilli', line: 'Indo-Chinese, hot and saucy.', icon: '🌶️', tint: 'chilli', meals: ['snacks'], items: [
     'Veg Manchurian | v | gobi manchurian chinese', 'Egg Manchurian | e | chinese', 'Paneer Manchurian | v | chinese', 'Chicken Manchurian | n | chinese',
     'Chilli Paneer | v | paneer chilly chinese', 'Chilli Chicken | n | chilly chicken chinese'
   ] },
-  { id: 'starters', title: 'Chicken Starters', line: 'Crispy, spicy, impossible to share.', icon: '🍗', tint: 'chilli', meals: [...FF, 'evening'], items: [
+  { id: 'starters', title: 'Chicken Starters', line: 'Crispy, spicy, impossible to share.', icon: '🍗', tint: 'chilli', meals: ['snacks'], items: [
     'Chicken 65 | n | sixty five starter', 'Chicken Lollipop | n | lolipop starter', 'Chicken Pakoda | n | pakora starter | Full or half plate.',
     'Chicken Pepper Fry | n | papper fry starter', 'Chicken Leg Ghee Roast | n | ghee roast leg'
   ] },
-  { id: 'snacks', title: 'Evening snacks', line: 'Perfect for evening cravings.', icon: '☕', tint: 'sun', meals: ['evening'], items: [
-    'Aloo Chop | v | alu chop', 'Mirchi Bajji | v | mirchi bhajji bajji chilli', 'Bread Pakoda | v | bread pakora', 'Onion Pakoda | v | pyaz pakora bhajia', 'Egg Chop | e | anda chop'
+  { id: 'sweets', title: 'Odia sweets', line: 'Because there is always room for sweet.', icon: '🍮', tint: 'cream', meals: ['sweets'], items: [
+    'Rasogola | v | rasagola rasgulla rosogolla rasgola | Soft chhena balls in light sugar syrup.',
+    'Chhena Poda | v | chenna poda chena | Baked chhena dessert from Odisha.'
   ] }
 ];
 
@@ -129,7 +143,7 @@ const ICON_RULES = [
 ];
 const ICON_FOR = { 'dahibara-aloodam': '🥣', 'upma-ghuguni': '🍲', 'chicken-chakuli': '🥞', 'paneer-pepper-fry': '🧀', 'gobi-aloo': '🥦', 'mushroom-chilly': '🍄' };
 const ODIA = new Set(['dahibara-aloodam', 'upma-ghuguni', 'chicken-chakuli', 'bara', 'dalma', 'veg-ghanta', 'matar-ghuguni', 'besan-curry',
-  'aloo-kasa', 'chicken-kasa', 'chicken-patta-poda', 'mutton-kasa', 'fish-ghanta', 'fish-besara', 'fish-teljhal', 'bhala-fish-sorse']);
+  'aloo-kasa', 'chicken-kasa', 'chicken-patta-poda', 'mutton-kasa', 'fish-ghanta', 'fish-besara', 'fish-teljhal', 'bhala-fish-sorse', 'rasogola', 'chhena-poda']);
 // a few dishes also belong to another meal time (no duplicate records)
 const EXTRA_MEALS = {};
 

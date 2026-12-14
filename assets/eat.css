@@ -71,7 +71,7 @@
 .pg-head{display:flex;align-items:center;gap:22px;margin-bottom:14px}
 .pg-head h3{font:400 clamp(34px,3.4vw,46px)/1.05 var(--serif);letter-spacing:-.02em;color:var(--ink)}
 .pg-head .rule{flex:1;max-width:130px;height:1.5px;background:var(--accent);opacity:.7}
-.dl{display:flex;flex-direction:column}
+.dl{display:flex;flex-direction:column;list-style:none;margin:0;padding:0}
 .dl-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;min-height:64px;padding:8px 0;border-bottom:1px solid var(--hair);transition:background-color .3s}
 .dl-row .di{justify-self:start}
 .dl-name{font:400 23px/1.2 var(--serif);color:var(--ink);letter-spacing:-.01em}
@@ -238,3 +238,10 @@
   .leaf,.eb-open,.pop,.bk.fade .page{animation:none!important}
   .eb,.eb.open{transition:none}
 }
+
+/* hero without a photo yet: a quiet line-drawn plate */
+.cv-emblem{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;-webkit-mask:none;mask:none;color:#CDBFAC}
+.cv-emblem svg{width:min(190px,60%);height:auto}
+.cv-emblem figcaption{max-width:30ch;text-align:center;font:italic 400 17px/1.45 var(--serif);color:var(--ink-2)}
+.cv-count{margin-top:10px;font-size:14.5px;color:var(--ink-2)}
+.cv-count .cv-clear{margin:0;font-size:15px}

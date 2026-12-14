@@ -12,7 +12,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 
 // with no chapter in the link, open the one that fits the time of day
 const hour = new Date().getHours();
-const mealNow = hour < 11 && hour >= 5 ? 'breakfast' : hour < 16 && hour >= 11 ? 'lunch' : hour < 19 && hour >= 16 ? 'evening' : 'dinner';
+const mealNow = hour < 11 && hour >= 5 ? 'breakfast' : (hour >= 16 && hour < 19) ? 'snacks' : 'meals';
 const p = new URLSearchParams(location.search);
 const basket = createBasket();
 const book = initMenuBook({
