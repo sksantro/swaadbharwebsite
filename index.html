@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" class="hero-banners">
+<html lang="en" class="home">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Swaadbhar Kitchen · Fresh. Tasty. Everyday. | Balkampet, Hyderabad</title>
 <meta name="description" content="Swaadbhar Kitchen in ShivBagh, Balkampet, Hyderabad. Everyday breakfast, meals, curries and fast food, with flavours from Odisha. WhatsApp +91 95733 15703.">
-<meta name="theme-color" content="#151310">
+<meta name="theme-color" content="#140A06">
 <meta property="og:title" content="Swaadbhar Kitchen · Fresh. Tasty. Everyday.">
 <meta property="og:description" content="Food that feels familiar, with flavours from Odisha. Balkampet, Hyderabad.">
 <link rel="icon" href="assets/logo.webp" type="image/webp">
@@ -14,16 +14,19 @@
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://upload.wikimedia.org">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/banner-sweet-cravings.jpg">
+<link rel="preload" as="image" href="assets/hero-chhena-poda.jpg">
 <link rel="stylesheet" href="assets/app.css">
 <link rel="stylesheet" href="assets/atlas.css">
 <link rel="stylesheet" href="assets/nav.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="modulepreload" href="assets/home.js">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"Swaadbhar Kitchen","telephone":"+91 95733 15703","url":"https://www.swaadbharkitchen.com","address":{"@type":"PostalAddress","streetAddress":"35, Shivbagh Colony Road, near Bhaskara Physiotherapy Clinic, ShivBagh, Balkampet","addressLocality":"Hyderabad","addressRegion":"Telangana","postalCode":"500016","addressCountry":"IN"}}
 </script>
 </head>
 <body>
-<a class="skip" href="#taste-odisha">Skip to the Odisha food map</a>
+<a class="skip" href="#ourFood">Skip to the food</a>
+<div class="sprog" id="sprog" aria-hidden="true"></div>
 
 <header class="hdr" id="hdr">
   <div class="hdr-in">
@@ -38,20 +41,102 @@
 </header>
 
 <main>
-  <!-- 1 · Hero slider -->
-  <section class="hero" id="home" aria-roledescription="carousel" aria-label="Welcome to Swaadbhar Kitchen">
-    <div class="slides" id="slides"></div>
-    <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
-    <button class="hc-btn hc-prev" id="prev" type="button" aria-label="Previous slide"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
-    <button class="hc-btn hc-next" id="next" type="button" aria-label="Next slide"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
-    <div class="dots" id="dots" role="tablist" aria-label="Choose slide"></div>
+  <!-- 1 · Hero: the brass thali -->
+  <section class="hx" id="home" aria-labelledby="hx-title">
+    <canvas class="hx-dust" id="hxDust" aria-hidden="true"></canvas>
+    <div class="hx-glow" aria-hidden="true"></div>
+    <div class="hx-in">
+      <div class="hx-copy">
+        <p class="hx-live" id="hxLive"><span class="hx-dot" aria-hidden="true"></span><span>Balkampet, Hyderabad</span></p>
+        <h1 class="hx-title" id="hx-title"><span class="ln"><span>Odisha’s soul,</span></span><span class="ln ac"><span>served hot.</span></span></h1>
+        <p class="hx-lede">Dahibara mornings, dalma afternoons, chhena poda evenings. Homestyle Odia food and everyday favourites, cooked fresh in Balkampet.</p>
+        <div class="hx-ctas">
+          <a class="btn btn-wa btn-lg mag" data-wa="order" href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Order on WhatsApp</a>
+          <a class="btn btn-glass btn-lg mag" href="/eat/">Explore the menu<svg class="btn-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <ul class="hx-facts">
+          <li><b data-count id="dishCount">120+</b><span>dishes on our menu</span></li>
+          <li><b data-count>30</b><span>Odisha districts on our food map</span></li>
+          <li><b data-count>3</b><span>ways to eat: dine in, takeaway, party orders</span></li>
+        </ul>
+      </div>
+      <div class="hx-stage">
+        <div class="thali" id="thali" role="group" aria-roledescription="carousel" aria-label="Dishes from our kitchen">
+          <div class="thali-plate" aria-hidden="true"></div>
+          <div class="thali-ring" id="thaliRing"></div>
+          <figure class="thali-center" id="thaliCenter"><div class="tc-steam" aria-hidden="true"><i></i><i></i><i></i></div></figure>
+        </div>
+        <div class="hx-cap" id="hxCap" aria-live="polite"></div>
+      </div>
+    </div>
+    <a class="hx-scroll" href="#ourFood" aria-label="Scroll to a day at Swaadbhar"><span></span></a>
   </section>
 
-  <!-- Our food: category bar -->
-  <nav class="cats" id="ourFood" aria-label="Our food">
-    <div class="cats-bar" id="catBar"></div>
-    <div class="cat-pop" id="catPop" hidden></div>
-  </nav>
+  <!-- dish marquee -->
+  <section class="mq" aria-label="Some of the dishes on our menu">
+    <p class="sr-only" id="mqText"></p>
+    <div class="mq-row" data-dir="-1" aria-hidden="true"><div class="mq-track"></div></div>
+    <div class="mq-row mq-alt" data-dir="1" aria-hidden="true"><div class="mq-track"></div></div>
+  </section>
+
+  <!-- 2 · A day at Swaadbhar (scroll story) -->
+  <section class="day" id="ourFood" aria-labelledby="day-title">
+    <div class="day-pin" id="dayPin">
+      <div class="day-stars" aria-hidden="true"></div>
+      <svg class="day-sky" id="daySky" viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true">
+        <path id="dayArc" d="M20 150 Q 500 -70 980 150" fill="none"/>
+      </svg>
+      <div class="day-orb" id="dayOrb" aria-hidden="true"><i class="sun"></i><i class="moon"></i></div>
+      <header class="day-head">
+        <p class="kicker">A day at Swaadbhar</p>
+        <h2 id="day-title">From morning dahibara <em>to the last rasogola.</em></h2>
+      </header>
+      <div class="day-track" id="dayTrack"></div>
+      <nav class="day-ticks" id="dayTicks" aria-label="Times of day"></nav>
+    </div>
+  </section>
+
+  <!-- 3 · What are you craving? -->
+  <section class="crave" id="crave" aria-labelledby="crave-title">
+    <div class="crave-in">
+      <div class="crave-head" data-rv>
+        <p class="kicker">Hungry, but undecided?</p>
+        <h2 id="crave-title">What are you <em>craving</em> right now?</h2>
+        <p class="crave-lede">Pick a mood. Every dish here is on our menu, and one tap asks the kitchen about it on WhatsApp.</p>
+      </div>
+      <div class="crave-moods" id="craveMoods" role="group" aria-label="Pick a mood" data-rv></div>
+      <div class="crave-grid" id="craveGrid"></div>
+      <div class="crave-foot" id="craveFoot"></div>
+      <div class="spin" data-rv>
+        <div class="spin-copy">
+          <h3>Still can’t decide?</h3>
+          <p>Let the handi choose for you.</p>
+        </div>
+        <div class="spin-reel" aria-hidden="true"><ul id="spinList"><li>Spin me</li></ul></div>
+        <button class="btn btn-red btn-lg spin-btn" id="spinBtn" type="button"><span class="spin-ico" aria-hidden="true">🎲</span>Spin the handi</button>
+        <div class="spin-out" id="spinOut" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Celebrate & meal plans -->
+  <section class="cel" id="celebrate" aria-labelledby="cel-title">
+    <div class="cel-in">
+      <div class="cel-head" data-rv>
+        <p class="kicker">Celebrate with us</p>
+        <h2 id="cel-title">Food for the days <em>you remember.</em></h2>
+        <a class="btn btn-gold" href="/celebrate/">Plan your menu<svg class="btn-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="bento" id="bento"></div>
+      <div class="plans" data-rv>
+        <div class="plans-copy">
+          <p class="kicker">Meal plans</p>
+          <h3>Good food every day, <em>without the planning.</em></h3>
+        </div>
+        <div class="plans-list" id="plans"></div>
+      </div>
+    </div>
+  </section>
 
   <!-- 2 · Odisha culinary atlas -->
   <section class="odisha" id="taste-odisha" aria-labelledby="od-title">
@@ -80,6 +165,11 @@
 
   <!-- 3 · Visit Swaadbhar -->
   <section class="visit" id="visit" aria-labelledby="visit-title">
+    <div class="hungry" data-rv>
+      <p class="kicker">Balkampet, Hyderabad</p>
+      <p class="hungry-t" aria-hidden="true"><span>Hungry</span> <em>yet?</em></p>
+      <p class="hungry-l">Tell us what you’re craving on WhatsApp, call us, or drop by the kitchen.</p>
+    </div>
     <div class="visit-in">
       <div class="v-place" data-rv>
         <svg class="v-pin" aria-hidden="true"><use href="#i-pinf"/></svg>

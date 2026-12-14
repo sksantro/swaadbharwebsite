@@ -92,7 +92,7 @@ export const NAVIGATION = [
     ]
   },
   {
-    id: 'celebrate', label: 'Celebrate', section: null,
+    id: 'celebrate', label: 'Celebrate', section: 'celebrate',
     intro: 'Food for the days you remember.',
     items: [
       { title: 'Birthday Tomorrow?', desc: 'Tell us the headcount; we will help plan the food.', dest: 'birthday', photo: 'party' },

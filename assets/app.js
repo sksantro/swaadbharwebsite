@@ -1,6 +1,6 @@
 /* Swaadbhar Kitchen — landing page entry point */
 import { RESTAURANT, MESSAGES, HERO_SLIDES, MAP_CREDIT, waLink, telLink, directionsLink, mapEmbedSrc } from './config.js';
-import { initHero } from './hero.js';
+import { initHome } from './home.js';
 import { initOdishaMap } from './map.js';
 import { initNavigation } from './nav.js';
 import { NAV_PHOTOS } from './nav-config.js';
@@ -11,6 +11,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 
 /* ---- header & menus (assets/nav.js) ---- */
 initNavigation();
+initHome();
 
 /* ---- shared links ---- */
 document.querySelectorAll('[data-logo]').forEach(img => img.src = RESTAURANT.logo);
@@ -52,5 +53,4 @@ const fabWatch = (el, key) => el && new IntersectionObserver(([e]) => { e.isInte
 fabWatch(document.getElementById('odStory'), 'story');
 fabWatch(document.querySelector('.v-acts'), 'visit');
 
-initHero({ reduceMotion });
 initOdishaMap();
