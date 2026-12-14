@@ -21,7 +21,7 @@ Every push to `main` deploys to Vercel through `.github/workflows/deploy.yml`.
 |---|---|
 | `assets/config.js` | **Edit this one.** Phone, WhatsApp, address, opening hours, Instagram, navigation, WhatsApp messages, hero slides, food categories |
 | `assets/odisha-food.js` | Food record for each of the 30 districts: dish, story, photo, sources, verification status, availability |
-| `assets/home.js` | Landing page: brass-thali hero, dish marquee, "a day at Swaadbhar" scroll story, craving picker and spin, celebrate bento. Dishes come from `catalog.js` |
+| `assets/home.js` | Landing page: brass-thali hero with quick links, dish marquee, "a day at Swaadbhar" time-of-day panel, food wheel, celebrate row. Dishes come from `catalog.js` |
 | `assets/home.css` | Landing page styles (motion is switched off for visitors who prefer reduced motion) |
 | `assets/hero.js` | The earlier banner slider (no longer on the home page; banners kept in `assets/`) |
 | `assets/map.js` | Odisha atlas: map drawing, hover intent, click/tap lock, keyboard navigation |

@@ -54,11 +54,15 @@
           <a class="btn btn-wa btn-lg mag" data-wa="order" href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Order on WhatsApp</a>
           <a class="btn btn-glass btn-lg mag" href="/eat/">Explore the menu<svg class="btn-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
-        <ul class="hx-facts">
-          <li><b data-count id="dishCount">120+</b><span>dishes on our menu</span></li>
-          <li><b data-count>30</b><span>Odisha districts on our food map</span></li>
-          <li><b data-count>3</b><span>ways to eat: dine in, takeaway, party orders</span></li>
-        </ul>
+        <nav class="hx-quick" aria-label="Jump to">
+          <a href="/eat/?meal=breakfast"><span aria-hidden="true">🌅</span>Breakfast</a>
+          <a href="/eat/?meal=lunch"><span aria-hidden="true">🍛</span>Lunch &amp; dinner</a>
+          <a href="/eat/?meal=evening"><span aria-hidden="true">🌶️</span>Evening snacks</a>
+          <a href="/eat/?meal=desserts"><span aria-hidden="true">🍮</span>Sweets</a>
+          <a href="/celebrate/"><span aria-hidden="true">🎉</span>Party orders</a>
+          <a href="#plans"><span aria-hidden="true">🍱</span>Meal plans</a>
+        </nav>
+        <p class="hx-facts"><b id="dishCount">120+</b> dishes on our menu <i aria-hidden="true">·</i> <b>30</b> Odisha districts on our food map <i aria-hidden="true">·</i> Dine in, takeaway &amp; party orders</p>
       </div>
       <div class="hx-stage">
         <div class="thali" id="thali" role="group" aria-roledescription="carousel" aria-label="Dishes from our kitchen">
@@ -79,42 +83,39 @@
     <div class="mq-row mq-alt" data-dir="1" aria-hidden="true"><div class="mq-track"></div></div>
   </section>
 
-  <!-- 2 · A day at Swaadbhar (scroll story) -->
+  <!-- 2 · A day at Swaadbhar: one compact panel -->
   <section class="day" id="ourFood" aria-labelledby="day-title">
-    <div class="day-pin" id="dayPin">
-      <div class="day-stars" aria-hidden="true"></div>
-      <svg class="day-sky" id="daySky" viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true">
-        <path id="dayArc" d="M20 150 Q 500 -70 980 150" fill="none"/>
-      </svg>
-      <div class="day-orb" id="dayOrb" aria-hidden="true"><i class="sun"></i><i class="moon"></i></div>
-      <header class="day-head">
+    <div class="day-stars" aria-hidden="true"></div>
+    <div class="day-in">
+      <div class="day-copy">
         <p class="kicker">A day at Swaadbhar</p>
         <h2 id="day-title">From morning dahibara <em>to the last rasogola.</em></h2>
-      </header>
-      <div class="day-track" id="dayTrack"></div>
-      <nav class="day-ticks" id="dayTicks" aria-label="Times of day"></nav>
+        <div class="day-tabs" id="dayTabs" role="tablist" aria-label="Times of day"></div>
+        <div class="day-panel" id="dayPanel" role="tabpanel"></div>
+      </div>
+      <div class="day-visual">
+        <div class="day-arc" aria-hidden="true"><div class="day-orb" id="dayOrb"><i class="sun"></i><i class="moon"></i></div></div>
+        <div class="day-media" id="dayMedia"></div>
+      </div>
     </div>
   </section>
 
-  <!-- 3 · What are you craving? -->
+  <!-- 3 · Food wheel -->
   <section class="crave" id="crave" aria-labelledby="crave-title">
     <div class="crave-in">
-      <div class="crave-head" data-rv>
-        <p class="kicker">Hungry, but undecided?</p>
-        <h2 id="crave-title">What are you <em>craving</em> right now?</h2>
-        <p class="crave-lede">Pick a mood. Every dish here is on our menu, and one tap asks the kitchen about it on WhatsApp.</p>
+      <div class="crave-copy">
+        <p class="kicker">Can’t decide what to eat?</p>
+        <h2 id="crave-title">Spin the <em>food wheel.</em></h2>
+        <p class="crave-lede">Pick a mood and spin. The wheel picks a dish from our menu, and one tap asks the kitchen about it on WhatsApp.</p>
+        <div class="crave-moods" id="craveMoods" role="group" aria-label="Pick a mood"></div>
+        <div class="wheel-out" id="wheelOut" aria-live="polite"></div>
       </div>
-      <div class="crave-moods" id="craveMoods" role="group" aria-label="Pick a mood" data-rv></div>
-      <div class="crave-grid" id="craveGrid"></div>
-      <div class="crave-foot" id="craveFoot"></div>
-      <div class="spin" data-rv>
-        <div class="spin-copy">
-          <h3>Still can’t decide?</h3>
-          <p>Let the handi choose for you.</p>
-        </div>
-        <div class="spin-reel" aria-hidden="true"><ul id="spinList"><li>Spin me</li></ul></div>
-        <button class="btn btn-red btn-lg spin-btn" id="spinBtn" type="button"><span class="spin-ico" aria-hidden="true">🎲</span>Spin the handi</button>
-        <div class="spin-out" id="spinOut" aria-live="polite"></div>
+      <div class="wheel-wrap" id="wheelWrap">
+        <div class="wheel-lights" id="wheelLights" aria-hidden="true"></div>
+        <svg class="wheel" id="wheel" viewBox="-250 -250 500 500" role="img" aria-label="Food wheel"></svg>
+        <span class="wheel-pointer" aria-hidden="true"></span>
+        <button class="wheel-hub" id="spinBtn" type="button"><span>Spin</span></button>
+        <button class="wheel-shuffle" id="shuffleBtn" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v5h-5M20 12a8 8 0 0 1-14 5.3M4 20v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>New dishes</button>
       </div>
     </div>
   </section>
@@ -128,12 +129,12 @@
         <a class="btn btn-gold" href="/celebrate/">Plan your menu<svg class="btn-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="bento" id="bento"></div>
-      <div class="plans" data-rv>
+      <div class="plans" id="plans" data-rv>
         <div class="plans-copy">
           <p class="kicker">Meal plans</p>
           <h3>Good food every day, <em>without the planning.</em></h3>
         </div>
-        <div class="plans-list" id="plans"></div>
+        <div class="plans-list" id="plansList"></div>
       </div>
     </div>
   </section>

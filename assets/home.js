@@ -10,7 +10,6 @@ import { OCCASIONS } from './celebrate-data.js';
 
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
 const FINE = matchMedia('(hover: hover) and (pointer: fine)');
-const WIDE = matchMedia('(min-width: 900px)');
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -118,14 +117,8 @@ function initHero() {
   };
   tick(); setInterval(tick, 30000);
 
-  /* counts */
+  /* dish count straight from the catalog */
   const dc = $('#dishCount'); if (dc) dc.textContent = CATALOG.length;
-  if (!RM.matches) $$('[data-count]', hero).forEach(b => {
-    const to = parseInt(b.textContent, 10); if (!to) return;
-    const t0 = performance.now() + 700, dur = 1400;
-    const f = now => { const k = clamp((now - t0) / dur); b.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); };
-    b.textContent = '0'; requestAnimationFrame(f);
-  });
 
   /* pointer: tilt the plate, move the light */
   if (!RM.matches && FINE.matches) {
@@ -222,7 +215,7 @@ function initMarquee() {
 }
 
 /* ======================================================================
-   2 · A day at Swaadbhar: horizontal scroll story with a travelling sun
+   2 · A day at Swaadbhar: one compact panel, tabs for the time of day
    ====================================================================== */
 const DAY = [
   { label: 'Morning', title: ['Breakfast', 'on the table.'], meal: 'breakfast', menu: 'breakfast',
@@ -251,175 +244,143 @@ const DAY = [
     dishes: ['rasogola', 'chhena-poda'],
     sky: ['#3A0E14', '#7A1410'], ink: 'light' }
 ];
-const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-const mix = (a, b, t) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})`; };
-
 function initDay() {
-  const sec = $('#ourFood'), pin = $('#dayPin'), track = $('#dayTrack'), ticks = $('#dayTicks');
+  const sec = $('#ourFood'), tabs = $('#dayTabs'), panel = $('#dayPanel'), media = $('#dayMedia'), orb = $('#dayOrb');
   if (!sec) return;
-  const now = momentNow(), n = DAY.length;
-  track.innerHTML = DAY.map((m, i) => `
-    <article class="moment ink-${m.ink}" style="--sky1:${m.sky[0]};--sky2:${m.sky[1]}" aria-labelledby="mo-${i}">
-      <div class="mo-media"><img src="${m.img}" alt="${esc(m.alt)}" loading="lazy" decoding="async" width="900" height="900"></div>
-      <div class="mo-copy">
-        <p class="mo-k"><span class="mo-n">0${i + 1}</span>${esc(m.label)}${i === now ? '<span class="mo-now">Now in Balkampet</span>' : ''}</p>
-        <h3 id="mo-${i}"><span>${esc(m.title[0])}</span> <em>${esc(m.title[1])}</em></h3>
-        <p class="mo-line">${esc(m.line)}</p>
-        <ul class="mo-dishes">${m.dishes.map(id => { const d = byId(id); return `<li><a href="${inMenu(d.name)}"><span aria-hidden="true">${d.icon}</span>${esc(d.name)}</a></li>`; }).join('')}</ul>
-        <p class="mo-acts"><a class="btn btn-ink" href="/eat/?meal=${m.meal}">Open the ${esc(m.menu)} menu${ARROW}</a></p>
-      </div>
-    </article>`).join('');
-  ticks.innerHTML = DAY.map((m, i) => `<button type="button" data-i="${i}"><i></i><span>${esc(m.label)}</span></button>`).join('');
-  const moments = $$('.moment', track), tickEls = $$('button', ticks);
-  const arc = $('#dayArc'), orb = $('#dayOrb'), sky = $('#daySky');
-  let pinned = false, active = -1;
+  const now = momentNow();
+  // the sun climbs from morning to evening; the moon takes over at night
+  const ANG = [28, 90, 152, 60, 120];
+  tabs.innerHTML = DAY.map((m, i) => `<button type="button" role="tab" id="dt-${i}" aria-controls="dayPanel" aria-selected="false" tabindex="-1" data-i="${i}">${esc(m.label)}${i === now ? '<i class="dt-now" title="Now in Balkampet"></i>' : ''}</button>`).join('');
+  media.innerHTML = DAY.map((m, i) => `<img src="${m.img}" alt="${esc(m.alt)}" ${i === now ? '' : 'loading="lazy"'} decoding="async" width="900" height="900">`).join('');
+  const tabEls = $$('button', tabs), imgs = $$('img', media);
+  let cur = -1, timer = null, touched = false, visible = false;
 
-  function setActive(i) {
-    if (i === active) return; active = i;
-    tickEls.forEach((t, k) => t.toggleAttribute('aria-current', k === i));
-    pin.classList.toggle('ink-light', DAY[i].ink === 'light');
+  function show(i, focus) {
+    if (i === cur) return; cur = i;
+    const m = DAY[i];
+    tabEls.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
+    if (focus) tabEls[i].focus();
+    panel.setAttribute('aria-labelledby', `dt-${i}`);
+    imgs.forEach((im, k) => im.classList.toggle('on', k === i));
+    sec.style.setProperty('--sky1', m.sky[0]); sec.style.setProperty('--sky2', m.sky[1]);
+    sec.classList.toggle('ink-light', m.ink === 'light');
+    sec.classList.toggle('is-night', i >= 3);
+    orb.style.setProperty('--ang', `${ANG[i]}deg`);
+    panel.innerHTML = `<div class="dp-in">
+      <h3><span>${esc(m.title[0])}</span> <em>${esc(m.title[1])}</em>${i === now ? ' <span class="mo-now">Now in Balkampet</span>' : ''}</h3>
+      <p class="mo-line">${esc(m.line)}</p>
+      <ul class="mo-dishes">${m.dishes.map(id => { const d = byId(id); return `<li><a href="${inMenu(d.name)}"><span aria-hidden="true">${d.icon}</span>${esc(d.name)}</a></li>`; }).join('')}</ul>
+      <p class="mo-acts"><a class="btn btn-ink" href="/eat/?meal=${m.meal}">Open the ${esc(m.menu)} menu${ARROW}</a>
+        <a class="mo-wa" href="${waLink(`Hi Swaadbhar Kitchen, what's on the ${m.menu} menu today?`)}" target="_blank" rel="noopener">${WA_ICON}What’s cooking?</a></p>
+    </div>`;
+    schedule();
   }
-  function layout() {
-    pinned = WIDE.matches && !RM.matches;
-    sec.classList.toggle('pinned', pinned);
-    sec.style.height = pinned ? `${n * 100}vh` : '';
-    track.style.transform = '';
-    moments.forEach(m => m.style.removeProperty('--d'));
-    update();
+  // a gentle walk through the day until the visitor picks a time themselves
+  function schedule() {
+    clearTimeout(timer);
+    if (RM.matches || touched || !visible) return;
+    timer = setTimeout(() => show((cur + 1) % DAY.length), 5200);
   }
-  function update() {
-    if (!pinned) {
-      // stacked: colour and orb follow whichever moment is in the middle of the screen
-      let i = 0; moments.forEach((m, k) => { if (m.getBoundingClientRect().top < innerHeight * .5) i = k; });
-      setActive(i);
-      return;
-    }
-    const r = sec.getBoundingClientRect();
-    const p = clamp(-r.top / (r.height - innerHeight));
-    const x = p * (n - 1);
-    track.style.transform = `translate3d(${(-x * 100 / n).toFixed(3)}%,0,0)`;
-    moments.forEach((m, k) => m.style.setProperty('--d', (x - k).toFixed(3)));
-    const k = Math.min(n - 2, Math.floor(x)), f = x - k;
-    pin.style.setProperty('--sky1', mix(DAY[k].sky[0], DAY[k + 1].sky[0], f));
-    pin.style.setProperty('--sky2', mix(DAY[k].sky[1], DAY[k + 1].sky[1], f));
-    pin.style.setProperty('--night', clamp((x - 2.2) / .8).toFixed(3));
-    // the sun (then moon) travels along the arc
-    const L = arc.getTotalLength(), pt = arc.getPointAtLength(L * (.04 + p * .92));
-    const sr = sky.getBoundingClientRect(), pr = pin.getBoundingClientRect();
-    orb.style.transform = `translate3d(${(sr.left - pr.left + pt.x / 1000 * sr.width).toFixed(1)}px,${(sr.top - pr.top + pt.y / 160 * sr.height).toFixed(1)}px,0)`;
-    pin.style.setProperty('--dp', p.toFixed(4));
-    setActive(Math.round(x));
-  }
-  ticks.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    const i = +b.dataset.i;
-    if (pinned) {
-      const top = sec.offsetTop + (sec.offsetHeight - innerHeight) * (i / (n - 1));
-      scrollTo({ top, behavior: 'smooth' });
-    } else moments[i].scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'center' });
+  tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { touched = true; clearTimeout(timer); show(+b.dataset.i); } });
+  tabs.addEventListener('keydown', e => {
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return;
+    e.preventDefault(); touched = true; clearTimeout(timer); show((cur + d + DAY.length) % DAY.length, true);
   });
-  let t = false;
-  addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(() => { t = false; update(); }); } }, { passive: true });
-  addEventListener('resize', () => requestAnimationFrame(update));
-  WIDE.addEventListener('change', layout); RM.addEventListener('change', layout);
-  layout();
+  sec.addEventListener('pointerenter', () => clearTimeout(timer));
+  sec.addEventListener('pointerleave', schedule);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) schedule(); else clearTimeout(timer); }, { threshold: .45 }).observe(sec);
+  show(now);
 }
 
 /* ======================================================================
-   3 · What are you craving? Mood picker + "spin the handi"
+   3 · Food wheel: pick a mood, spin, ask the kitchen
    ====================================================================== */
 const COMFORT = ['dalma', 'dal-fry', 'yellow-moong-dal', 'curd-rice', 'lemon-rice', 'jeera-rice', 'aloo-matar', 'dahi-aloo', 'veg-ghanta', 'matar-ghuguni', 'upma-ghuguni', 'chicken-curry'];
 const MOODS = [
+  { id: 'any', label: 'Surprise me', icon: '✨', pick: () => true },
   { id: 'odia', label: 'Odia classics', icon: '🪔', pick: d => d.tags.includes('odia') },
-  { id: 'spicy', label: 'Spicy & bold', icon: '🌶️', pick: d => /chilli|chilly|teljhal|guntur|kasa|65|pepper|mirchi|kala bhuna|manchurian/i.test(d.name) },
-  { id: 'comfort', label: 'Comfort bowl', icon: '🥣', pick: d => COMFORT.includes(d.id) },
-  { id: 'biryani', label: 'Biryani mood', icon: '🍛', pick: d => d.section === 'biryani' },
-  { id: 'quick', label: 'Quick bite', icon: '🌯', pick: d => ['snacks', 'rolls', 'friedrice', 'noodles'].includes(d.section) },
-  { id: 'sweet', label: 'Sweet tooth', icon: '🍮', pick: d => d.section === 'sweets' },
+  { id: 'spicy', label: 'Spicy', icon: '🌶️', pick: d => /chilli|chilly|teljhal|guntur|kasa|65|pepper|mirchi|kala bhuna|manchurian/i.test(d.name) },
+  { id: 'comfort', label: 'Comfort', icon: '🥣', pick: d => COMFORT.includes(d.id) },
+  { id: 'biryani', label: 'Biryani', icon: '🍛', pick: d => d.section === 'biryani' },
+  { id: 'quick', label: 'Quick bite', icon: '🌯', pick: d => ['snacks', 'rolls', 'friedrice', 'noodles', 'starters'].includes(d.section) },
   { id: 'veg', label: 'Pure veg', icon: '🥦', pick: d => d.diet === 'veg' }
 ];
 const DIET_LABEL = { veg: 'Veg', egg: 'Egg', nonveg: 'Non-veg' };
-const SHOW = 8;
+const SEG = 8;
+const SEG_COLORS = [['#C6281E', '#FFF4E0'], ['#F4C766', '#3A1A06'], ['#8E1612', '#FFF4E0'], ['#FFF1DA', '#6E0F0C']];
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 function initCrave() {
-  const moods = $('#craveMoods'), grid = $('#craveGrid'), foot = $('#craveFoot');
+  const moods = $('#craveMoods'), wheel = $('#wheel'), out = $('#wheelOut'), spinBtn = $('#spinBtn'), shuffleBtn = $('#shuffleBtn'), wrap = $('#wheelWrap');
   if (!moods) return;
-  moods.innerHTML = MOODS.map((m, i) => `<button type="button" class="mood" data-id="${m.id}" aria-pressed="${i === 0}" style="--i:${i}"><span aria-hidden="true">${m.icon}</span>${esc(m.label)}</button>`).join('');
-  let mood = MOODS[0], swapT;
-  const listFor = m => CATALOG.filter(m.pick);
-  function card(d, i) {
+  moods.innerHTML = MOODS.map((m, i) => `<button type="button" class="mood" data-id="${m.id}" aria-pressed="${i === 0}"><span aria-hidden="true">${m.icon}</span>${esc(m.label)}</button>`).join('');
+  $('#wheelLights').innerHTML = Array.from({ length: 24 }, (_, i) => `<i style="--a:${i * 15}deg"></i>`).join('');
+  let mood = MOODS[0], dishes = [], rot = 0, spinning = false;
+
+  function fill() {
+    const pool = CATALOG.filter(mood.pick);
+    const short = pool.filter(d => d.name.length <= 16);
+    let pick = shuffle(short.length >= SEG ? short : pool).slice(0, SEG);
+    // small moods repeat their dishes to fill the wheel
+    while (pick.length < SEG && pool.length) pick = pick.concat(shuffle(pool)).slice(0, SEG);
+    dishes = pick;
+    const step = 360 / SEG, R = 222;
+    const pt = a => [(R * Math.sin(a * Math.PI / 180)).toFixed(2), (-R * Math.cos(a * Math.PI / 180)).toFixed(2)];
+    wheel.innerHTML = `<defs><radialGradient id="whShade"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></radialGradient></defs>
+      <g class="wh-rot">${dishes.map((d, i) => {
+        const a0 = i * step - step / 2, a1 = a0 + step, [x0, y0] = pt(a0), [x1, y1] = pt(a1), [bg, fg] = SEG_COLORS[i % SEG_COLORS.length];
+        const label = d.name.length > 17 ? d.name.slice(0, 16) + '…' : d.name;
+        return `<g class="wh-seg"><path d="M0 0 L${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1} Z" fill="${bg}"/>
+          <g transform="rotate(${i * step})"><text x="0" y="-203" class="wh-ico" text-anchor="middle" dominant-baseline="middle">${d.icon}</text>
+          <text transform="rotate(-90)" x="72" y="0" class="wh-txt" fill="${fg}" dominant-baseline="middle" font-size="${label.length > 12 ? 13 : 15}">${esc(label)}</text></g></g>`;
+      }).join('')}<circle r="${R}" fill="url(#whShade)"/></g>`;
+    wheel.setAttribute('aria-label', `Food wheel with ${dishes.map(d => d.name).join(', ')}`);
+    rot %= 360; setRot(rot, false);
+    out.innerHTML = `<p class="wo-k">${esc(mood.label)} · ${pool.length} dish${pool.length === 1 ? '' : 'es'} on our menu</p><p class="wo-hint">Press <b>Spin</b> and let the wheel decide.</p>`;
+  }
+  function setRot(deg, animate) {
+    const g = wheel.querySelector('.wh-rot');
+    g.style.transition = animate ? 'transform 4.2s cubic-bezier(.12,.72,.12,1)' : 'none';
+    g.style.transform = `rotate(${deg}deg)`;
+  }
+  function land(i) {
+    const d = dishes[i];
+    spinning = false; wrap.classList.remove('spinning'); spinBtn.disabled = false; shuffleBtn.disabled = false;
     const line = d.desc || sectionOf(d.section)?.line || '';
-    return `<article class="dish" style="--i:${i}">
-      <div class="dish-top"><span class="dish-ico" aria-hidden="true">${d.icon}</span><span class="diet diet-${d.diet}">${DIET_LABEL[d.diet]}</span></div>
-      <h3>${esc(d.name)}</h3>
-      <p>${esc(line)}</p>
-      <div class="dish-acts">
-        <a class="dish-wa" href="${ask(d.name)}" target="_blank" rel="noopener" aria-label="Ask about ${esc(d.name)} on WhatsApp">${WA_ICON}Ask</a>
-        <a class="dish-more" href="${inMenu(d.name)}" aria-label="Find ${esc(d.name)} in the menu">In the menu${ARROW}</a>
-      </div>
-    </article>`;
+    out.innerHTML = `<div class="wo-card">
+      <p class="wo-k">The wheel says</p>
+      <p class="wo-name"><span aria-hidden="true">${d.icon}</span>${esc(d.name)}</p>
+      <p class="wo-line"><span class="diet diet-${d.diet}">${DIET_LABEL[d.diet]}</span>${esc(line)}</p>
+      <p class="wo-acts"><a class="btn btn-wa" href="${ask(d.name)}" target="_blank" rel="noopener">${WA_ICON}Ask for it on WhatsApp</a><a class="wo-more" href="${inMenu(d.name)}">See it in the menu${ARROW}</a></p></div>`;
+    $$('.wh-seg', wheel).forEach((g, k) => g.classList.toggle('win', k === i));
+    if (!RM.matches) burst(wrap);
   }
-  function render(first) {
-    const list = listFor(mood);
-    const draw = () => {
-      grid.innerHTML = list.slice(0, SHOW).map(card).join('');
-      grid.classList.remove('out');
-      foot.innerHTML = list.length > SHOW
-        ? `<a class="crave-all" href="/eat/">See all ${list.length} ${esc(mood.label.toLowerCase())} in the menu book${ARROW}</a>` : '';
-    };
-    clearTimeout(swapT);
-    if (first || RM.matches) return draw();
-    grid.classList.add('out');
-    swapT = setTimeout(draw, 180);
-  }
+  spinBtn.addEventListener('click', () => {
+    if (spinning) return;
+    const step = 360 / SEG, i = Math.floor(Math.random() * SEG);
+    const jitter = (Math.random() - .5) * step * .6;
+    // segment i sits at angle i*step; the wheel turns at least five times, then stops with it under the pointer
+    const want = (((-(i * step) + jitter) % 360) + 360) % 360;
+    const curMod = ((rot % 360) + 360) % 360;
+    rot = rot + 360 * 5 + ((want - curMod + 360) % 360);
+    spinning = true; spinBtn.disabled = true; shuffleBtn.disabled = true;
+    $$('.wh-seg', wheel).forEach(g => g.classList.remove('win'));
+    out.innerHTML = '<p class="wo-k">Spinning…</p><p class="wo-hint">Good things take a moment.</p>';
+    if (RM.matches) { setRot(rot, false); return land(i); }
+    wrap.classList.add('spinning');
+    setRot(rot, true);
+    wheel.querySelector('.wh-rot').addEventListener('transitionend', () => land(i), { once: true });
+  });
+  shuffleBtn.addEventListener('click', () => { if (!spinning) fill(); });
   moods.addEventListener('click', e => {
-    const b = e.target.closest('.mood'); if (!b) return;
+    const b = e.target.closest('.mood'); if (!b || spinning) return;
     mood = MOODS.find(m => m.id === b.dataset.id);
     $$('.mood', moods).forEach(x => x.setAttribute('aria-pressed', x === b));
-    render();
+    fill();
   });
-  render(true);
-
-  /* card tilt */
-  if (FINE.matches && !RM.matches) {
-    grid.addEventListener('pointermove', e => {
-      const c = e.target.closest('.dish'); if (!c) return;
-      const r = c.getBoundingClientRect();
-      c.style.setProperty('--rx', `${((.5 - (e.clientY - r.top) / r.height) * 8).toFixed(2)}deg`);
-      c.style.setProperty('--ry', `${(((e.clientX - r.left) / r.width - .5) * 10).toFixed(2)}deg`);
-      c.style.setProperty('--gx', `${((e.clientX - r.left) / r.width * 100).toFixed(1)}%`);
-      c.style.setProperty('--gy', `${((e.clientY - r.top) / r.height * 100).toFixed(1)}%`);
-    });
-    grid.addEventListener('pointerout', e => { const c = e.target.closest('.dish'); if (c && !c.contains(e.relatedTarget)) { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); } });
-  }
-
-  /* spin the handi */
-  const btn = $('#spinBtn'), list = $('#spinList'), out = $('#spinOut');
-  let spinning = false;
-  btn.addEventListener('click', () => {
-    if (spinning) return;
-    const pool = listFor(mood).length > 2 ? listFor(mood) : CATALOG;
-    const pick = pool[Math.floor(Math.random() * pool.length)];
-    const seq = Array.from({ length: 26 }, () => CATALOG[Math.floor(Math.random() * CATALOG.length)]);
-    seq.push(pick);
-    list.style.transition = 'none'; list.style.transform = 'translateY(0)';
-    list.innerHTML = seq.map(d => `<li><span aria-hidden="true">${d.icon}</span>${esc(d.name)}</li>`).join('');
-    out.innerHTML = ''; out.classList.remove('in');
-    const land = () => {
-      spinning = false; btn.disabled = false;
-      out.innerHTML = `<p class="spin-k">The handi says</p><p class="spin-name">${pick.icon} ${esc(pick.name)}</p>
-        <p class="spin-acts"><a class="btn btn-wa" href="${ask(pick.name)}" target="_blank" rel="noopener">${WA_ICON}Ask for ${esc(pick.name)}</a><a class="btn btn-line" href="${inMenu(pick.name)}">See it in the menu</a></p>`;
-      void out.offsetWidth; out.classList.add('in');
-      if (!RM.matches) burst(btn.closest('.spin'));
-    };
-    spinning = true; btn.disabled = true;
-    if (RM.matches) { list.style.transform = `translateY(calc(-${seq.length - 1} * var(--lh)))`; return land(); }
-    void list.offsetWidth;
-    list.style.transition = 'transform 2.6s cubic-bezier(.12,.75,.16,1)';
-    list.style.transform = `translateY(calc(-${seq.length - 1} * var(--lh)))`;
-    list.addEventListener('transitionend', land, { once: true });
-  });
+  fill();
 }
+
 function burst(host) {
   const b = document.createElement('div'); b.className = 'burst'; b.setAttribute('aria-hidden', 'true');
   const C = ['#E2A72E', '#C6281E', '#F4C766', '#5F8F3D', '#FF8A3D'];
@@ -434,7 +395,7 @@ function burst(host) {
    4 · Celebrate bento + meal plans (content from the celebrate & nav configs)
    ====================================================================== */
 function initCelebrate() {
-  const bento = $('#bento'), plans = $('#plans'); if (!bento) return;
+  const bento = $('#bento'), plans = $('#plansList'); if (!bento) return;
   const titles = Object.fromEntries(NAVIGATION.find(n => n.id === 'celebrate').items.map(it => [DESTINATIONS[it.dest].href, it]));
   const SIX = ['birthday', 'anniversary', 'house', 'office', 'family', 'big'];
   bento.innerHTML = SIX.map(id => OCCASIONS.find(o => o.id === id)).filter(Boolean).map((o, i) => {
