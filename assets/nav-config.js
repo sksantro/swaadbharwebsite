@@ -41,10 +41,12 @@ const soon = (title, message) => ({ kind: 'soon', title, note: `Our ${title.toLo
 
 export const DESTINATIONS = {
   // food collections (pages not built yet)
-  breakfast:   soon('Breakfast collection', "Hi Swaadbhar Kitchen, what's on the breakfast menu today?"),
-  lunch:       soon('Lunch collection', "Hi Swaadbhar Kitchen, please share today's lunch menu."),
-  dinner:      soon('Dinner collection', "Hi Swaadbhar Kitchen, please share today's dinner menu."),
-  snacks:      soon('Snacks and fast food', 'Hi Swaadbhar Kitchen, what snacks and fast food are available today?'),
+  // Eat Now: one food-discovery page, opened with a meal-time filter
+  breakfast:   { kind: 'page', href: '/eat/?meal=breakfast' },
+  lunch:       { kind: 'page', href: '/eat/?meal=lunch' },
+  dinner:      { kind: 'page', href: '/eat/?meal=dinner' },
+  snacks:      { kind: 'page', href: '/eat/?meal=evening' },
+  quickBites:  { kind: 'page', href: '/eat/?meal=fastfood' },
   odiaBreakfast: soon('Odia breakfast', "Hi Swaadbhar Kitchen, which Odia breakfast items are available today?"),
   homestyle:   soon('Homestyle food', "Hi Swaadbhar Kitchen, what homestyle Odia food is cooking today?"),
   pakhala:     soon('Pakhala', 'Hi Swaadbhar Kitchen, are you serving pakhala today?'),
@@ -78,8 +80,8 @@ export const NAVIGATION = [
       { title: 'Breakfast on the Table', desc: 'Puri, bara, upma and Odia morning favourites.', dest: 'breakfast', photo: 'breakfast' },
       { title: 'Lunch Sorted', desc: 'Rice, roti, dal and fresh curries for the middle of the day.', dest: 'lunch', photo: 'meals' },
       { title: 'No Swiggy Tonight?', desc: 'Comforting dinners, closer to home cooking.', dest: 'dinner', photo: 'curry' },
-      { title: 'Evening Cravings', desc: 'Fried rice, noodles, rolls and something crunchy.', dest: 'snacks', photo: 'fastfood' },
-      { title: 'Just One More Bite', desc: 'Street-style snacks for when you are not really hungry.', dest: 'snacks', photo: 'dahibara' }
+      { title: 'Evening Cravings', desc: 'Bara, dahibara, rolls and something crunchy.', dest: 'snacks', photo: 'fastfood' },
+      { title: 'Just One More Bite', desc: 'Fried rice, noodles, rolls and quick bites.', dest: 'quickBites', photo: 'dahibara' }
     ]
   },
   {

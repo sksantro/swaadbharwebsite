@@ -274,6 +274,8 @@ export async function initOdishaMap() {
   if (!reduceMotion.matches) mapBox.classList.add('pre');
   setRoving('cuttack');
   lock('cuttack');
+  // arriving from another page's Odisha menu link
+  try { const want = sessionStorage.getItem('swb-atlas'); if (want && districts.has(want)) { sessionStorage.removeItem('swb-atlas'); setRoving(want); lock(want); } } catch { /* ignore */ }
   TOUR.slice(0, PAGE).forEach(preloadImage);
   if (!reduceMotion.matches) {
     new IntersectionObserver(([en], o) => {

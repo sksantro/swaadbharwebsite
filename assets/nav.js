@@ -29,9 +29,16 @@ function scrollToTarget(sel) {
 }
 
 // Handles clicks on any [data-dest] element. Returns true if it took over the click.
+const onThisPage = d => !!document.querySelector(d.kind === 'district' ? '#taste-odisha' : d.target);
+
 function followDest(el, e) {
   const key = el.dataset.dest, d = DESTINATIONS[key];
   if (!d) return false;
+  if ((d.kind === 'section' || d.kind === 'district') && !onThisPage(d)) {
+    // another page: the link's own href (resolved against <base href="/">) opens the home page section
+    if (d.kind === 'district') try { sessionStorage.setItem('swb-atlas', d.district); } catch { /* ignore */ }
+    return false;
+  }
   if (d.kind === 'section') { e.preventDefault(); scrollToTarget(d.target); return true; }
   if (d.kind === 'district') {
     e.preventDefault(); scrollToTarget('#taste-odisha');
@@ -270,6 +277,7 @@ function buildDrawer() {
     if (!link) return;
     const d = DESTINATIONS[link.dataset.dest];
     if (d && d.kind === 'soon') { followDest(link, e); return; }
+    if (d && (d.kind === 'section' || d.kind === 'district') && !onThisPage(d)) { followDest(link, e); closeDrawer(false); return; }
     if (d && (d.kind === 'section' || d.kind === 'district')) {
       e.preventDefault(); closeDrawer(false);
       setTimeout(() => followDest(link, { preventDefault() {} }), 330);
@@ -313,8 +321,13 @@ function trackHeader() {
   let tick = false;
   const update = () => {
     tick = false;
-    hdr.classList.toggle('solid', scrollY > 40 || document.documentElement.classList.contains('hero-banners'));
+    hdr.classList.toggle('solid', scrollY > 40 || document.documentElement.matches('.hero-banners, .solid-hdr'));
     const line = innerHeight * 0.4;
+    const fixed = document.body.dataset.navCurrent; // pages other than home name their own menu item
+    if (fixed) {
+      navList.querySelectorAll('.nav-link').forEach(el => el.toggleAttribute('aria-current', el.dataset.menu === fixed));
+      return;
+    }
     let cur = watched[0];
     for (const w of watched) if (w.el.getBoundingClientRect().top <= line) cur = w;
     if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) cur = watched[watched.length - 1];
@@ -341,6 +354,8 @@ export function openMenu(id) {
   const t = document.getElementById(`mdt-${id}`);
   if (t && t.getAttribute('aria-expanded') !== 'true') toggleGroup(t);
 }
+
+export function closeMenus() { closeMega(false); closeDrawer(false); }
 
 export function initNavigation() {
   if (!document.getElementById('navList')) return;
