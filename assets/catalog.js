@@ -13,9 +13,22 @@ export const MEALS = [
   { id: 'breakfast', label: 'Breakfast', icon: '🌅' },
   { id: 'lunch', label: 'Lunch', icon: '🍛' },
   { id: 'dinner', label: 'Dinner', icon: '🌙' },
-  { id: 'evening', label: 'Evening Snacks', icon: '☕' },
+  { id: 'evening', label: 'Evening Bites', icon: '☕' },
   { id: 'fastfood', label: 'Fast Food', icon: '🍜' }
 ];
+
+/* Menu book chapters: one per meal time. The left page shows the hero dish.
+   Photos: Swaadbhar's own banner artwork, or Unsplash (Unsplash License, no credit needed). */
+const UNS = (id, w = 960) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=72`;
+export const CHAPTERS = {
+  breakfast: { title: ['Breakfast', 'on the table'], hero: 'dahibara-aloodam', img: 'assets/hero-breakfast.jpg' },
+  lunch:     { title: ['Lunch,', 'sorted'], hero: 'chicken-curry', img: 'assets/hero-lunch.jpg' },
+  dinner:    { title: ['No Swiggy', 'tonight?'], hero: 'chicken-dum-biryani', img: 'assets/hero-dinner.jpg' },
+  evening:   { title: ['Evening', 'bites'], hero: 'chicken-pakoda', img: UNS('1765360024331-25b63e85272e'),
+               credit: { by: 'Abhijit Biswas', page: 'https://unsplash.com/photos/a-plate-of-golden-brown-pakora-appetizers-inz8vyeEumY' } },
+  fastfood:  { title: ['Just one', 'more bite'], hero: 'chicken-chowmein', img: UNS('1772729219168-af0f0e57bb9c'),
+               credit: { by: 'Mohammad Fahim', page: 'https://unsplash.com/photos/a-plate-of-delicious-noodles-with-vegetables-and-chicken--q8D0-ELL3E' } }
+};
 
 export const DIETS = {
   veg: { label: 'Veg' },
@@ -27,7 +40,7 @@ const LD = ['lunch', 'dinner'];
 const FF = ['fastfood'];
 
 export const SECTIONS = [
-  { id: 'breakfast', title: 'Swaadbhar Breakfast', line: 'Odia mornings and everyday favourites.', icon: '🌅', tint: 'sun', meals: ['breakfast'], items: [
+  { id: 'breakfast', title: 'Morning favourites', line: 'Odia mornings and everyday favourites.', icon: '🌅', tint: 'sun', meals: ['breakfast'], items: [
     'Dahibara Aloodam | v | dahi bara, dahibara, aloo dum, aludam | Lentil bara soaked in spiced curd, with potato aloodam.',
     'Upma Ghuguni | v | upma, ghugni | Semolina upma with ghuguni, a spiced dried-pea curry.',
     'Chicken Chakuli | n | chakuli, chakuli pitha | Thin rice-and-lentil chakuli pitha with chicken curry.',
@@ -98,7 +111,7 @@ export const SECTIONS = [
     'Chicken 65 | n | sixty five starter', 'Chicken Lollipop | n | lolipop starter', 'Chicken Pakoda | n | pakora starter | Full or half plate.',
     'Chicken Pepper Fry | n | papper fry starter', 'Chicken Leg Ghee Roast | n | ghee roast leg'
   ] },
-  { id: 'snacks', title: 'Evening Snacks', line: 'Perfect for evening cravings.', icon: '☕', tint: 'sun', meals: ['evening'], items: [
+  { id: 'snacks', title: 'Evening snacks', line: 'Perfect for evening cravings.', icon: '☕', tint: 'sun', meals: ['evening'], items: [
     'Aloo Chop | v | alu chop', 'Mirchi Bajji | v | mirchi bhajji bajji chilli', 'Bread Pakoda | v | bread pakora', 'Onion Pakoda | v | pyaz pakora bhajia', 'Egg Chop | e | anda chop'
   ] }
 ];
