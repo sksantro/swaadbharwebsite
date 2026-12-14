@@ -5,13 +5,13 @@ const UNS = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&
 
 // Photos: Unsplash (Unsplash License, no credit required). Replace with Swaadbhar's own when available.
 export const OCCASIONS = [
-  { id: 'birthday', label: 'Birthday', icon: 'cake', photo: UNS('1631397831385-b6023fd545ac'), alt: 'A birthday cake with lit candles', line: 'Good food. Better memories.', tpl: 'biryani' },
-  { id: 'anniversary', label: 'Anniversary', icon: 'heart', photo: UNS('1767050198317-5672089280c9'), alt: 'Candles and flowers on a dinner table', line: 'Here’s to many more years together.', tpl: 'odia' },
-  { id: 'house', label: 'House Party', icon: 'home', photo: UNS('1659690402718-ea07d943fd42'), alt: 'Friends sharing a meal at home', line: 'Your home. Our kitchen.', tpl: 'biryani' },
-  { id: 'office', label: 'Office Event', icon: 'briefcase', photo: UNS('1559136646-8d0d1f46a146'), alt: 'Colleagues eating together at a long table', line: 'Team lunches, done right.', tpl: 'biryani' },
-  { id: 'family', label: 'Family Get-together', icon: 'users', photo: UNS('1773912309963-f4cf04d5d962'), alt: 'A table set with food and flowers', line: 'Everyone at one table.', tpl: 'odia', more: true },
+  { id: 'birthday', label: 'Birthday', icon: 'cake', photo: 'assets/cel-birthday.jpg', alt: 'A birthday table with chicken biryani, starters and a cake', line: 'Good food. Better memories.', tpl: 'biryani' },
+  { id: 'anniversary', label: 'Anniversary', icon: 'heart', photo: 'assets/cel-anniversary.jpg', alt: 'A candlelit anniversary dinner for two with roses', line: 'Here’s to many more years together.', tpl: 'odia' },
+  { id: 'house', label: 'House Party', icon: 'home', photo: 'assets/cel-house.jpg', alt: 'A house party spread of biryani, noodles, fried rice and starters', line: 'Your home. Our kitchen.', tpl: 'biryani' },
+  { id: 'office', label: 'Office Event', icon: 'briefcase', photo: 'assets/cel-office.jpg', alt: 'Office lunch in kraft meal boxes on a conference table', line: 'Team lunches, done right.', tpl: 'biryani' },
+  { id: 'family', label: 'Family Get-together', icon: 'users', photo: 'assets/cel-family.jpg', alt: 'An Odia family meal served in brass dishes', line: 'Everyone at one table.', tpl: 'odia', more: true },
   { id: 'festival', label: 'Festival or Puja', icon: 'lamp', photo: UNS('1729603370274-1dc63049e616'), alt: 'Sweets and flowers laid out for a festival', line: 'Festive food, made at home.', tpl: 'veg', more: true },
-  { id: 'big', label: 'Something Bigger', icon: 'sparkle', photo: UNS('1738202321539-9ed4a727f735'), alt: 'Food being served from a buffet', line: 'Hosting a crowd? We’ve got you.', tpl: 'odia', more: true }
+  { id: 'big', label: 'Something Bigger', icon: 'sparkle', photo: 'assets/cel-big.jpg', alt: 'Buffet trays and meal boxes laid out for a large group', line: 'Hosting a crowd? We’ve got you.', tpl: 'odia', more: true }
 ];
 
 export const GUEST_STOPS = [10, 20, 30, 40, 50];
