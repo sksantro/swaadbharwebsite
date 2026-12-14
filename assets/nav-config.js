@@ -68,6 +68,13 @@ export const DESTINATIONS = {
   odishaMap:   { kind: 'section', target: '#taste-odisha' },
   chhenaPoda:  { kind: 'district', district: 'nayagarh' },
   visit:       { kind: 'section', target: '#visit' },
+
+  // Meal Plans: no plans page yet, so each one starts a WhatsApp enquiry
+  planLunch:   { kind: 'whatsapp', message: 'Hi Swaadbhar Kitchen, I would like to know about a daily lunch box plan.' },
+  planOffice:  { kind: 'whatsapp', message: 'Hi Swaadbhar Kitchen, I would like to set up a regular meal plan for our office.' },
+  planWeekly:  { kind: 'whatsapp', message: 'Hi Swaadbhar Kitchen, I would like to know about a weekly meal plan.' },
+  planMonthly: { kind: 'whatsapp', message: 'Hi Swaadbhar Kitchen, I would like to know about a monthly meal plan.' },
+  planHome:    { kind: 'whatsapp', message: 'Hi Swaadbhar Kitchen, I am looking for regular homestyle meals. What plans do you have?' },
   home:        { kind: 'section', target: '#home' }
 };
 
@@ -97,14 +104,14 @@ export const NAVIGATION = [
     ]
   },
   {
-    id: 'odia', label: 'Odia Soul', section: 'taste-odisha',
-    intro: 'The flavours of home, from Odisha.',
+    id: 'plans', label: 'Meal Plans', section: null,
+    intro: 'Good food every day, without the planning.',
     items: [
-      { title: 'Odia Breakfast on the Table', desc: 'Dahibara, ghuguni and the mornings you miss.', dest: 'odiaBreakfast', photo: 'dahibara' },
-      { title: "From Maa's Kitchen", desc: 'Dalma, saag, bhaja and a plate of rice.', dest: 'homestyle', photo: 'thali' },
-      { title: '30 Districts, Countless Flavours', desc: "Explore Odisha's food, district by district.", dest: 'odishaMap', photo: 'mudhi' },
-      { title: 'Pakhala & Nostalgia', desc: 'Cool fermented rice with all the sides.', dest: 'pakhala', photo: 'pakhala' },
-      { title: 'The Taste of Our Festivals', desc: 'Pithas and sweets from Odia festivals.', dest: 'festivals', photo: 'arisa' }
+      { title: 'The Daily Lunch Box', desc: 'A fresh, homestyle lunch every working day.', dest: 'planLunch', photo: 'meals' },
+      { title: 'Office Meal Plan', desc: 'Regular lunches for your team, set up once.', dest: 'planOffice', photo: 'odialunch' },
+      { title: 'Your Week, Sorted', desc: 'Breakfast, lunch or dinner, planned for the week.', dest: 'planWeekly', photo: 'breakfast' },
+      { title: 'Monthly Meal Plan', desc: 'Everyday meals for the month, closer to home cooking.', dest: 'planMonthly', photo: 'thali' },
+      { title: 'Away From Home?', desc: 'Simple homestyle meals for students and working professionals.', dest: 'planHome', photo: 'curry' }
     ]
   },
   {
@@ -122,7 +129,8 @@ export const NAVIGATION = [
     intro: 'What is new at Swaadbhar.',
     items: [
       { title: "What's Cooking Today?", desc: "Ask us for today's menu on WhatsApp.", dest: 'todayMenu', photo: 'curry' },
-      { title: 'Weekend Food Mood', desc: 'Weekend specials, when we have them.', dest: 'weekend', photo: 'mudhi' },
+      { title: '30 Districts, Countless Flavours', desc: "Explore Odisha's food, district by district.", dest: 'odishaMap', photo: 'mudhi' },
+      { title: 'Pakhala & Nostalgia', desc: 'Cool fermented rice with all the sides.', dest: 'pakhala', photo: 'pakhala' },
       { title: 'Festival on Your Plate', desc: 'Festival food through the year.', dest: 'festivals', photo: 'arisa' },
       { title: "Chef's Favourites", desc: 'The dishes our kitchen is proudest of.', dest: 'chefs', photo: 'odialunch' },
       { title: 'A Meal for Everyone', desc: 'Family meals with something for every plate.', dest: 'familyMeal', photo: 'family' }
