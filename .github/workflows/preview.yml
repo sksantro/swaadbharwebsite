@@ -1,0 +1,28 @@
+name: Preview on Vercel
+
+# Builds a Vercel preview (not production) for review branches.
+on:
+  push:
+    branches: ['claude/**']
+  workflow_dispatch:
+
+env:
+  VERCEL_ORG_ID: team_MUYED1wvbRiJ8RqaBvJVXMNX
+  VERCEL_PROJECT_ID: prj_orgBrZ0mCThsTJYb13leQbeO9Mpj
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --global vercel@latest
+      - run: vercel pull --yes --environment=preview --token=${{ secrets.VERCEL_TOKEN }}
+      - run: vercel build --token=${{ secrets.VERCEL_TOKEN }}
+      - name: Deploy preview
+        run: |
+          url=$(vercel deploy --prebuilt --token=${{ secrets.VERCEL_TOKEN }})
+          echo "Preview: $url/celebrate/"
+          echo "### Preview: $url/celebrate/" >> "$GITHUB_STEP_SUMMARY"

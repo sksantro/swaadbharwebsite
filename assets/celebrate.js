@@ -2,8 +2,9 @@
    1 Occasion & guests · 2 Choose your menu · 3 Review & enquire (WhatsApp). No prices. */
 import { RESTAURANT, MESSAGES, waLink } from './config.js';
 import { initNavigation, closeMenus } from './nav.js';
-import { CATALOG, SECTIONS, byId } from './catalog.js';
-import { OCCASIONS, GUEST_STOPS, CURATED_MAX, CATEGORIES, TEMPLATES, categoryOf, tierFor, templateMenu } from './celebrate-data.js';
+import { SECTIONS } from './catalog.js';
+import { OCCASIONS, GUEST_STOPS, MIN_GUESTS, CURATED_MAX, PREFS, CATEGORIES, COURSE_LABELS, DISHES, ADVANCE, TIPS,
+  dishById as byId, templatesFor, recommended, categoryOf, templateMenu } from './celebrate-data.js';
 
 initNavigation();
 document.querySelectorAll('[data-logo]').forEach(img => img.src = '/' + RESTAURANT.logo);
@@ -40,34 +41,42 @@ const P = {
 };
 const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
 const DIET_DOT = { veg: 'veg', egg: 'egg', nonveg: 'nonveg' };
-const dot = d => `<i class="dd ${DIET_DOT[d.diet]}" title="${d.diet === 'veg' ? 'Veg' : d.diet === 'egg' ? 'Egg' : 'Non-veg'}"></i>`;
+const dot = d => (d.diet ? `<i class="dd ${DIET_DOT[d.diet]}" title="${d.diet === 'veg' ? 'Veg' : d.diet === 'egg' ? 'Egg' : 'Non-veg'}"></i>` : '<i class="dd none" aria-hidden="true"></i>');
+const AST = '<i class="ast" title="Needs advance confirmation">*</i>';
 
 /* ---------------- state ---------------- */
-const KEY = 'swb-celebrate-v1';
+const KEY = 'swb-celebrate-v2';
 const today = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })();
-const state = { step: 1, occasion: null, showMore: false, date: '', time: '', guests: 30, mode: 'curated', autoCustom: false, tpl: null, menus: {}, name: '', area: '', service: 'delivery', notes: '' };
+const state = { step: 1, occasion: null, showMore: false, date: '', time: '', guests: 30, pref: 'mixed', mode: 'curated', autoCustom: false, tpl: null, customFrom: null, menus: {}, name: '', area: '', service: 'delivery', notes: '' };
 try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || '{}'), { step: 1 }); } catch { /* fresh start */ }
 if (state.date && state.date < today) state.date = '';
+if (!PREFS.some(p => p.id === state.pref)) state.pref = 'mixed';
 const q = new URLSearchParams(location.search);
 if (OCCASIONS.some(o => o.id === q.get('occasion'))) state.occasion = q.get('occasion');
-if (+q.get('guests') >= 5) state.guests = Math.min(5000, Math.round(+q.get('guests')));
+if (+q.get('guests') >= MIN_GUESTS) state.guests = Math.min(5000, Math.round(+q.get('guests')));
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ ...state, step: 1 })); } catch { /* ignore */ } };
 
 const occ = () => OCCASIONS.find(o => o.id === state.occasion);
-const tplOf = () => TEMPLATES.find(t => t.id === (state.tpl || occ()?.tpl)) || TEMPLATES[0];
+const tpls = () => templatesFor(state.occasion);
+const recTpl = () => recommended(state.occasion, state);
+const tplOf = () => tpls().find(t => t.id === state.tpl) || recTpl();
+const tplById = id => tpls().find(t => t.id === id);
 const forcedCustom = () => state.guests > CURATED_MAX;
-const menuKey = () => (state.mode === 'custom' ? 'custom' : `${tplOf().id}@${tierFor(state.guests)}`);
+const menuKey = () => (state.mode === 'custom' ? 'custom' : tplOf().id);
 function menu() {
   const k = menuKey();
-  if (!state.menus[k]) state.menus[k] = state.mode === 'custom' ? {} : templateMenu(tplOf(), state.guests);
+  if (!state.menus[k]) state.menus[k] = state.mode === 'custom' ? {} : templateMenu(tplOf());
   return state.menus[k];
 }
 const menuCount = m => Object.values(m).reduce((a, l) => a + l.length, 0);
-const itemName = it => (it.id ? byId(it.id)?.name : it.name) || '';
+const courseKeys = m => Object.keys(m).filter(k => m[k]?.length);
+const itemName = it => (it.id ? it.as || byId(it.id)?.name : it.name) || '';
+const needsConfirm = it => !!it.id && (it.confirm ?? ADVANCE.has(it.id));
 const fmtDate = iso => { if (!iso) return ''; const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }); };
 const TIMES = (() => { const out = []; for (let m = 7 * 60; m <= 23 * 60; m += 30) { const h = Math.floor(m / 60), mm = m % 60, v = `${String(h).padStart(2, '0')}:${String(mm).padStart(2, '0')}`; out.push([v, `${((h + 11) % 12) + 1}:${String(mm).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`]); } return out; })();
 const fmtTime = v => (TIMES.find(t => t[0] === v) || [, ''])[1];
-const CAT_LABEL = id => (id === 'special' ? 'Special requests' : CATEGORIES.find(c => c.id === id)?.label || id);
+const CAT_LABEL = id => COURSE_LABELS[id] || id;
+const prefLabel = () => PREFS.find(p => p.id === state.pref).label;
 
 /* ---------------- photo panel ---------------- */
 const imgs = [...document.querySelectorAll('.cel-photo .ph')], cap = document.querySelector('.cel-cap');
@@ -122,14 +131,14 @@ function s1() {
         ${stops.map(s => `<label class="gs-stop${s === stopOn ? ' on' : ''}"><input type="radio" name="gstop" value="${s}"${s === stopOn ? ' checked' : ''}><b aria-hidden="true"></b><span>${s === 'custom' ? 'Custom' : s}</span></label>`).join('')}
       </div>
       <span class="vr" aria-hidden="true"></span>
-      <label class="gbox">${ic('guests')}<input type="number" id="evGuests" inputmode="numeric" min="5" max="5000" value="${state.guests}" aria-label="Number of guests"><span>guests</span></label>
+      <label class="gbox">${ic('guests')}<input type="number" id="evGuests" inputmode="numeric" min="${MIN_GUESTS}" max="5000" value="${state.guests}" aria-label="Number of guests"><span>guests</span></label>
     </div>
     <p class="err" data-err="guests"></p>
 
     <div class="modes" role="radiogroup" aria-label="Menu">
       <label class="mode${state.mode === 'curated' ? ' on' : ''}${forcedCustom() ? ' off' : ''}">
         <input type="radio" name="mode" value="curated"${state.mode === 'curated' ? ' checked' : ''}${forcedCustom() ? ' disabled' : ''}>
-        ${ic('cloche', 'mi')}<span class="mt"><b>Choose a curated menu</b><small>${forcedCustom() ? `For up to ${CURATED_MAX} guests` : 'Suggested dishes for your guest count'}</small></span>${ic('check', 'tick')}
+        ${ic('cloche', 'mi')}<span class="mt"><b>Choose a curated menu</b><small>${forcedCustom() ? `For up to ${CURATED_MAX} guests` : 'Suggested menus for your occasion'}</small></span>${ic('check', 'tick')}
       </label>
       <label class="mode${state.mode === 'custom' ? ' on' : ''}">
         <input type="radio" name="mode" value="custom"${state.mode === 'custom' ? ' checked' : ''}>
@@ -144,7 +153,26 @@ function s1() {
 /* ---------------- step 2 ---------------- */
 function dishChip(it, cat) {
   const d = it.id ? byId(it.id) : null;
-  return `<li class="dish${d ? '' : ' special'}">${d ? dot(d) : ic('sparkle', 'sp')}<span>${esc(itemName(it))}</span><button type="button" class="rm" data-rm="${cat}" data-key="${esc(it.id || 'x:' + it.name)}" aria-label="Remove ${esc(itemName(it))}">${ic('x')}</button></li>`;
+  return `<li class="dish${d ? '' : ' special'}">${d ? dot(d) : ic('sparkle', 'sp')}<span>${esc(itemName(it))}${needsConfirm(it) ? AST : ''}</span><button type="button" class="rm" data-rm="${cat}" data-key="${esc(it.id || 'x:' + it.name)}" aria-label="Remove ${esc(itemName(it))}">${ic('x')}</button></li>`;
+}
+const confirmNote = m => (Object.values(m).flat().some(needsConfirm) ? `<p class="ast-note"><b>*</b> Needs advance confirmation from the kitchen.</p>` : '');
+const prefRow = () => `<div class="pref" role="radiogroup" aria-label="Food preference"><span>Food preference</span>
+  ${PREFS.map(p => `<label class="pill${state.pref === p.id ? ' on' : ''}">${p.id === 'mixed' ? '' : dot({ diet: p.id })}<input type="radio" name="pref" value="${p.id}"${state.pref === p.id ? ' checked' : ''}>${esc(p.label)}</label>`).join('')}</div>`;
+// rank menus by food preference: matching menus first, then mixed, keeping the sheet's order
+const RANK = { veg: { veg: 0, mixed: 1, nonveg: 2 }, nonveg: { nonveg: 0, mixed: 1, veg: 2 } };
+const ranked = () => (RANK[state.pref] ? [...tpls()].sort((a, b) => RANK[state.pref][a.pref] - RANK[state.pref][b.pref]) : tpls());
+const tipHtml = () => (TIPS[state.occasion] ? `<p class="tip">${ic('sparkle', 'sp')}<span>${esc(TIPS[state.occasion]).replace(/\{(.+?)\}/g, (_, n) => {
+  const t = tpls().find(x => esc(x.name) === n); return t ? `<button type="button" class="link" data-usetpl="${t.id}">${n}</button>` : n;
+})}</span></p>` : '');
+function tplCard(t, cur, rec) {
+  const names = t.courses.flatMap(c => c.items.map(itemName)), n = names.length;
+  return `<label class="tpl${t.id === cur.id ? ' on' : ''}"><input type="radio" name="tpl" value="${t.id}"${t.id === cur.id ? ' checked' : ''}>
+    ${t.id === rec.id ? '<em class="badge">Recommended</em>' : ''}
+    <b>${esc(t.name)}${t.advance ? AST : ''}</b>
+    <span class="tag ${t.pref}">${esc(t.tag)}</span>
+    <small>${esc(names.slice(0, 5).join(' · '))}${n > 5 ? ` · +${n - 5} more` : ''}</small>
+    <span class="n">${n} dishes</span>${ic('check', 'tick')}
+  </label>`;
 }
 function s2() {
   const o = occ(), m = menu();
@@ -155,20 +183,24 @@ function s2() {
   const nav = `<div class="s-nav"><button type="button" class="ghost" data-back>${ic('back')}Back</button><button type="button" class="cta" data-next>Review my enquiry${ic('arrow')}</button></div><p class="err center" data-err="menu"></p>`;
 
   if (state.mode === 'curated') {
-    const tpl = tplOf(), present = CATEGORIES.filter(c => m[c.id]), absent = CATEGORIES.filter(c => !m[c.id]);
+    const tpl = tplOf(), rec = recTpl(), keys = Object.keys(m);
+    const absent = CATEGORIES.filter(c => !keys.includes(c.id) && !keys.some(k => CAT_LABEL(k) === c.label));
     return `<div class="step" data-step="2">${head}
-      <div class="tpls" role="radiogroup" aria-label="Menu templates">
-        ${TEMPLATES.map(t => { const n = menuCount(templateMenu(t, state.guests)); return `
-          <label class="tpl${t.id === tpl.id ? ' on' : ''}"><input type="radio" name="tpl" value="${t.id}"${t.id === tpl.id ? ' checked' : ''}>
-            ${t.id === o.tpl ? `<em class="badge">Suggested for ${esc(o.label.toLowerCase())}</em>` : ''}
-            <b>${esc(t.name)}</b><small>${esc(t.line)}</small><span class="n">${n} dishes for ${tierFor(state.guests)}${state.guests > tierFor(state.guests) ? '+' : ''} guests</span>${ic('check', 'tick')}
-          </label>`; }).join('')}
+      ${prefRow()}
+      <div class="tpls" role="radiogroup" aria-label="Menus for ${esc(o.label.toLowerCase())}">
+        ${ranked().map(t => tplCard(t, tpl, rec)).join('')}
       </div>
-      <p class="hint">${ic('sparkle', 'sp')}Make it yours: remove a dish with ×, or add one. We’ll plan the quantities for ${state.guests} guests.<button type="button" class="link" data-reset>Reset to suggestion</button></p>
+      ${tipHtml()}
+      <div class="sel-head">
+        <h3>${esc(tpl.name)}${tpl.advance ? AST : ''} <span class="tag ${tpl.pref}">${esc(tpl.tag)}</span></h3>
+        <button type="button" class="link" data-reset>Reset to suggestion</button>
+      </div>
+      <p class="hint">Make it yours: remove a dish with ×, or add one. We’ll plan the quantities for ${state.guests} guests.</p>
+      ${tpl.note ? `<div class="note">${ic('sparkle', 'sp')}<p>${esc(tpl.note)}</p></div>` : ''}
       <div class="courses">
-        ${present.map(c => catCard(c, m)).join('')}
-        ${m.special?.length ? catCard({ id: 'special', label: 'Special requests' }, m) : ''}
+        ${keys.map(k => catCard(k, m, tpl)).join('')}
       </div>
+      ${confirmNote(m)}
       ${absent.length ? `<div class="addcat"><span>Add another course:</span>${absent.map(c => `<button type="button" class="pill" data-addcat="${c.id}">${ic('plus')}${esc(c.label)}</button>`).join('')}</div>` : ''}
       ${nav}</div>`;
   }
@@ -176,6 +208,11 @@ function s2() {
   // custom builder
   return `<div class="step" data-step="2">${head}
     ${forcedCustom() ? `<div class="note">${ic('sparkle', 'sp')}<p><b>${state.guests} guests: let’s build it together.</b> Pick dishes from our menu, add anything that isn’t listed, and we’ll plan quantities and service with you.</p></div>` : ''}
+    ${prefRow()}
+    <div class="from">
+      <label for="fromSel">Start from a suggested menu</label>
+      <div class="ctl">${ic('cloche')}<select id="fromSel"><option value="">Blank menu</option>${tpls().map(t => `<option value="${t.id}"${state.customFrom === t.id ? ' selected' : ''}>${esc(t.name)} (${esc(t.tag)})</option>`).join('')}</select>${ic('chev', 'dd-chev')}</div>
+    </div>
     <div class="bld">
       <div class="bld-find">
         <label class="srch">${ic('search')}<input type="search" id="bldQ" placeholder="Search our menu…" autocomplete="off"><span class="sr-only">Search dishes</span></label>
@@ -190,57 +227,68 @@ function s2() {
         <div class="bld-sel"></div>
         <form class="unl" data-unlisted>
           <label for="unlIn">Not on our menu?</label>
-          <div class="unl-row"><input id="unlIn" type="text" maxlength="60" placeholder="e.g. Mutton dum biryani, kheer"><button type="submit" class="pill solid">${ic('plus')}Add</button></div>
+          <div class="unl-row"><input id="unlIn" type="text" maxlength="60" placeholder="e.g. Mutton dum biryani, gulab jamun"><button type="submit" class="pill solid">${ic('plus')}Add</button></div>
         </form>
       </aside>
     </div>
     ${nav}</div>`;
 }
-function catCard(c, m) {
-  const items = m[c.id] || [];
-  return `<section class="course" data-cat="${c.id}">
-    <h3>${esc(c.label)}<span class="cnt">${items.length}</span></h3>
-    <ul class="dishes">${items.map(it => dishChip(it, c.id)).join('')}
-      <li><button type="button" class="add" data-pick="${c.id}" aria-expanded="false">${ic('plus')}Add</button></li></ul>
+function catCard(key, m, tpl) {
+  const items = m[key] || [], note = tpl?.courses.find(c => c.key === key)?.note;
+  return `<section class="course" data-cat="${key}">
+    <h3>${esc(CAT_LABEL(key))}<span class="cnt">${items.length}</span></h3>
+    ${note ? `<p class="cnote">${esc(note)}</p>` : ''}
+    <ul class="dishes">${items.map(it => dishChip(it, key)).join('')}
+      <li><button type="button" class="add" data-pick="${key}" aria-expanded="false">${ic('plus')}Add</button></li></ul>
     <div class="pick" hidden>
-      <label class="srch sm">${ic('search')}<input type="search" placeholder="${c.id === 'special' ? 'Describe the dish' : `Search ${esc(c.label.toLowerCase())}…`}" autocomplete="off"></label>
+      <label class="srch sm">${ic('search')}<input type="search" placeholder="${key === 'special' ? 'Describe the dish' : 'Search our menu…'}" autocomplete="off"></label>
       <ul class="pick-res"></ul>
     </div>
   </section>`;
 }
+// sections a course draws from: the builder group's, else those of the dishes already in it
+function courseSections(key) {
+  const cat = CATEGORIES.find(c => c.id === key); if (cat) return cat.sections;
+  return [...new Set((menu()[key] || []).map(it => it.id && byId(it.id)?.section).filter(Boolean))];
+}
 function pickResults(cat, text) {
-  const m = menu(), have = new Set((m[cat] || []).map(i => i.id));
-  const secs = CATEGORIES.find(c => c.id === cat)?.sections || [];
-  const t = norm(text);
-  const list = CATALOG.filter(d => (cat === 'special' || secs.includes(d.section)) && !have.has(d.id) && (!t || norm(d.name + ' ' + d.aka.join(' ')).includes(t))).slice(0, 8);
+  const m = menu(), have = new Set(Object.values(m).flat().map(i => i.id).filter(Boolean));
+  const secs = courseSections(cat), t = norm(text);
+  const near = d => (secs.includes(d.section) ? 0 : 1);
+  const list = DISHES.filter(d => !have.has(d.id) && (t ? norm(d.name + ' ' + d.aka.join(' ')).includes(t) : secs.includes(d.section)))
+    .sort((a, b) => near(a) - near(b)).slice(0, 8);
   const exact = list.some(d => norm(d.name) === t);
-  return list.map(d => `<li><button type="button" data-add="${cat}" data-id="${d.id}">${dot(d)}<span>${esc(d.name)}</span>${ic('plus')}</button></li>`).join('')
+  return list.map(d => `<li><button type="button" data-add="${cat}" data-id="${d.id}">${dot(d)}<span>${esc(d.name)}${ADVANCE.has(d.id) ? AST : ''}</span>${ic('plus')}</button></li>`).join('')
     + (text.trim() && !exact ? `<li><button type="button" data-add="${cat}" data-name="${esc(text.trim())}" class="unl-opt">${ic('sparkle', 'sp')}<span>Add “${esc(text.trim())}” as a special request</span>${ic('plus')}</button></li>` : '')
-    + (!list.length && !text.trim() ? '<li class="none">Everything from this course is already on your menu.</li>' : '');
+    + (!list.length && !text.trim() ? '<li class="none">Type a dish name to search our whole menu.</li>' : '');
 }
 let bCat = 'all';
+const catIdx = d => CATEGORIES.findIndex(c => c.id === categoryOf(d.section));
+const secIdx = d => { const i = SECTIONS.findIndex(x => x.id === d.section); return i < 0 ? 99 : i; };
 function renderBuilder() {
   const res = stage.querySelector('.bld-res'), sel = stage.querySelector('.bld-sel'); if (!res) return;
   const m = menu(), have = new Set(Object.values(m).flat().map(i => i.id).filter(Boolean));
   const t = norm(stage.querySelector('#bldQ').value);
   const secs = bCat === 'all' ? null : CATEGORIES.find(c => c.id === bCat).sections;
-  const sidx = s => SECTIONS.findIndex(x => x.id === s);
-  const list = CATALOG.filter(d => (!secs || secs.includes(d.section)) && (!t || norm(d.name + ' ' + d.aka.join(' ')).includes(t))).sort((a, b) => sidx(a.section) - sidx(b.section));
+  const list = DISHES.filter(d => (!secs || secs.includes(d.section)) && (!t || norm(d.name + ' ' + d.aka.join(' ')).includes(t)))
+    .sort((a, b) => catIdx(a) - catIdx(b) || secIdx(a) - secIdx(b));
   res.innerHTML = list.length
-    ? list.map(d => `<li class="${have.has(d.id) ? 'in' : ''}"><span class="nm">${dot(d)}${esc(d.name)}</span><button type="button" data-toggle="${d.id}" aria-pressed="${have.has(d.id)}" aria-label="${have.has(d.id) ? 'Remove' : 'Add'} ${esc(d.name)}">${ic(have.has(d.id) ? 'check' : 'plus')}</button></li>`).join('')
+    ? list.map(d => `<li class="${have.has(d.id) ? 'in' : ''}"><span class="nm">${dot(d)}${esc(d.name)}${ADVANCE.has(d.id) ? AST : ''}</span><button type="button" data-toggle="${d.id}" aria-pressed="${have.has(d.id)}" aria-label="${have.has(d.id) ? 'Remove' : 'Add'} ${esc(d.name)}">${ic(have.has(d.id) ? 'check' : 'plus')}</button></li>`).join('')
     : `<li class="none">No “${esc(stage.querySelector('#bldQ').value)}” on our menu. Add it below as a special request.</li>`;
-  const cats = [...CATEGORIES.map(c => c.id), 'special'].filter(c => m[c]?.length);
-  sel.innerHTML = cats.length
-    ? cats.map(c => `<div class="sel-g"><h4>${esc(CAT_LABEL(c))}</h4><ul class="dishes">${m[c].map(it => dishChip(it, c)).join('')}</ul></div>`).join('')
-    : '<p class="empty">Nothing yet. Tap + to add dishes from our menu.</p>';
+  const keys = courseKeys(m);
+  sel.innerHTML = keys.length
+    ? keys.map(c => `<div class="sel-g"><h4>${esc(CAT_LABEL(c))}</h4><ul class="dishes">${m[c].map(it => dishChip(it, c)).join('')}</ul></div>`).join('') + confirmNote(m)
+    : '<p class="empty">Nothing yet. Tap + to add dishes from our menu, or start from a suggested menu above.</p>';
   stage.querySelector('.bld-menu .cnt').textContent = menuCount(m);
   stage.querySelectorAll('[data-bcat]').forEach(b => b.classList.toggle('on', b.dataset.bcat === bCat));
 }
 
 /* ---------------- step 3 ---------------- */
+const menuTitle = () => (state.mode === 'custom'
+  ? `Your own menu${tplById(state.customFrom) ? `, started from ${tplById(state.customFrom).name}` : ''}`
+  : `${tplOf().name} · suggested menu`);
 function s3() {
-  const o = occ(), m = menu();
-  const cats = [...CATEGORIES.map(c => c.id), 'special'].filter(c => m[c]?.length);
+  const o = occ(), m = menu(), keys = courseKeys(m);
   return `<div class="step" data-step="3">
     <header class="s2-head"><h2 class="sh">Review & enquire</h2><p class="meta">Check the details, then send them to us on WhatsApp.</p></header>
     <div class="rv">
@@ -251,12 +299,14 @@ function s3() {
           <div><dt>${ic('calendar')}Date</dt><dd>${esc(fmtDate(state.date))}</dd></div>
           <div><dt>${ic('clock')}Time</dt><dd>${esc(fmtTime(state.time))}</dd></div>
           <div><dt>${ic('guests')}Guests</dt><dd>${state.guests}</dd></div>
+          <div><dt>${ic('cloche')}Food preference</dt><dd>${esc(prefLabel())}</dd></div>
         </dl>
       </section>
       <section class="card rv-menu">
         <header><h3>Your menu</h3><button type="button" class="link" data-goto="2">Edit</button></header>
-        <p class="rv-sub">${state.mode === 'custom' ? 'Your own menu' : `${esc(tplOf().name)} · curated`} · ${menuCount(m)} dishes</p>
-        ${cats.map(c => `<div class="rv-cat"><h4>${esc(CAT_LABEL(c))}</h4><p>${m[c].map(it => esc(itemName(it))).join(', ')}</p></div>`).join('')}
+        <p class="rv-sub">${esc(menuTitle())} · ${menuCount(m)} dishes</p>
+        ${keys.map(c => `<div class="rv-cat"><h4>${esc(CAT_LABEL(c))}</h4><p>${m[c].map(it => esc(itemName(it)) + (needsConfirm(it) ? AST : '')).join(', ')}</p></div>`).join('')}
+        ${confirmNote(m)}
       </section>
       <section class="card rv-you">
         <header><h3>A few details <small>(optional)</small></h3></header>
@@ -267,7 +317,7 @@ function s3() {
         <div class="svc" role="radiogroup" aria-label="Service">
           ${[['delivery', 'Deliver to the venue'], ['pickup', 'We’ll pick it up']].map(([v, l]) => `<label class="pill${state.service === v ? ' on' : ''}"><input type="radio" name="svc" value="${v}"${state.service === v ? ' checked' : ''}>${esc(l)}</label>`).join('')}
         </div>
-        <label class="fld"><span>Anything else?</span><textarea id="rvNotes" rows="3" maxlength="400" placeholder="Spice level, Jain or no onion-garlic, serving staff, timings…">${esc(state.notes)}</textarea></label>
+        <label class="fld"><span>Anything else?</span><textarea id="rvNotes" rows="3" maxlength="400" placeholder="${state.mode === 'curated' && tplOf().tag === 'Mixed versions' ? 'How many veg and non-veg boxes, spice level, timings…' : 'Spice level, Jain or no onion-garlic, veg and non-veg guest counts, serving staff, timings…'}">${esc(state.notes)}</textarea></label>
       </section>
     </div>
     <div class="s-nav"><button type="button" class="ghost" data-back>${ic('back')}Back</button>
@@ -276,15 +326,17 @@ function s3() {
   </div>`;
 }
 function message() {
-  const o = occ(), m = menu();
-  const cats = [...CATEGORIES.map(c => c.id), 'special'].filter(c => m[c]?.length);
+  const o = occ(), m = menu(), keys = courseKeys(m);
+  const toConfirm = [...new Set(Object.values(m).flat().filter(needsConfirm).map(itemName))];
   const lines = [
     `Hi Swaadbhar Kitchen, I'd like to plan a celebration.`, '',
     `Occasion: ${o.label}`,
     `Date: ${fmtDate(state.date)}, ${fmtTime(state.time)}`,
     `Guests: ${state.guests}`,
-    `Menu: ${state.mode === 'custom' ? 'My own menu' : `${tplOf().name} (curated)`}`,
-    ...cats.map(c => `• ${CAT_LABEL(c)}: ${m[c].map(itemName).join(', ')}`),
+    `Food preference: ${prefLabel()}`,
+    `Menu: ${state.mode === 'custom' ? menuTitle() : `${tplOf().name} (suggested menu)`}`,
+    ...keys.map(c => `• ${CAT_LABEL(c)}: ${m[c].map(itemName).join(', ')}`),
+    ...(toConfirm.length ? [`Needs advance confirmation: ${toConfirm.join(', ')}`] : []),
     ''
   ];
   if (state.name.trim()) lines.push(`Name: ${state.name.trim()}`);
@@ -343,12 +395,12 @@ function setErr(key, msg) {
 }
 function validate(step) {
   if (step === 1) {
-    if (state.step !== 1) return !!(state.occasion && state.date >= today && state.time && state.guests >= 5);
+    if (state.step !== 1) return !!(state.occasion && state.date >= today && state.time && state.guests >= MIN_GUESTS);
     const errs = [];
     setErr('occasion', state.occasion ? '' : (errs.push('occasion'), 'Pick an occasion so we can suggest the right menu.'));
     setErr('date', !state.date ? (errs.push('date'), 'Choose the date of your event.') : state.date < today ? (errs.push('date'), 'Choose a date from today onwards.') : '');
     setErr('time', state.time ? '' : (errs.push('time'), 'Choose a time.'));
-    setErr('guests', state.guests >= 5 && state.guests <= 5000 ? '' : (errs.push('guests'), 'Enter between 5 and 5000 guests.'));
+    setErr('guests', state.guests >= MIN_GUESTS && state.guests <= 5000 ? '' : (errs.push('guests'), `Enter between ${MIN_GUESTS} and 5000 guests.`));
     if (errs.length) {
       const first = stage.querySelector(`[data-field="${errs[0]}"]`);
       first?.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'center' });
@@ -391,13 +443,20 @@ stage.addEventListener('click', e => {
   }
   const tg = t.closest('[data-toggle]');
   if (tg) {
-    const d = byId(tg.dataset.toggle), m = menu(), cat = categoryOf(d.section);
+    const d = byId(tg.dataset.toggle), m = menu();
+    // already on the menu (in any course): remove it; otherwise add it to its course
+    const at = Object.keys(m).find(k => m[k].some(it => it.id === d.id)), cat = at || categoryOf(d.section);
     const list = (m[cat] ||= []), i = list.findIndex(it => it.id === d.id);
     i >= 0 ? list.splice(i, 1) : list.push({ id: d.id });
     if (!list.length) delete m[cat];
     save(); renderBuilder(); setErr('menu', ''); return;
   }
-  const bc = t.closest('[data-bcat]'); if (bc) { bCat = bc.dataset.bcat; renderBuilder(); }
+  const bc = t.closest('[data-bcat]'); if (bc) { bCat = bc.dataset.bcat; renderBuilder(); return; }
+  const ut = t.closest('[data-usetpl]');
+  if (ut) {
+    state.tpl = ut.dataset.usetpl; save(); paintKeep();
+    stage.querySelector(`.tpl input[value="${ut.dataset.usetpl}"]`)?.closest('.tpl').scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'nearest' });
+  }
 });
 // keep scroll and focus when re-rendering the same step
 function paintKeep() {
@@ -440,9 +499,11 @@ stage.addEventListener('change', e => {
     if (t.value === 'custom') { const gi = stage.querySelector('#evGuests'); gi.focus(); gi.select(); markStop('custom'); }
     else { state.guests = +t.value; applyGuests(true); }
   }
-  if (t.id === 'evGuests' && (+t.value < 5 || !t.value)) { t.value = state.guests = Math.max(5, +t.value || 5); applyGuests(true); }
+  if (t.id === 'evGuests' && (+t.value < MIN_GUESTS || !t.value)) { t.value = state.guests = Math.max(MIN_GUESTS, +t.value || MIN_GUESTS); applyGuests(true); }
   if (t.name === 'mode') { state.mode = t.value; state.autoCustom = false; stage.querySelectorAll('.mode').forEach(c => c.classList.toggle('on', c.querySelector('input').checked)); }
   if (t.name === 'tpl') { state.tpl = t.value; paintKeep(); }
+  if (t.name === 'pref') { state.pref = t.value; state.tpl = null; paintKeep(); stage.querySelector(`.pref input[value="${t.value}"]`)?.focus({ preventScroll: true }); }
+  if (t.id === 'fromSel') { state.customFrom = t.value || null; const tp = tplById(t.value); state.menus.custom = tp ? templateMenu(tp) : {}; setErr('menu', ''); renderBuilder(); }
   if (t.name === 'svc') { state.service = t.value; stage.querySelectorAll('.svc .pill').forEach(c => c.classList.toggle('on', c.querySelector('input').checked)); refreshWa(); }
   save();
 });
@@ -479,7 +540,7 @@ function applyGuests(syncBox) {
   const cur = stage.querySelector('.mode input[value=curated]');
   if (cur) {
     cur.disabled = forcedCustom(); cur.closest('.mode').classList.toggle('off', forcedCustom());
-    cur.closest('.mode').querySelector('small').textContent = forcedCustom() ? `For up to ${CURATED_MAX} guests` : 'Suggested dishes for your guest count';
+    cur.closest('.mode').querySelector('small').textContent = forcedCustom() ? `For up to ${CURATED_MAX} guests` : 'Suggested menus for your occasion';
     stage.querySelectorAll('.mode input').forEach(i => { i.checked = i.value === state.mode; i.closest('.mode').classList.toggle('on', i.checked); });
   }
 }
@@ -493,7 +554,7 @@ document.addEventListener('click', e => {
   e.preventDefault(); closeMenus();
   const o = u.searchParams.get('occasion');
   if (OCCASIONS.some(x => x.id === o)) { state.occasion = o; state.tpl = null; setPhoto(occ()); }
-  if (+u.searchParams.get('guests') >= 5) { state.guests = +u.searchParams.get('guests'); applyGuests(true); }
+  if (+u.searchParams.get('guests') >= MIN_GUESTS) { state.guests = +u.searchParams.get('guests'); applyGuests(true); }
   save();
   if (state.step !== 1) goTo(1); else paintKeep();
   scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
