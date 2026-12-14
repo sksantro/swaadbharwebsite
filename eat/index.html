@@ -14,10 +14,11 @@
 <link rel="stylesheet" href="assets/app.css">
 <link rel="stylesheet" href="assets/nav.css">
 <link rel="stylesheet" href="assets/eat.css">
-<link rel="modulepreload" href="assets/discover.js">
+<link rel="modulepreload" href="assets/book.js">
+<link rel="preload" as="image" href="assets/hero-breakfast.jpg">
 </head>
 <body class="page-eat" data-nav-current="eat">
-<a class="skip" href="eat/#fd">Skip to the food list</a>
+<a class="skip" href="eat/#book">Skip to the menu</a>
 
 <header class="hdr solid" id="hdr">
   <div class="hdr-in">
@@ -32,23 +33,25 @@
 </header>
 
 <main class="eat">
-  <section class="mood" aria-labelledby="moodTitle">
-    <div class="mood-in">
-      <div class="mood-copy">
-        <p class="mood-kicker"><span>Eat Now</span><i aria-hidden="true"></i><span id="moodHello">Fresh. Tasty. Everyday.</span></p>
-        <h1 id="moodTitle"><span class="m1">Ghar ka swaad,</span> <em class="m2">every meal.</em></h1>
-        <p class="mood-line" id="moodLine">Taste that feels like home. Pick your dishes and send them to us on WhatsApp.</p>
-      </div>
-      <div class="mood-plate" aria-hidden="true">
-        <span class="mood-steam"><i></i><i></i><i></i></span>
-        <span class="mood-dish" id="moodDish">🍽️</span>
+  <div class="eat-in">
+    <div class="eat-top">
+      <h1 class="eat-q">What are you craving?<span class="rule" aria-hidden="true"></span></h1>
+      <div class="eat-tools">
+        <label class="find">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span class="sr-only">Find a dish</span>
+          <input type="search" id="find" placeholder="Find a dish…" autocomplete="off" enterkeyhint="search" maxlength="60">
+        </label>
+        <div class="diet" id="diet" role="group" aria-label="Veg or non-veg">
+          <button type="button" data-diet="all">All</button>
+          <button type="button" data-diet="veg">Veg</button>
+          <button type="button" data-diet="nonveg">Non-veg</button>
+        </div>
       </div>
     </div>
-  </section>
-  <div class="eat-in">
-    <div class="eat-main"><div class="fd" id="fd"></div></div>
-    <aside class="eb" id="basket"></aside>
+    <div class="book" id="book"></div>
   </div>
+  <aside class="eb" id="basket"></aside>
   <div class="eb-bar" id="basketBar" hidden></div>
 </main>
 
