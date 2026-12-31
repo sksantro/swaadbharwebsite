@@ -38,57 +38,29 @@ export const mapEmbedSrc = () => RESTAURANT.googleMapsCid
   ? `https://maps.google.com/maps?cid=${RESTAURANT.googleMapsCid}&output=embed`
   : `https://www.google.com/maps?q=${encodeURIComponent(RESTAURANT.name + ', ' + RESTAURANT.address)}&output=embed`;
 
-/* Header navigation. `action` keeps unbuilt pages out: nothing links to a page that doesn't exist yet.
-   Future pages: add { label, href: '/menu' } here once they are live. */
+/* Header navigation: two places only. Everything a customer can order lives in the Marketplace. */
 export const NAV = [
-  { label: 'Home', target: '#home' },
-  { label: 'Our Food', target: '#ourFood' },
-  { label: 'Taste of Odisha', target: '#taste-odisha' },
-  { label: 'Visit Us', target: '#visit' }
+  { id: 'home', label: 'Home', href: '/' },
+  { id: 'market', label: 'Marketplace', href: '/marketplace/' }
 ];
 
-/* Images marked `placeholder: true` are stock photos standing in for Swaadbhar's own photography.
-   They illustrate a type of food; they are not presented as dishes from this kitchen. */
-const U = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=70`;
-const WM = (path, file, w) => `https://upload.wikimedia.org/wikipedia/commons/thumb/${path}/${file}/${w}px-${file}`;
 
-/* Landing banners. Four are finished artwork with the button drawn into the image:
-   `cta.box` is that button's position in the 2048x768 artwork ([x, y, width, height] px),
-   and a real link is laid exactly over it. The two festive photos carry live text instead. */
-const BN = name => ({ src: `assets/banner-${name}.jpg` });
-export const BANNER_SIZE = [2048, 768];
-export const HERO_SLIDES = [
-  { id: 'sweet', banner: true, image: { ...BN('sweet-cravings'), alt: 'Sweet cravings? Let\u2019s have a Rasogola! Rasagola in a brass bowl with Chhena Poda' },
-    cta: { label: 'Discover our desserts', box: [230, 535, 610, 102], menu: 'sweet' } },
-  { id: 'odisha', banner: true, image: { ...BN('taste-of-odisha'), alt: 'The taste of Odisha: from street favourites to traditional classics. Dahibara with Chhena Poda and Kheeri' },
-    cta: { label: 'Explore Odia specials', box: [170, 558, 608, 100], target: '#taste-odisha' } },
-  { id: 'celebration', banner: true, image: { ...BN('celebration'), alt: 'Planning a celebration? Birthdays, anniversaries, family gatherings, office lunch and house parties' },
-    cta: { label: 'Enquire for party orders', box: [206, 547, 586, 96], wa: 'party' } },
-  { id: 'odia', banner: true, image: { ...BN('odia-flavours'), alt: 'Authentic Odia flavours on your plate: breakfast, lunch, dinner and fast food' },
-    cta: { label: 'Explore our food', box: [293, 604, 499, 91], target: '#ourFood' } },
-  { id: 'feast', anchor: 'right', title: 'Every occasion,', accent: 'well fed.',
-    text: 'Breakfast, lunch, dinner, family meals, office lunches and party orders.',
-    image: { ...BN('festive-feast'), alt: 'A festive spread of fish fry, chicken curry, biryani, dal and rasagola' },
-    ctas: [{ label: 'Enquire on WhatsApp', wa: 'party', style: 'red' }, { label: 'Visit Us', target: '#visit', style: 'ghost' }] },
-  { id: 'season', anchor: 'right', title: 'Food that feels', accent: 'familiar.',
-    text: 'Fresh breakfast, comforting meals, evening cravings and food made with care.',
-    image: { ...BN('festive-season'), alt: 'Chicken curry, biryani, raita and fish fry on a festive table' },
-    ctas: [{ label: 'Explore Our Food', target: '#ourFood', style: 'red', arrow: true }, { label: 'WhatsApp Us', wa: 'general', style: 'ghost' }] }
+/* The moving banner. Each scene is one dish: `cut` is its cut-out in assets/cut/, `title` breaks at |,
+   `hot` adds steam, `garnish` is what falls when it arrives (leaf, coriander, petal, pista). */
+export const SCENES = [
+  { dish: 'chicken-curry', cut: 'chicken', title: 'Slow spice.|Big flavour.', text: 'Chicken curry in a deep, red gravy.', word: 'chicken curry?', hot: true, garnish: ['coriander'] },
+  { dish: 'dahibara-aloodam', cut: 'dahibara', title: 'Odisha,|on your plate.', text: 'Lentil bara soaked in spiced curd, with potato aloodam.', word: 'dahibara?', garnish: ['coriander'] },
+  { dish: 'chicken-dum-biryani', cut: 'biryani', title: 'Lift the lid.|It\u2019s biryani.', text: 'Fragrant rice and spiced chicken, made to satisfy.', word: 'biryani?', hot: true, garnish: ['coriander', 'leaf'] },
+  { dish: 'rasogola', cut: 'rasogola', title: 'Save room|for rasogola.', text: 'Soft chhena balls in light sugar syrup.', word: 'rasogola?', garnish: ['petal', 'pista'] },
+  { dish: 'palak-paneer', cut: 'palak', title: 'Go green.|Go creamy.', text: 'Soft paneer in a rich palak gravy.', word: 'palak paneer?', hot: true, garnish: ['coriander', 'leaf'] }
 ];
 
-export const FOOD_CATEGORIES = [
-  { id: 'breakfast', label: 'Breakfast', line: 'Puri, bara, upma and Odia morning favourites.', image: U('1789990642036-e10c2df4fc81', 320),
-    message: "Hi Swaadbhar Kitchen, I would like to know today's breakfast menu." },
-  { id: 'meals', label: 'Lunch & Dinner', line: 'Rice, roti, dal and fresh curries.', image: U('1788603092417-a01e665e0ab2', 320),
-    message: "Hi Swaadbhar Kitchen, please share today's lunch and dinner menu." },
-  { id: 'curry', label: 'Curry Point', line: 'Veg and non-veg curries, made fresh daily.', image: U('1772730064951-89b427965dbc', 320),
-    message: "Hi Swaadbhar Kitchen, please share today's Curry Point menu." },
-  { id: 'fastfood', label: 'Fast Food', line: 'Fried rice, noodles, rolls and starters.', image: U('1585032226651-759b368d7246', 320),
-    message: 'Hi Swaadbhar Kitchen, I would like to know what fast food is available today.' },
-  { id: 'family', label: 'Family Meals', line: 'Generous meals for the whole table.', image: U('1625398407796-82650a8c135f', 320),
-    message: 'Hi Swaadbhar Kitchen, I would like to enquire about a family meal.' },
-  { id: 'party', label: 'Office & Party Orders', line: 'Office lunches, functions and bulk orders.', image: U('1728910156510-77488f19b152', 320),
-    message: 'Hi Swaadbhar Kitchen, I would like to enquire about a party/bulk food order.' }
+/* Meal plans: each one starts a WhatsApp enquiry (Marketplace, bottom of the page) */
+export const MEAL_PLANS = [
+  { title: 'Daily lunch box', desc: 'A fresh, homestyle lunch every working day.', message: 'Hi Swaadbhar Kitchen, I would like to know about a daily lunch box plan.' },
+  { title: 'Office meal plan', desc: 'Regular lunches for your team, set up once.', message: 'Hi Swaadbhar Kitchen, I would like to set up a regular meal plan for our office.' },
+  { title: 'Weekly plan', desc: 'Breakfast, lunch or dinner, planned for the week.', message: 'Hi Swaadbhar Kitchen, I would like to know about a weekly meal plan.' },
+  { title: 'Monthly plan', desc: 'Everyday meals for the month, closer to home cooking.', message: 'Hi Swaadbhar Kitchen, I would like to know about a monthly meal plan.' }
 ];
 
 /* Odisha district food stories live in assets/odisha-food.js */

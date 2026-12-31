@@ -1,7 +1,7 @@
 /* Celebrate — a three-step event planner (/celebrate/).
    1 Occasion & guests · 2 Choose your menu · 3 Review & enquire (WhatsApp). No prices. */
 import { RESTAURANT, MESSAGES, waLink } from './config.js';
-import { initNavigation, closeMenus } from './nav.js';
+import { initNavigation } from './nav.js';
 import { SECTIONS } from './catalog.js';
 import { OCCASIONS, GUEST_STOPS, MIN_GUESTS, CURATED_MAX, PREFS, CATEGORIES, COURSE_LABELS, DISHES, ADVANCE, TIPS,
   dishById as byId, templatesFor, recommended, categoryOf, templateMenu } from './celebrate-data.js';
@@ -551,7 +551,7 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a[href]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
   const u = new URL(a.href, location.href);
   if (u.origin !== location.origin || u.pathname !== location.pathname) return;
-  e.preventDefault(); closeMenus();
+  e.preventDefault();
   const o = u.searchParams.get('occasion');
   if (OCCASIONS.some(x => x.id === o)) { state.occasion = o; state.tpl = null; setPhoto(occ()); }
   if (+u.searchParams.get('guests') >= MIN_GUESTS) { state.guests = +u.searchParams.get('guests'); applyGuests(true); }
