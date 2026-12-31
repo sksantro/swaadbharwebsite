@@ -1,5 +1,5 @@
-/* Order panel: a column beside the dishes on wide marketplace screens; everywhere else a
-   bar at the bottom that opens the same panel as a sheet. One send button. */
+/* Order panel: a bar at the bottom opens it, as a side panel on wide screens and a sheet
+   on phones. One send button. */
 import { dietIcon, esc, stepperHTML } from './dish-card.js';
 
 export function initBasketPanel({ panel, bar, basket }) {
@@ -57,7 +57,6 @@ export function initBasketPanel({ panel, bar, basket }) {
   // sheet
   let ret = null;
   function open() {
-    if (getComputedStyle(panel).position !== 'fixed') { (basket.size() ? send : panel.querySelector('h2')).focus(); return; } // already in view
     ret = document.activeElement;
     backdrop.hidden = false; panel.classList.add('open'); document.documentElement.classList.add('lock');
     panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true');

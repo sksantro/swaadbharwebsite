@@ -6,7 +6,7 @@
 <base href="/">
 <title>Marketplace · Order food online | Swaadbhar Kitchen, Balkampet</title>
 <meta name="description" content="Every Swaadbhar Kitchen dish in one place: breakfast, biryani, curries, noodles, rolls and Odia sweets. Tap Add and send your order on WhatsApp. Balkampet, Hyderabad.">
-<meta name="theme-color" content="#FBF1E1">
+<meta name="theme-color" content="#130C09">
 <link rel="canonical" href="https://www.swaadbharkitchen.com/marketplace/">
 <link rel="icon" href="assets/logo.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,27 +30,36 @@
 </header>
 
 <main class="mk">
-  <div class="mk-main">
-    <div class="mk-top">
-      <h1>What are you craving?</h1>
-      <div class="diet" id="diet" role="group" aria-label="Veg or non-veg">
-        <button type="button" data-diet="all">All</button>
-        <button type="button" data-diet="veg"><span class="dt dt-veg" aria-hidden="true"><i></i></span>Veg</button>
-        <button type="button" data-diet="nonveg"><span class="dt dt-nonveg" aria-hidden="true"><i></i></span>Non-veg</button>
+  <section class="mh" aria-labelledby="mh-t">
+    <img class="mh-img" src="assets/dishes/chapter-hero.jpg" alt="" width="1098" height="768" fetchpriority="high">
+    <div class="wide">
+      <h1 id="mh-t">What are you <em>craving?</em></h1>
+      <p>Choose your dishes, then send one order on WhatsApp.</p>
+      <div class="mh-tools">
+        <form class="find" role="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <label class="sr-only" for="find">Search dishes</label>
+          <input type="search" id="find" placeholder="Search biryani, dalma, roll…" autocomplete="off" enterkeyhint="search" maxlength="60">
+          <button type="button" id="findClear" aria-label="Clear search" hidden><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+        </form>
+        <div class="diet" id="diet" role="group" aria-label="Veg or non-veg">
+          <button type="button" data-diet="all">All</button>
+          <button type="button" data-diet="veg"><span class="dt dt-veg" aria-hidden="true"><i></i></span>Veg</button>
+          <button type="button" data-diet="nonveg"><span class="dt dt-nonveg" aria-hidden="true"><i></i></span>Non-veg</button>
+        </div>
       </div>
     </div>
-    <div class="mk-bar" id="bar">
-      <form class="find" role="search">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <label class="sr-only" for="find">Search dishes</label>
-        <input type="search" id="find" placeholder="Search biryani, dalma, roll…" autocomplete="off" enterkeyhint="search" maxlength="60">
-        <button type="button" id="findClear" aria-label="Clear search" hidden><svg aria-hidden="true"><use href="#i-x"/></svg></button>
-      </form>
-      <nav class="rail" id="rail" aria-label="Categories"></nav>
+  </section>
+  <div class="cbar" id="bar">
+    <div class="wide">
+      <button class="cbar-find" type="button" id="toFind" aria-label="Search dishes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <nav class="tabs" id="rail" aria-label="Menu chapters"></nav>
     </div>
-    <p class="sr-only" id="status" role="status"></p>
-    <div id="results"></div>
+  </div>
+  <p class="sr-only" id="status" role="status"></p>
+  <div id="results"></div>
 
+  <div class="wide">
     <section class="more" aria-labelledby="more-t">
       <h2 id="more-t">Ordering for more people?</h2>
       <a class="more-party" href="/celebrate/">
@@ -66,8 +75,8 @@
       <span class="mk-note">Dish photos are representative.</span>
     </footer>
   </div>
-  <aside class="eb" id="basket"></aside>
 </main>
+<aside class="eb" id="basket"></aside>
 <div class="eb-bar" id="basketBar" hidden></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">

@@ -5,8 +5,8 @@ import { initOdishaMap } from './map.js';
 import { initNavigation } from './nav.js';
 import { createBasket } from './basket.js';
 import { initBasketPanel } from './basket-panel.js';
-import { aisleRailHTML, bindCards, cardHTML } from './dish-card.js';
-import { CATALOG, HOME_PICKS, byId } from './catalog.js';
+import { bindCards, dishesHTML } from './dish-card.js';
+import { AISLES, CATALOG, HOME_CHAPTERS, HOME_PICKS, byId } from './catalog.js';
 import { DISTRICT_FOOD } from './odisha-food.js';
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -17,10 +17,11 @@ const basket = createBasket();
 initNavigation({ basket });
 initBasketPanel({ panel: document.getElementById('basket'), bar: document.getElementById('basketBar'), basket });
 
-/* ---- order from here: categories and a first set of dishes ---- */
-document.getElementById('catBar').innerHTML = aisleRailHTML({ link: true });
+/* ---- order from here: chapters of the menu and a first set of dishes ---- */
+document.getElementById('chapters').innerHTML = HOME_CHAPTERS.map(id => AISLES.find(a => a.id === id)).map(a =>
+  `<a href="/marketplace/?cat=${a.id}"><img src="${a.image}" alt="" loading="lazy" decoding="async"><span>${esc(a.label)}</span></a>`).join('');
 const picks = document.getElementById('picks');
-picks.innerHTML = HOME_PICKS.map(byId).filter(Boolean).map(d => cardHTML(d, basket.qty(d.id))).join('');
+picks.innerHTML = dishesHTML(HOME_PICKS.map(byId).filter(Boolean), basket);
 bindCards(picks, basket);
 document.getElementById('dishCount').textContent = CATALOG.length;
 
@@ -54,7 +55,7 @@ const photoCredits = [
   ...Object.values(DISTRICT_FOOD).filter(s => s.image).map(s => `${esc(s.dish)}: <a href="${s.image.page}" target="_blank" rel="noopener">${esc(s.image.credit)}</a>, ${esc(s.image.license)}, via Wikimedia Commons`)
 ];
 document.getElementById('credits').innerHTML =
-  `${photoCredits.join('<br>')}<br>Dish photos are representative; some are from Unsplash (Unsplash License).<br>${esc(MAP_CREDIT)}. <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoboundaries.org</a>`;
+  `${photoCredits.join('<br>')}<br>Dish photos are representative.<br>${esc(MAP_CREDIT)}. <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoboundaries.org</a>`;
 
 initHero({ reduceMotion });
 initOdishaMap();

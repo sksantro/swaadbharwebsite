@@ -52,7 +52,7 @@ const BN = name => ({ src: `assets/banner-${name}.jpg` });
 export const BANNER_SIZE = [2048, 768];
 export const HERO_SLIDES = [
   { id: 'sweet', banner: true, image: { ...BN('sweet-cravings'), alt: 'Sweet cravings? Let\u2019s have a Rasogola! Rasagola in a brass bowl with Chhena Poda' },
-    cta: { label: 'Discover our desserts', box: [230, 535, 610, 102], target: '/marketplace/?cat=sweets' } },
+    cta: { label: 'Discover our desserts', box: [230, 535, 610, 102], cover: true, target: '/marketplace/?cat=sweets' } },
   { id: 'odisha', banner: true, image: { ...BN('taste-of-odisha'), alt: 'The taste of Odisha: from street favourites to traditional classics. Dahibara with Chhena Poda and Kheeri' },
     cta: { label: 'Explore Odia specials', box: [170, 558, 608, 100], target: '/marketplace/?cat=odia' } },
   { id: 'celebration', banner: true, image: { ...BN('celebration'), alt: 'Planning a celebration? Birthdays, anniversaries, family gatherings, office lunch and house parties' },

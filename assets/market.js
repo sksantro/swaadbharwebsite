@@ -1,11 +1,11 @@
-/* Marketplace — every dish in one place. "Everything" shows a shelf per category;
-   a category or a search shows a full grid. The order panel stays alongside. */
+/* Marketplace — the whole menu on one page, set in chapters. The chapter bar follows the
+   page as it scrolls; a search replaces the chapters with its results. */
 import { RESTAURANT, MESSAGES, MEAL_PLANS, waLink } from './config.js';
 import { initNavigation } from './nav.js';
 import { createBasket } from './basket.js';
 import { initBasketPanel } from './basket-panel.js';
 import { AISLES, AISLE_ALIASES, CATALOG, aisleDishes, sectionOf } from './catalog.js';
-import { aisleRailHTML, bindCards, cardHTML, esc } from './dish-card.js';
+import { bindCards, dishesHTML, esc } from './dish-card.js';
 
 const $ = id => document.getElementById(id);
 const basket = createBasket();
@@ -17,28 +17,27 @@ $('plans').innerHTML = MEAL_PLANS.map(p =>
   `<li><a href="${waLink(p.message)}" target="_blank" rel="noopener"><b>${esc(p.title)}</b><span>${esc(p.desc)}</span></a></li>`).join('');
 
 const rail = $('rail'), out = $('results'), find = $('find'), diet = $('diet'), clear = $('findClear');
-rail.innerHTML = aisleRailHTML({ all: true });
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
 bindCards(out, basket);
 initBasketPanel({ panel: $('basket'), bar: $('basketBar'), basket });
 
-/* ---- state, mirrored in the address so a category can be shared ---- */
-const state = { cat: 'all', diet: 'all', q: '' };
+/* ---- state, mirrored in the address so a chapter or a search can be shared ---- */
+const state = { cat: '', diet: 'all', q: '' };
 function readURL() {
   const p = new URLSearchParams(location.search);
   const want = p.get('cat') || p.get('meal');
   const cat = AISLE_ALIASES[want] || want;
-  state.cat = AISLES.some(a => a.id === cat) ? cat : 'all';
+  state.cat = AISLES.some(a => a.id === cat) ? cat : '';
   state.diet = ['veg', 'nonveg'].includes(p.get('diet')) ? p.get('diet') : 'all';
-  state.q = (p.get('q') || '').slice(0, 60);
-  find.value = state.q;
+  state.q = find.value = (p.get('q') || '').slice(0, 60);
 }
-function writeURL(push) {
+function writeURL() {
   const p = new URLSearchParams();
-  if (state.cat !== 'all') p.set('cat', state.cat);
+  if (state.cat) p.set('cat', state.cat);
   if (state.diet !== 'all') p.set('diet', state.diet);
   if (state.q.trim()) p.set('q', state.q.trim());
-  const qs = p.toString();
-  history[push ? 'pushState' : 'replaceState'](null, '', location.pathname + (qs ? `?${qs}` : ''));
+  const qs = p.toString(), url = location.pathname + (qs ? `?${qs}` : '');
+  if (url !== location.pathname + location.search) history.replaceState(null, '', url);
 }
 
 /* ---- search: every word must start a word of the name, its other spellings or its section ---- */
@@ -46,75 +45,98 @@ const norm = s => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const index = new Map(CATALOG.map(d => [d.id, norm([d.name, ...d.aka, sectionOf(d.section).title, ...d.tags].join(' ')).split(' ')]));
 const matches = (d, words) => words.every(w => index.get(d.id).some(x => x.startsWith(w)));
 const dietOK = d => state.diet === 'all' || (state.diet === 'veg' ? d.diet === 'veg' : d.diet !== 'veg');
-
-// the shelf that suits the hour comes first
-function shelfOrder() {
-  const h = new Date().getHours();
-  const first = h >= 5 && h < 11 ? 'breakfast' : h >= 16 && h < 19 ? 'snacks' : 'biryani';
-  return [...AISLES].sort((a, b) => (b.id === first) - (a.id === first));
-}
-
-const cards = list => list.map(d => cardHTML(d, basket.qty(d.id))).join('');
 const count = n => `${n} dish${n === 1 ? '' : 'es'}`;
 
-function render() {
-  const q = state.q.trim(), words = norm(q).split(' ').filter(Boolean);
-  let html = '', total = 0;
-  if (q) {
-    const list = words.length ? CATALOG.filter(d => matches(d, words) && dietOK(d)) : [];
-    total = list.length;
-    html = total
-      ? `<section class="shelf"><header><h2>Results for “${esc(q)}”</h2><span>${count(total)}</span></header><div class="grid">${cards(list)}</div></section>`
-      : `<div class="none"><h2>No match for “${esc(q)}”</h2><p>${state.diet === 'all' ? 'Try a shorter word, or ask the kitchen if they can make it.' : 'Try again with the All filter, or ask the kitchen.'}</p>
-          <div><button class="btn btn-line" type="button" data-reset>Show everything</button>
-          <a class="btn btn-wa" target="_blank" rel="noopener" href="${esc(waLink(`Hi Swaadbhar Kitchen, can you make ${q}?`))}"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask the kitchen</a></div></div>`;
-  } else if (state.cat === 'all') {
-    total = CATALOG.filter(dietOK).length;
-    html = shelfOrder().map(a => {
-      const list = aisleDishes(a.id).filter(dietOK);
-      return list.length ? `<section class="shelf" aria-labelledby="sh-${a.id}"><header><h2 id="sh-${a.id}">${esc(a.label)}</h2><p>${esc(a.line)}</p>
-        ${list.length > 2 ? `<button type="button" data-cat="${a.id}" aria-label="See all ${esc(a.label)}">See all ${list.length}</button>` : ''}</header>
-        <div class="row">${cards(list)}</div></section>` : '';
-    }).join('');
-  } else {
-    const a = AISLES.find(x => x.id === state.cat), list = aisleDishes(a.id).filter(dietOK);
-    total = list.length;
-    html = `<section class="shelf"><header><h2>${esc(a.label)}</h2><p>${esc(a.line)}</p><span>${count(total)}</span></header>
-      ${total ? `<div class="grid">${cards(list)}</div>` : `<div class="none"><p>Nothing here with this filter.</p><div><button class="btn btn-line" type="button" data-diet="all">Show veg and non-veg</button></div></div>`}</section>`;
-  }
-  out.innerHTML = html;
-  $('status').textContent = `${count(total)} shown`;
-  clear.hidden = !state.q;
-  rail.querySelectorAll('.ais').forEach(b => b.setAttribute('aria-pressed', !q && b.dataset.cat === state.cat));
-  diet.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.diet === state.diet));
+function resultsHTML(q) {
+  const words = norm(q).split(' ').filter(Boolean);
+  const list = words.length ? CATALOG.filter(d => matches(d, words) && dietOK(d)) : [];
+  $('status').textContent = `${count(list.length)} found`;
+  if (list.length) return `<section class="ch type found"><div class="ch-b"><header><h2>“${esc(q)}”</h2><p>${count(list.length)}</p></header>${dishesHTML(list, basket)}</div></section>`;
+  return `<div class="none"><h2>Nothing for “${esc(q)}”</h2><p>${state.diet === 'all' ? 'Try a shorter word, or ask the kitchen if they can make it.' : 'Try again with the All filter, or ask the kitchen.'}</p>
+    <div><button class="btn btn-gold" type="button" data-reset>Show the whole menu</button>
+    <a class="btn btn-thin" target="_blank" rel="noopener" href="${esc(waLink(`Hi Swaadbhar Kitchen, can you make ${q}?`))}">Ask on WhatsApp</a></div></div>`;
 }
 
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
-function centreRail() {
-  const b = rail.querySelector('[aria-pressed=true]');
-  if (b) rail.scrollTo({ left: b.offsetLeft - (rail.clientWidth - b.offsetWidth) / 2, behavior: calm.matches ? 'auto' : 'smooth' });
+let chapters = []; // sections on the page, in order
+function render() {
+  const q = state.q.trim();
+  document.body.classList.toggle('searching', !!q);
+  let side = 0;
+  const shown = AISLES.map(a => ({ a, list: aisleDishes(a.id).filter(dietOK) })).filter(x => x.list.length);
+  if (q) out.innerHTML = resultsHTML(q);
+  else {
+    out.innerHTML = shown.map(({ a, list }) => `<section class="ch ${a.image ? (side++ % 2 ? 'right' : 'left') : 'type'}" id="ch-${a.id}" data-ch="${a.id}" aria-labelledby="t-${a.id}">
+      ${a.image ? `<figure><img src="${a.image}" alt="" loading="lazy" decoding="async"></figure>` : ''}
+      <div class="ch-b"><header><h2 id="t-${a.id}" tabindex="-1">${esc(a.label)}</h2><p>${esc(a.line)}</p></header>${dishesHTML(list, basket)}</div></section>`).join('');
+    $('status').textContent = `${count(CATALOG.filter(dietOK).length)} on the menu`;
+  }
+  rail.innerHTML = shown.map(({ a }) => `<a href="${location.pathname}?cat=${a.id}" data-cat="${a.id}">${esc(a.label)}</a>`).join('') + '<i aria-hidden="true"></i>';
+  chapters = q ? [] : [...out.querySelectorAll('.ch')];
+  clear.hidden = !state.q;
+  diet.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.diet === state.diet));
+  mark(null); spy();
 }
-// after a change further down the page, bring the first result up under the sticky bar
-function toResults() {
-  const top = out.getBoundingClientRect().top + scrollY - document.getElementById('hdr').offsetHeight - $('bar').offsetHeight - 8;
-  if (scrollY > top) scrollTo({ top, behavior: 'instant' });
+
+/* ---- chapter bar: follows the scroll ---- */
+let current = null, held = 0;
+function mark(id) {
+  if (id === current && id) return;
+  current = id;
+  let tab = null;
+  rail.querySelectorAll('a').forEach(t => { const on = t.dataset.cat === id; t.toggleAttribute('aria-current', on); if (on) tab = t; });
+  const line = rail.querySelector('i');
+  line.style.opacity = tab ? 1 : 0;
+  if (!tab) return;
+  line.style.width = `${tab.offsetWidth}px`; line.style.transform = `translateX(${tab.offsetLeft}px)`;
+  rail.scrollTo({ left: tab.offsetLeft - (rail.clientWidth - tab.offsetWidth) / 2, behavior: calm.matches ? 'instant' : 'smooth' });
 }
-function openCat(cat) {
-  state.cat = cat; state.q = ''; find.value = '';
-  writeURL(true); render(); centreRail(); toResults();
+const barBottom = () => $('hdr').offsetHeight + $('bar').offsetHeight;
+function spy() {
+  if (!chapters.length || held > Date.now()) return;
+  const at = barBottom() + innerHeight * 0.22;
+  let on = chapters[0];
+  for (const c of chapters) if (c.getBoundingClientRect().top <= at) on = c;
+  mark(on.dataset.ch);
+  state.cat = scrollY > 80 && chapters[0].getBoundingClientRect().top <= at ? on.dataset.ch : '';
+  clearTimeout(spy.t); spy.t = setTimeout(writeURL, 250);
 }
+let tick = false;
+addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; spy(); }); } }, { passive: true });
+addEventListener('scrollend', () => { if (held) { held = 0; spy(); } });
+addEventListener('resize', () => { const c = current; current = null; if (c) mark(c); });
+document.fonts?.ready.then(() => { const c = current; current = null; if (c) mark(c); });
+
+function goTo(id, smooth) {
+  const el = $(`ch-${id}`); if (!el) return;
+  smooth = smooth && !calm.matches;
+  held = smooth ? Date.now() + 1200 : 0;
+  mark(id); state.cat = id; writeURL();
+  scrollTo({ top: el.getBoundingClientRect().top + scrollY - barBottom() + 1, behavior: smooth ? 'smooth' : 'instant' });
+}
+function clearSearch() { state.q = find.value = ''; writeURL(); render(); }
 
 document.addEventListener('click', e => {
-  const c = e.target.closest('button[data-cat]'); if (c) { openCat(c.dataset.cat); return; }
-  const d = e.target.closest('button[data-diet]'); if (d) { state.diet = d.dataset.diet; writeURL(); render(); return; }
-  if (e.target.closest('[data-reset]')) { state.diet = 'all'; openCat('all'); }
+  const c = e.target.closest('a[data-cat]');
+  if (c && !e.metaKey && !e.ctrlKey) {
+    e.preventDefault();
+    const id = c.dataset.cat, far = Math.abs(($(`ch-${id}`)?.getBoundingClientRect().top) ?? 9e9) > innerHeight * 3;
+    if (state.q) clearSearch();
+    goTo(id, !far); $(`t-${id}`)?.focus({ preventScroll: true });
+    return;
+  }
+  const d = e.target.closest('button[data-diet]');
+  if (d) { const keep = scrollY > 80 && current; state.diet = d.dataset.diet; render(); if (keep) goTo(keep); writeURL(); return; }
+  if (e.target.closest('[data-reset]')) { state.diet = 'all'; clearSearch(); }
 });
-find.addEventListener('input', () => { state.q = find.value; writeURL(); render(); toResults(); });
+find.addEventListener('input', () => { state.q = find.value; state.cat = ''; render(); writeURL(); });
 find.form.addEventListener('submit', e => { e.preventDefault(); find.blur(); });
-clear.addEventListener('click', () => { state.q = find.value = ''; writeURL(); render(); find.focus(); });
-addEventListener('popstate', () => { readURL(); render(); centreRail(); });
+clear.addEventListener('click', () => { clearSearch(); find.focus(); });
+$('toFind').addEventListener('click', () => { scrollTo({ top: 0, behavior: 'instant' }); find.focus({ preventScroll: true }); });
 
 const openOrder = location.hash === '#order';
-readURL(); if (openOrder) writeURL();
-render(); centreRail();
-if (openOrder) document.dispatchEvent(new CustomEvent('order:open'));
+history.scrollRestoration = 'manual';
+readURL();
+const start = state.cat;
+render();
+if (start && !state.q) goTo(start);
+if (openOrder) { writeURL(); document.dispatchEvent(new CustomEvent('order:open')); }

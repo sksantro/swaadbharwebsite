@@ -26,7 +26,7 @@ export function initHero({ reduceMotion }) {
     const pos = `left:${pct(x, BW)};top:${pct(y, BH)};width:${pct(w, BW)};height:${pct(h, BH)}`;
     const href = c.wa ? waLink(MESSAGES[c.wa]) : (c.target || '#');
     const ext = c.wa ? ' target="_blank" rel="noopener"' : '';
-    return `<a class="bn-cta" href="${href}"${ext} style="${pos}" aria-label="${esc(c.label)}"></a>`;
+    return `<a class="bn-cta${c.cover ? ' cover' : ''}" href="${href}"${ext} style="${pos}" aria-label="${esc(c.label)}">${c.cover ? `${esc(c.label)} →` : ''}</a>`;
   }
   hero.classList.add('banners');
   document.documentElement.classList.add('hero-banners');
