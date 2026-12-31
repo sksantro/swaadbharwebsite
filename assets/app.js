@@ -1,12 +1,13 @@
 /* Swaadbhar Kitchen — landing page entry point */
-import { RESTAURANT, MESSAGES, HERO_SLIDES, MAP_CREDIT, waLink, telLink, directionsLink, mapEmbedSrc } from './config.js';
-import { initHero } from './hero.js';
+import { RESTAURANT, MESSAGES, MAP_CREDIT, waLink, telLink, directionsLink, mapEmbedSrc } from './config.js';
+import { initStage } from './stage.js';
+import { initSignature } from './signature.js';
 import { initOdishaMap } from './map.js';
 import { initNavigation } from './nav.js';
 import { createBasket } from './basket.js';
 import { initBasketPanel } from './basket-panel.js';
-import { bindCards, dishesHTML } from './dish-card.js';
-import { AISLES, CATALOG, HOME_CHAPTERS, HOME_PICKS, byId } from './catalog.js';
+import { bindCards } from './dish-card.js';
+import { AISLES, CATALOG, HOME_CHAPTERS } from './catalog.js';
 import { DISTRICT_FOOD } from './odisha-food.js';
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -17,13 +18,17 @@ const basket = createBasket();
 initNavigation({ basket });
 initBasketPanel({ panel: document.getElementById('basket'), bar: document.getElementById('basketBar'), basket });
 
-/* ---- order from here: chapters of the menu and a first set of dishes ---- */
-document.getElementById('chapters').innerHTML = HOME_CHAPTERS.map(id => AISLES.find(a => a.id === id)).map(a =>
-  `<a href="/marketplace/?cat=${a.id}"><img src="${a.image}" alt="" loading="lazy" decoding="async"><span>${esc(a.label)}</span></a>`).join('');
-const picks = document.getElementById('picks');
-picks.innerHTML = dishesHTML(HOME_PICKS.map(byId).filter(Boolean), basket);
-bindCards(picks, basket);
+/* ---- the moving banner, categories and signature dishes ---- */
+initStage(document.getElementById('home'), { basket });
+bindCards(document.getElementById('home'), basket);
+document.getElementById('chapters').innerHTML = HOME_CHAPTERS.map(([id, cut], i) =>
+  `<a href="/marketplace/?cat=${id}" style="--i:${i}"><span><img src="/assets/cut/${cut}.webp" alt="" loading="lazy" decoding="async"></span><b>${esc(AISLES.find(a => a.id === id).label)}</b></a>`).join('');
+const sig = document.getElementById('signature');
+initSignature(sig, basket);
+bindCards(sig, basket);
 document.getElementById('dishCount').textContent = CATALOG.length;
+const names = CATALOG.filter((d, i) => i % 5 === 0).slice(0, 14).map(d => `<span>${esc(d.name)}</span>`).join('');
+document.getElementById('tape').innerHTML = `<div>${names}</div><div>${names}</div>`;
 
 /* ---- shared links ---- */
 document.querySelectorAll('[data-logo]').forEach(img => img.src = RESTAURANT.logo);
@@ -51,11 +56,9 @@ if (RESTAURANT.instagramUrl) { const ig = document.getElementById('igLink'); ig.
 
 /* ---- credits (required by the photo and map licences) ---- */
 const photoCredits = [
-  ...HERO_SLIDES.filter(s => s.image.author).map(s => `${esc(s.image.alt)}: <a href="${s.image.page}" target="_blank" rel="noopener">${esc(s.image.author)}</a>, <a href="${s.image.licenseUrl}" target="_blank" rel="noopener">${esc(s.image.license)}</a>, via ${esc(s.image.source || 'Wikimedia Commons')}`),
   ...Object.values(DISTRICT_FOOD).filter(s => s.image).map(s => `${esc(s.dish)}: <a href="${s.image.page}" target="_blank" rel="noopener">${esc(s.image.credit)}</a>, ${esc(s.image.license)}, via Wikimedia Commons`)
 ];
 document.getElementById('credits').innerHTML =
   `${photoCredits.join('<br>')}<br>Dish photos are representative.<br>${esc(MAP_CREDIT)}. <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoboundaries.org</a>`;
 
-initHero({ reduceMotion });
 initOdishaMap();

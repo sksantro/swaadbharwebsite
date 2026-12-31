@@ -45,28 +45,14 @@ export const NAV = [
 ];
 
 
-/* Landing banners. Four are finished artwork with the button drawn into the image:
-   `cta.box` is that button's position in the 2048x768 artwork ([x, y, width, height] px),
-   and a real link is laid exactly over it. The two festive photos carry live text instead. */
-const BN = name => ({ src: `assets/banner-${name}.jpg` });
-export const BANNER_SIZE = [2048, 768];
-export const HERO_SLIDES = [
-  { id: 'sweet', banner: true, image: { ...BN('sweet-cravings'), alt: 'Sweet cravings? Let\u2019s have a Rasogola! Rasagola in a brass bowl with Chhena Poda' },
-    cta: { label: 'Discover our desserts', box: [230, 535, 610, 102], cover: true, target: '/marketplace/?cat=sweets' } },
-  { id: 'odisha', banner: true, image: { ...BN('taste-of-odisha'), alt: 'The taste of Odisha: from street favourites to traditional classics. Dahibara with Chhena Poda and Kheeri' },
-    cta: { label: 'Explore Odia specials', box: [170, 558, 608, 100], target: '/marketplace/?cat=odia' } },
-  { id: 'celebration', banner: true, image: { ...BN('celebration'), alt: 'Planning a celebration? Birthdays, anniversaries, family gatherings, office lunch and house parties' },
-    cta: { label: 'Enquire for party orders', box: [206, 547, 586, 96], target: '/celebrate/' } },
-  { id: 'odia', banner: true, image: { ...BN('odia-flavours'), alt: 'Authentic Odia flavours on your plate: breakfast, lunch, dinner and fast food' },
-    cta: { label: 'Explore our food', box: [293, 604, 499, 91], target: '/marketplace/' } },
-  { id: 'feast', anchor: 'right', title: 'Every occasion,', accent: 'well fed.',
-    text: 'Breakfast, lunch, dinner, family meals, office lunches and party orders.',
-    image: { ...BN('festive-feast'), alt: 'A festive spread of fish fry, chicken curry, biryani, dal and rasagola' },
-    ctas: [{ label: 'Plan a party order', target: '/celebrate/', style: 'red', arrow: true }, { label: 'Visit Us', target: '#visit', style: 'ghost' }] },
-  { id: 'season', anchor: 'right', title: 'Food that feels', accent: 'familiar.',
-    text: 'Fresh breakfast, comforting meals, evening cravings and food made with care.',
-    image: { ...BN('festive-season'), alt: 'Chicken curry, biryani, raita and fish fry on a festive table' },
-    ctas: [{ label: 'Open the marketplace', target: '/marketplace/', style: 'red', arrow: true }, { label: 'WhatsApp Us', wa: 'general', style: 'ghost' }] }
+/* The moving banner. Each scene is one dish: `cut` is its cut-out in assets/cut/, `title` breaks at |,
+   `hot` adds steam, `garnish` is what falls when it arrives (leaf, coriander, petal, pista). */
+export const SCENES = [
+  { dish: 'chicken-curry', cut: 'chicken', title: 'Slow spice.|Big flavour.', text: 'Chicken curry in a deep, red gravy.', word: 'chicken curry?', hot: true, garnish: ['coriander'] },
+  { dish: 'dahibara-aloodam', cut: 'dahibara', title: 'Odisha,|on your plate.', text: 'Lentil bara soaked in spiced curd, with potato aloodam.', word: 'dahibara?', garnish: ['coriander'] },
+  { dish: 'chicken-dum-biryani', cut: 'biryani', title: 'Lift the lid.|It\u2019s biryani.', text: 'Fragrant rice and spiced chicken, made to satisfy.', word: 'biryani?', hot: true, garnish: ['coriander', 'leaf'] },
+  { dish: 'rasogola', cut: 'rasogola', title: 'Save room|for rasogola.', text: 'Soft chhena balls in light sugar syrup.', word: 'rasogola?', garnish: ['petal', 'pista'] },
+  { dish: 'palak-paneer', cut: 'palak', title: 'Go green.|Go creamy.', text: 'Soft paneer in a rich palak gravy.', word: 'palak paneer?', hot: true, garnish: ['coriander', 'leaf'] }
 ];
 
 /* Meal plans: each one starts a WhatsApp enquiry (Marketplace, bottom of the page) */

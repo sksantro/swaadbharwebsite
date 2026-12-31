@@ -27,7 +27,7 @@ export function initNavigation({ basket = createBasket() } = {}) {
   }
 
   let tick = false;
-  const update = () => { tick = false; hdr.classList.toggle('solid', scrollY > 40 || document.documentElement.matches('.hero-banners, .solid-hdr')); };
+  const update = () => { tick = false; hdr.classList.toggle('solid', scrollY > 40 || document.documentElement.matches('.solid-hdr')); };
   addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
   update();
 }

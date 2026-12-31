@@ -36,12 +36,29 @@ export function dishesHTML(list, basket) {
   return (shot.length ? `<div class="tiles">${draw(shot, tileHTML)}</div>` : '') + (named.length ? `<div class="lines">${draw(named, lineHTML)}</div>` : '');
 }
 
+/** The dish hops from where it was tapped into the order button in the header. */
+function flyToOrder(button) {
+  const to = document.getElementById('hdrOrder'), card = button.closest('.dc');
+  if (!to || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const pic = card.querySelector('img') || (card.closest('.stage')?.querySelector('.od[data-slot="0"] img'));
+  if (!pic) return;
+  const a = pic.getBoundingClientRect(), z = to.getBoundingClientRect(), w = Math.min(a.width, 220), h = w * a.height / a.width;
+  const f = new Image(); f.src = pic.src; f.className = 'flyer'; f.alt = '';
+  Object.assign(f.style, { width: `${w}px`, height: `${h}px`, objectFit: pic.closest('.ph') ? 'cover' : 'contain', left: `${a.left + (a.width - w) / 2}px`, top: `${a.top + (a.height - h) / 2}px` });
+  document.body.append(f);
+  const dx = z.left + z.width / 2 - a.left - a.width / 2, dy = z.top + z.height / 2 - a.top - a.height / 2;
+  f.animate([{ transform: 'none' }, { transform: `translate(${dx * .4}px,${dy * .55 - 90}px) scale(.7) rotate(-14deg)`, offset: .45 }, { transform: `translate(${dx}px,${dy}px) scale(.08) rotate(30deg)`, opacity: .6 }],
+    { duration: 720, easing: 'cubic-bezier(.4,0,.3,1)' }).finished.finally(() => f.remove());
+  to.animate([{ transform: 'none' }, { transform: 'scale(1.14)' }, { transform: 'none' }], { duration: 360, delay: 640, easing: 'ease-out' });
+}
+
 /** Taps on + and −, and keeping every copy of a dish on the page in step with the order. */
 export function bindCards(root, basket) {
   root.addEventListener('click', e => {
     const b = e.target.closest('[data-inc],[data-dec]');
     if (!b) return;
-    b.dataset.dec ? basket.remove(b.dataset.dec) : basket.add(b.dataset.inc);
+    if (b.dataset.dec) { basket.remove(b.dataset.dec); return; }
+    flyToOrder(b); basket.add(b.dataset.inc);
   });
   basket.subscribe(change => {
     root.querySelectorAll(change.id ? `.dc[data-id="${change.id}"]` : '.dc').forEach(card => {

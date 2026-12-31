@@ -49,12 +49,13 @@ export const PHOTOS = {
   'rasogola': D('rasogola'), 'chhena-poda': D('chhena-poda')
 };
 
-/* The chapters pictured on the home page. */
-export const HOME_CHAPTERS = ['odia', 'biryani', 'chicken', 'paneer', 'starters', 'sweets'];
+/* Category tiles on the home page: [chapter id, cut-out in assets/cut/]. */
+export const HOME_CHAPTERS = [['odia', 'dahibara'], ['biryani', 'biryani'], ['chicken', 'copper-chicken'], ['mutton-fish', 'fish-fry'],
+  ['paneer', 'palak'], ['rice-dal', 'dalma'], ['starters', 'chilli-chicken'], ['sweets', 'rasogola']];
 
-/* The dishes shown on the home page, ready to add. Any dish ids from the menu. */
-export const HOME_PICKS = ['chicken-dum-biryani', 'dahibara-aloodam', 'chicken-kasa', 'fish-besara', 'dalma',
-  'paneer-do-pyaza', 'veg-hakka-noodles', 'chilli-chicken', 'rasogola', 'chhena-poda'];
+/* The signature dishes that move across the home page: [dish id, cut-out in assets/cut/, a line for dishes without a description]. */
+export const SIGNATURE = [['dahibara-aloodam', 'dahibara'], ['chicken-dum-biryani', 'biryani', 'Fragrant rice and spiced chicken.'], ['rasogola', 'rasogola'], ['handi-chicken', 'copper-chicken', 'Chicken on the bone in a thick masala gravy.'],
+  ['palak-paneer', 'palak', 'Soft paneer in a rich palak gravy.'], ['fish-oil-fry', 'fish-fry', 'Fish fried crisp, with lime and onion.'], ['chhena-poda', 'chhena-poda'], ['chicken-curry', 'chicken', 'Chicken curry in a deep, red gravy.'], ['dalma', 'dalma'], ['chilli-chicken', 'chilli-chicken', 'Hot, saucy and Indo-Chinese.']];
 
 export const DIETS = {
   veg: { label: 'Veg' },

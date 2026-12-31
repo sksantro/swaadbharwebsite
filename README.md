@@ -1,6 +1,6 @@
 # Swaadbhar Kitchen — website
 
-Two places: **Home** (banners, quick order, Odisha atlas, Visit Us) and the **Marketplace** (`/marketplace/`, the whole menu in chapters, with one-tap Add and a single WhatsApp order). The party planner lives at `/celebrate/`; the old `/eat/` address forwards to the Marketplace. Plain HTML, CSS and JavaScript modules: no build step, no dependencies.
+Two places: **Home** (moving banner, categories, signature dishes, Odisha atlas, Visit Us) and the **Marketplace** (`/marketplace/`, the whole menu in chapters, with one-tap Add and a single WhatsApp order). The party planner lives at `/celebrate/`; the old `/eat/` address forwards to the Marketplace. Plain HTML, CSS and JavaScript modules: no build step, no dependencies.
 
 ## Run locally
 
@@ -19,12 +19,15 @@ Every push to `main` deploys to Vercel through `.github/workflows/deploy.yml`.
 
 | File | What it holds |
 |---|---|
-| `assets/config.js` | **Edit this one.** Phone, WhatsApp, address, opening hours, Instagram, navigation, WhatsApp messages, hero slides, meal plans |
+| `assets/config.js` | **Edit this one.** Phone, WhatsApp, address, opening hours, Instagram, navigation, WhatsApp messages, moving banner scenes (`SCENES`), meal plans |
 | `assets/odisha-food.js` | Food record for each of the 30 districts: dish, story, photo, sources, verification status, availability |
-| `assets/catalog.js` | **The menu.** Dishes, marketplace categories (`AISLES`), dish photos (`PHOTOS`) and the home page picks (`HOME_PICKS`) |
+| `assets/catalog.js` | **The menu.** Dishes, marketplace categories (`AISLES`), dish photos (`PHOTOS`), home page categories (`HOME_CHAPTERS`) and the moving signature dishes (`SIGNATURE`) |
 | `assets/market.js`, `assets/market.css` | Marketplace page: chapters, the bar that follows the scroll, search, veg filter; styles for dishes and the order panel |
 | `assets/dish-card.js`, `assets/basket.js`, `assets/basket-panel.js` | Dish tile and menu line, the order itself, and the order panel (shared by Home and Marketplace) |
-| `assets/hero.js` | Hero slider |
+| `assets/stage.js`, `assets/steam.js`, `assets/garnish.js` | Moving banner: dishes on the Konark wheel, steam, falling leaves and garnish |
+| `assets/signature.js` | The row of signature dishes that moves by itself |
+| `assets/stage.css` | Styles and motion for the banner and the home page |
+| `assets/cut/` | Dishes cut out of the kitchen's own banners, on a transparent background (WebP) |
 | `assets/map.js` | Odisha atlas: map drawing, hover intent, click/tap lock, keyboard navigation |
 | `assets/story-panel.js` | The food-story panel beside (desktop) or below (mobile) the map |
 | `assets/app.js` | Header, Visit Us section, footer credits, page start-up |
@@ -40,6 +43,8 @@ Every push to `main` deploys to Vercel through `.github/workflows/deploy.yml`.
 - **A dish is on the menu** (`assets/odisha-food.js`): set `availableAtRestaurant: true`; the button changes to "Ask About This Dish".
 - **A district in review** (`status: 'review'`: Boudh, Jagatsinghpur, Jajpur, Jharsuguda, Malkangiri, Nuapada, Subarnapur): once a dish is confirmed by a reliable source, fill in the record like the others and set `status: 'verified'` (or `'regional'` for a tradition shared across a region). Until then the map shows "story in review" and publishes nothing.
 - **Add a dish photo** (`assets/catalog.js`): save a 4:3 photo in `assets/dishes/` and add `'dish-id': D('file-name')` to `PHOTOS`. Dishes without one are listed by name.
+
+Everything that moves stops for visitors who ask their device for reduced motion, and the banner and signature row have a pause button.
 
 ## Data and photo credits
 

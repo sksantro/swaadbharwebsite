@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" class="hero-banners">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Swaadbhar Kitchen · Fresh. Tasty. Everyday. | Balkampet, Hyderabad</title>
 <meta name="description" content="Swaadbhar Kitchen in ShivBagh, Balkampet, Hyderabad. Everyday breakfast, meals, curries and fast food, with flavours from Odisha. WhatsApp +91 95733 15703.">
-<meta name="theme-color" content="#130C09">
+<meta name="theme-color" content="#2A0A0E">
 <meta property="og:title" content="Swaadbhar Kitchen · Fresh. Tasty. Everyday.">
 <meta property="og:description" content="Food that feels familiar, with flavours from Odisha. Balkampet, Hyderabad.">
 <link rel="icon" href="assets/logo.webp" type="image/webp">
@@ -13,11 +13,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://upload.wikimedia.org">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/banner-sweet-cravings.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/assets/cut/chicken.webp">
 <link rel="stylesheet" href="assets/app.css">
 <link rel="stylesheet" href="assets/atlas.css">
 <link rel="stylesheet" href="assets/nav.css">
+<link rel="stylesheet" href="assets/stage.css">
 <link rel="stylesheet" href="assets/market.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"Swaadbhar Kitchen","telephone":"+91 95733 15703","url":"https://www.swaadbharkitchen.com","address":{"@type":"PostalAddress","streetAddress":"35, Shivbagh Colony Road, near Bhaskara Physiotherapy Clinic, ShivBagh, Balkampet","addressLocality":"Hyderabad","addressRegion":"Telangana","postalCode":"500016","addressCountry":"IN"}}
@@ -37,26 +38,42 @@
 </header>
 
 <main>
-  <!-- 1 · Hero slider -->
-  <section class="hero" id="home" aria-roledescription="carousel" aria-label="Welcome to Swaadbhar Kitchen">
-    <div class="slides" id="slides"></div>
-    <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
-    <button class="hc-btn hc-prev" id="prev" type="button" aria-label="Previous slide"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
-    <button class="hc-btn hc-next" id="next" type="button" aria-label="Next slide"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
-    <div class="dots" id="dots" role="tablist" aria-label="Choose slide"></div>
+  <!-- 1 · Moving banner -->
+  <section class="stage" id="home" aria-label="From the kitchen">
+    <h1 class="sr-only">Swaadbhar Kitchen, Odia and everyday Indian food in Balkampet, Hyderabad</h1>
+    <canvas class="garnish" aria-hidden="true"></canvas>
+    <div class="orbit"></div>
+    <div class="st-body">
+      <div class="st-copy"></div>
+    </div>
+    <div class="st-foot">
+      <button class="st-hold" type="button"><i></i></button>
+      <div class="st-picks" role="group" aria-label="Choose a dish"></div>
+    </div>
   </section>
 
   <!-- 2 · Order from here -->
   <section class="quick" id="ourFood" aria-labelledby="quick-t">
-    <header>
-      <h2 id="quick-t">From our kitchen, <em>to your table.</em></h2>
-      <a class="btn btn-gold" href="/marketplace/"><span>See all <b id="dishCount">120+</b> dishes</span><svg class="btn-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <svg class="arch" viewBox="0 0 240 46" aria-hidden="true"><path d="M0 46C70 46 104 34 120 0c16 34 50 46 120 46Z" fill="currentColor"/></svg>
+    <header class="q-head">
+      <h2 id="quick-t">Pick a <em>craving</em></h2>
+      <a class="q-all" href="/marketplace/">See all <b id="dishCount">120+</b> dishes<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </header>
-    <nav class="chapters" id="chapters" aria-label="Menu chapters"></nav>
-    <div id="picks"></div>
-    <a class="party" href="/celebrate/">
-      <img src="assets/banner-festive-season.jpg" alt="" width="1600" height="600" loading="lazy" decoding="async">
-      <span><b>Feeding a crowd?</b>Birthdays, office lunches and family gatherings, with a menu planned for you.<em>Plan a party order<svg aria-hidden="true"><use href="#i-arrow"/></svg></em></span>
+    <nav class="cats" id="chapters" aria-label="Menu categories"></nav>
+
+    <section class="sig" id="signature" aria-labelledby="sig-t">
+      <header class="q-head">
+        <h2 id="sig-t">Our <em>signature</em> dishes</h2>
+        <div class="sg-ctl"><button type="button" data-by="-1" aria-label="Previous dish"><svg aria-hidden="true"><use href="#i-left"/></svg></button><button class="sg-hold" type="button" aria-label="Pause the moving dishes"><i></i></button><button type="button" data-by="1" aria-label="Next dish"><svg aria-hidden="true"><use href="#i-right"/></svg></button></div>
+      </header>
+      <div class="sg-box"><div class="sg-row"></div></div>
+    </section>
+
+    <div class="tape" aria-hidden="true"><div class="tape-in" id="tape"></div></div>
+
+    <a class="feast" href="/celebrate/">
+      <span><b>Feeding a <em>crowd?</em></b>Birthdays, office lunches and family gatherings, with a menu planned for you.<strong class="btn">Plan a party order<svg class="btn-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></strong></span>
+      <img src="/assets/cut/buffet.webp" alt="" loading="lazy" decoding="async">
     </a>
   </section>
 

@@ -6,6 +6,7 @@ import { createBasket } from './basket.js';
 import { initBasketPanel } from './basket-panel.js';
 import { AISLES, AISLE_ALIASES, CATALOG, aisleDishes, sectionOf } from './catalog.js';
 import { bindCards, dishesHTML, esc } from './dish-card.js';
+import { initStage } from './stage.js';
 
 const $ = id => document.getElementById(id);
 const basket = createBasket();
@@ -19,6 +20,7 @@ $('plans').innerHTML = MEAL_PLANS.map(p =>
 const rail = $('rail'), out = $('results'), find = $('find'), diet = $('diet'), clear = $('findClear');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 bindCards(out, basket);
+initStage($('stage'), { basket, onScene: s => { $('word').innerHTML = `<span class="ln"><span style="--i:0">${esc(s.word)}</span></span>`; } });
 initBasketPanel({ panel: $('basket'), bar: $('basketBar'), basket });
 
 /* ---- state, mirrored in the address so a chapter or a search can be shared ---- */
@@ -87,7 +89,7 @@ function mark(id) {
   const line = rail.querySelector('i');
   line.style.opacity = tab ? 1 : 0;
   if (!tab) return;
-  line.style.width = `${tab.offsetWidth}px`; line.style.transform = `translateX(${tab.offsetLeft}px)`;
+  line.style.width = `${tab.offsetWidth + 32}px`; line.style.transform = `translateX(${tab.offsetLeft - 16}px)`;
   rail.scrollTo({ left: tab.offsetLeft - (rail.clientWidth - tab.offsetWidth) / 2, behavior: calm.matches ? 'instant' : 'smooth' });
 }
 const barBottom = () => $('hdr').offsetHeight + $('bar').offsetHeight;
@@ -138,5 +140,12 @@ history.scrollRestoration = 'manual';
 readURL();
 const start = state.cat;
 render();
-if (start && !state.q) goTo(start);
+if (start && !state.q) {
+  goTo(start);
+  // late fonts move the page: land on the chapter again, unless the visitor has already moved on
+  let mine = true;
+  for (const t of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(t, () => { mine = false; }, { once: true, passive: true });
+  const again = () => { if (mine) goTo(start); };
+  document.fonts?.ready.then(again); addEventListener('load', again, { once: true });
+}
 if (openOrder) { writeURL(); document.dispatchEvent(new CustomEvent('order:open')); }
