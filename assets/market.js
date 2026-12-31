@@ -5,7 +5,7 @@ import { initNavigation } from './nav.js';
 import { createBasket } from './basket.js';
 import { initBasketPanel } from './basket-panel.js';
 import { AISLES, AISLE_ALIASES, CATALOG, aisleDishes, sectionOf } from './catalog.js';
-import { bindCards, dishesHTML, esc } from './dish-card.js';
+import { bindCards, dishesHTML, esc, openInView } from './dish-card.js';
 import { initStage } from './stage.js';
 
 const $ = id => document.getElementById(id);
@@ -19,7 +19,7 @@ $('plans').innerHTML = MEAL_PLANS.map(p =>
 
 const rail = $('rail'), out = $('results'), find = $('find'), diet = $('diet'), clear = $('findClear');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-bindCards(out, basket);
+bindCards(out, basket); openInView(out);
 initStage($('stage'), { basket, onScene: s => { $('word').innerHTML = `<span class="ln"><span style="--i:0">${esc(s.word)}</span></span>`; } });
 initBasketPanel({ panel: $('basket'), bar: $('basketBar'), basket });
 

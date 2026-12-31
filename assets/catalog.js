@@ -31,7 +31,7 @@ export const AISLES = [
 export const AISLE_ALIASES = { evening: 'snacks', fastfood: 'chinese', desserts: 'sweets' };
 
 /* Dish pictures: cut-outs on a transparent background in assets/cut/, taken from Swaadbhar's own banners
-   and party pictures. A dish without an honest match is served as a covered handi instead.
+   and party pictures. A dish without an honest match opens to steam instead.
    Add a line here for every new picture: 'dish-id': 'file' for assets/cut/file.webp */
 export const CUTS = {
   'dahibara-aloodam': 'dahibara', 'chicken-dum-biryani': 'biryani', 'chicken-65-biryani': 'handi',

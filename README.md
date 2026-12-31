@@ -42,7 +42,7 @@ Every push to `main` deploys to Vercel through `.github/workflows/deploy.yml`.
 - **Instagram**: set `instagramUrl` and the footer link appears.
 - **A dish is on the menu** (`assets/odisha-food.js`): set `availableAtRestaurant: true`; the button changes to "Ask About This Dish".
 - **A district in review** (`status: 'review'`: Boudh, Jagatsinghpur, Jajpur, Jharsuguda, Malkangiri, Nuapada, Subarnapur): once a dish is confirmed by a reliable source, fill in the record like the others and set `status: 'verified'` (or `'regional'` for a tradition shared across a region). Until then the map shows "story in review" and publishes nothing.
-- **Add a dish picture** (`assets/catalog.js`): save the dish on a transparent background as `assets/cut/file.webp` and add `'dish-id': 'file'` to `CUTS`. Dishes without one are shown as a covered handi.
+- **Add a dish picture** (`assets/catalog.js`): save the dish on a transparent background as `assets/cut/file.webp` and add `'dish-id': 'file'` to `CUTS`. Every dish waits in a closed pot that opens on hover (on phones, as it reaches the middle of the screen); a dish without a picture opens to steam.
 
 Everything that moves stops for visitors who ask their device for reduced motion, and the banner and signature row have a pause button.
 

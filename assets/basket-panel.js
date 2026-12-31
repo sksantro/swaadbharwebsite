@@ -4,6 +4,17 @@
 import { dietIcon, esc, stepperHTML } from './dish-card.js';
 import { cutSrc } from './catalog.js';
 
+/* a brass thali from above: beaten rim, a ring of petals, and three empty katoris waiting to be filled */
+const turn = (n, f) => Array.from({ length: n }, (_, i) => f(i * 360 / n)).join('');
+const PLATE = `<svg viewBox="-100 -100 200 200"><defs>
+  <radialGradient id="th-w" cx=".38" cy=".3" r=".85"><stop stop-color="#FFE9B0"/><stop offset=".45" stop-color="#DFA94C"/><stop offset="1" stop-color="#8F5716"/></radialGradient>
+  <linearGradient id="th-r" x1=".15" y1="0" x2=".85" y2="1"><stop stop-color="#FFEFC2"/><stop offset=".3" stop-color="#C98B32"/><stop offset=".55" stop-color="#F2CB7A"/><stop offset="1" stop-color="#7A450F"/></linearGradient>
+  <radialGradient id="th-k" cx=".5" cy=".62" r=".6"><stop stop-color="#E9B95F"/><stop offset=".75" stop-color="#8A5215"/><stop offset="1" stop-color="#5E340A"/></radialGradient></defs>
+  <circle r="98" fill="url(#th-r)"/><circle r="84" fill="#7A450F"/><circle r="81.5" fill="url(#th-w)"/>
+  ${turn(28, a => `<circle cy="-91" r="2.4" fill="#7A450F" opacity=".55" transform="rotate(${a})"/>`)}
+  <g fill="none" stroke="#8F5716" stroke-width="1.3" opacity=".6"><circle r="72"/><circle r="15"/>${turn(8, a => `<path d="M0-15Q7-25 0-34-7-25 0-15" transform="rotate(${a})"/>`)}</g>
+  <g class="kats">${turn(3, a => `<g transform="rotate(${a}) translate(0 -43)"><circle cy="3" r="25" fill="#3A1C04" opacity=".32"/><circle r="24" fill="url(#th-r)"/><circle r="19.5" fill="url(#th-k)"/></g>`)}</g></svg>`;
+
 export function initBasketPanel({ panel, bar, basket }) {
   panel.innerHTML = `
     <div class="eb-head">
@@ -21,7 +32,7 @@ export function initBasketPanel({ panel, bar, basket }) {
       <button class="eb-clear" type="button">Clear all</button>
     </div>`;
   panel.setAttribute('aria-labelledby', 'ebTitle');
-  bar.innerHTML = `<button class="eb-open" type="button" aria-haspopup="dialog"><span class="thali" aria-hidden="true"></span><span class="eb-bar-txt"></span><span class="eb-bar-go">View order<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></button>`;
+  bar.innerHTML = `<button class="eb-open" type="button" aria-haspopup="dialog"><span class="thali" aria-hidden="true">${PLATE}<b></b></span><span class="eb-bar-txt"></span><span class="eb-bar-go">View order<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></button>`;
 
   const lines = panel.querySelector('.eb-lines'), count = panel.querySelector('.eb-count');
   const send = panel.querySelector('.eb-send'), note = panel.querySelector('textarea');
@@ -30,7 +41,7 @@ export function initBasketPanel({ panel, bar, basket }) {
   note.value = basket.note;
 
   const always = document.body.classList.contains('page-market'); // the empty thali invites on the menu page
-  const thali = bar.querySelector('.thali');
+  const thali = bar.querySelector('.thali b');
   /* the last six dishes sit in a ring; one that stays keeps its element, so only a new one drops in */
   function drawThali(ls) {
     const show = ls.slice(-6), R = show.length > 1 ? 27 : 0;
