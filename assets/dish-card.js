@@ -1,7 +1,7 @@
-/* A dish on the page: a photo tile, or a menu line when there is no photo. Both carry the
-   veg mark and a one-tap Add that turns into − 1 +.
+/* A dish on the page: a card in its chapter's colour with the food breaking out of the frame, or a
+   covered handi when there is no picture yet. Tap the food or Add; Add turns into − 1 +.
    Shared by the home page, the marketplace and the order panel. */
-import { DIETS, PHOTOS, availability, byId } from './catalog.js';
+import { DIETS, availability, byId, cutSrc } from './catalog.js';
 
 export const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -18,36 +18,40 @@ export function stepperHTML(dish, qty) {
 const actHTML = (dish, qty) => availability(dish.id) === 'not-today'
   ? '<span class="act"><span class="off">Not today</span></span>' : `<span class="act">${stepperHTML(dish, qty)}</span>`;
 
-const tileHTML = (dish, qty) => `<article class="dc tile${qty ? ' in-order' : ''}" data-id="${dish.id}">
-    <div class="ph"><img src="${PHOTOS[dish.id]}" alt="" width="520" height="390" loading="lazy" decoding="async">${actHTML(dish, qty)}</div>
-    <h3>${dietIcon(dish.diet)}${esc(dish.name)}</h3>
-    ${dish.desc ? `<p>${esc(dish.desc)}</p>` : ''}
-  </article>`;
+/* a brass handi with its lid on, for dishes that have no picture yet */
+const POT = `<svg class="pot" viewBox="0 0 240 190" aria-hidden="true"><defs>
+  <linearGradient id="br" x1="0" x2="1"><stop stop-color="#6B3A12"/><stop offset=".22" stop-color="#E8B057"/><stop offset=".4" stop-color="#B9752A"/><stop offset=".72" stop-color="#8A4C17"/><stop offset=".9" stop-color="#D99A45"/><stop offset="1" stop-color="#5E300D"/></linearGradient></defs>
+  <path d="M22 96C22 160 62 184 120 184s98-24 98-88Z" fill="url(#br)"/><path d="M30 124c30 14 150 14 180 0M42 146c34 13 122 13 156 0" fill="none" stroke="#5E300D" stroke-opacity=".5" stroke-width="2"/>
+  <ellipse cx="120" cy="96" rx="106" ry="20" fill="#5E300D"/><ellipse cx="120" cy="95" rx="96" ry="15" fill="#2A0A0E"/>
+  <g class="lid"><path d="M18 92C24 52 66 32 120 32s96 20 102 60c-30 19-174 19-204 0Z" fill="url(#br)"/><path d="M36 74c36 14 132 14 168 0M62 52c28 9 88 9 116 0" fill="none" stroke="#5E300D" stroke-opacity=".5" stroke-width="2"/><path d="M112 32c-2-8-8-8-8-16a16 14 0 0 1 32 0c0 8-6 8-8 16Z" fill="url(#br)"/></g></svg>`;
 
-const lineHTML = (dish, qty) => `<article class="dc line${qty ? ' in-order' : ''}" data-id="${dish.id}">
-    <h3>${dietIcon(dish.diet)}${esc(dish.name)}</h3><i class="lead" aria-hidden="true"></i>${actHTML(dish, qty)}
-    ${dish.desc ? `<p>${esc(dish.desc)}</p>` : ''}
+const cardHTML = (dish, qty) => {
+  const src = cutSrc(dish.id), [a, ...rest] = dish.name.split(' '), off = availability(dish.id) === 'not-today';
+  return `<article class="dc cd${src ? '' : ' covered'}${qty ? ' in-order' : ''}" data-id="${dish.id}">
+    <div class="cd-pic"${off ? '' : ` data-inc="${dish.id}"`} aria-hidden="true">${src ? `<img src="${src}" alt="" loading="lazy" decoding="async" draggable="false">` : POT}</div>
+    <h3><em>${esc(a)}</em> ${esc(rest.join(' '))}</h3>${dish.desc ? `<p>${esc(dish.desc)}</p>` : ''}
+    <div class="cd-foot">${actHTML(dish, qty)}${dietIcon(dish.diet)}</div>
   </article>`;
+};
 
-/** A set of dishes: the photographed ones as tiles, the others as menu lines. */
+/** A set of dishes, the pictured ones first. */
 export function dishesHTML(list, basket) {
-  const draw = (l, f) => l.map(d => f(d, basket.qty(d.id))).join('');
-  const shot = list.filter(d => PHOTOS[d.id]), named = list.filter(d => !PHOTOS[d.id]);
-  return (shot.length ? `<div class="tiles">${draw(shot, tileHTML)}</div>` : '') + (named.length ? `<div class="lines">${draw(named, lineHTML)}</div>` : '');
+  const shot = [...list.filter(d => cutSrc(d.id)), ...list.filter(d => !cutSrc(d.id))];
+  return `<div class="cards${list.length < 4 ? ' few' : cutSrc(shot[0].id) ? ' lead' : ''}">${shot.map(d => cardHTML(d, basket.qty(d.id))).join('')}</div>`;
 }
 
-/** The dish hops from where it was tapped into the order button in the header. */
-function flyToOrder(button) {
-  const to = document.getElementById('hdrOrder'), card = button.closest('.dc');
+/** The dish hops from its card onto the thali at the bottom of the screen (or into the header button). */
+function flyToOrder(card) {
+  const plate = document.querySelector('.eb-bar:not([hidden]) .thali'), to = plate || document.getElementById('hdrOrder');
   if (!to || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const pic = card.querySelector('img') || (card.closest('.stage')?.querySelector('.od[data-slot="0"] img'));
+  const pic = card.querySelector('img') || card.querySelector('.pot') || (card.closest('.stage')?.querySelector('.od[data-slot="0"] img'));
   if (!pic) return;
   const a = pic.getBoundingClientRect(), z = to.getBoundingClientRect(), w = Math.min(a.width, 220), h = w * a.height / a.width;
-  const f = new Image(); f.src = pic.src; f.className = 'flyer'; f.alt = '';
-  Object.assign(f.style, { width: `${w}px`, height: `${h}px`, objectFit: pic.closest('.ph') ? 'cover' : 'contain', left: `${a.left + (a.width - w) / 2}px`, top: `${a.top + (a.height - h) / 2}px` });
+  const f = pic.cloneNode(true); f.setAttribute('class', 'flyer'); f.removeAttribute('loading');
+  Object.assign(f.style, { width: `${w}px`, height: `${h}px`, left: `${a.left + (a.width - w) / 2}px`, top: `${a.top + (a.height - h) / 2}px` });
   document.body.append(f);
   const dx = z.left + z.width / 2 - a.left - a.width / 2, dy = z.top + z.height / 2 - a.top - a.height / 2;
-  f.animate([{ transform: 'none' }, { transform: `translate(${dx * .4}px,${dy * .55 - 90}px) scale(.7) rotate(-14deg)`, offset: .45 }, { transform: `translate(${dx}px,${dy}px) scale(.08) rotate(30deg)`, opacity: .6 }],
+  f.animate([{ transform: 'none' }, { transform: `translate(${dx * .4}px,${dy * .55 - 90}px) scale(.7) rotate(-14deg)`, offset: .45 }, { transform: `translate(${dx}px,${dy}px) scale(${plate ? .24 : .08}) rotate(${plate ? 0 : 30}deg)`, opacity: plate ? 1 : .6 }],
     { duration: 720, easing: 'cubic-bezier(.4,0,.3,1)' }).finished.finally(() => f.remove());
   to.animate([{ transform: 'none' }, { transform: 'scale(1.14)' }, { transform: 'none' }], { duration: 360, delay: 640, easing: 'ease-out' });
 }
@@ -58,7 +62,8 @@ export function bindCards(root, basket) {
     const b = e.target.closest('[data-inc],[data-dec]');
     if (!b) return;
     if (b.dataset.dec) { basket.remove(b.dataset.dec); return; }
-    flyToOrder(b); basket.add(b.dataset.inc);
+    const card = b.closest('.dc');
+    basket.add(b.dataset.inc); flyToOrder(card);
   });
   basket.subscribe(change => {
     root.querySelectorAll(change.id ? `.dc[data-id="${change.id}"]` : '.dc').forEach(card => {

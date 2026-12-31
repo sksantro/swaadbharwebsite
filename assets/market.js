@@ -53,7 +53,7 @@ function resultsHTML(q) {
   const words = norm(q).split(' ').filter(Boolean);
   const list = words.length ? CATALOG.filter(d => matches(d, words) && dietOK(d)) : [];
   $('status').textContent = `${count(list.length)} found`;
-  if (list.length) return `<section class="ch type found"><div class="ch-b"><header><h2>“${esc(q)}”</h2><p>${count(list.length)}</p></header>${dishesHTML(list, basket)}</div></section>`;
+  if (list.length) return `<section class="ch found"><header><h2>“${esc(q)}”</h2><p>${count(list.length)}</p></header>${dishesHTML(list, basket)}</section>`;
   return `<div class="none"><h2>Nothing for “${esc(q)}”</h2><p>${state.diet === 'all' ? 'Try a shorter word, or ask the kitchen if they can make it.' : 'Try again with the All filter, or ask the kitchen.'}</p>
     <div><button class="btn btn-gold" type="button" data-reset>Show the whole menu</button>
     <a class="btn btn-thin" target="_blank" rel="noopener" href="${esc(waLink(`Hi Swaadbhar Kitchen, can you make ${q}?`))}">Ask on WhatsApp</a></div></div>`;
@@ -63,13 +63,11 @@ let chapters = []; // sections on the page, in order
 function render() {
   const q = state.q.trim();
   document.body.classList.toggle('searching', !!q);
-  let side = 0;
   const shown = AISLES.map(a => ({ a, list: aisleDishes(a.id).filter(dietOK) })).filter(x => x.list.length);
   if (q) out.innerHTML = resultsHTML(q);
   else {
-    out.innerHTML = shown.map(({ a, list }) => `<section class="ch ${a.image ? (side++ % 2 ? 'right' : 'left') : 'type'}" id="ch-${a.id}" data-ch="${a.id}" aria-labelledby="t-${a.id}">
-      ${a.image ? `<figure><img src="${a.image}" alt="" loading="lazy" decoding="async"></figure>` : ''}
-      <div class="ch-b"><header><h2 id="t-${a.id}" tabindex="-1">${esc(a.label)}</h2><p>${esc(a.line)}</p></header>${dishesHTML(list, basket)}</div></section>`).join('');
+    out.innerHTML = shown.map(({ a, list }) => `<section class="ch" id="ch-${a.id}" data-ch="${a.id}" data-tone="${a.tone}" style="--tone:${a.tone}" aria-labelledby="t-${a.id}">
+      <header><h2 id="t-${a.id}" tabindex="-1">${esc(a.label)}</h2><p>${esc(a.line)}<span>${count(list.length)}</span></p></header>${dishesHTML(list, basket)}</section>`).join('');
     $('status').textContent = `${count(CATALOG.filter(dietOK).length)} on the menu`;
   }
   rail.innerHTML = shown.map(({ a }) => `<a href="${location.pathname}?cat=${a.id}" data-cat="${a.id}">${esc(a.label)}</a>`).join('') + '<i aria-hidden="true"></i>';
@@ -84,6 +82,8 @@ let current = null, held = 0;
 function mark(id) {
   if (id === current && id) return;
   current = id;
+  const tone = $(`ch-${id}`)?.dataset.tone; // the whole page takes the chapter's colour
+  tone ? document.body.style.setProperty('--live', tone) : document.body.style.removeProperty('--live');
   let tab = null;
   rail.querySelectorAll('a').forEach(t => { const on = t.dataset.cat === id; t.toggleAttribute('aria-current', on); if (on) tab = t; });
   const line = rail.querySelector('i');

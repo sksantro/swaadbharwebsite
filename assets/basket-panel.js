@@ -1,6 +1,8 @@
-/* Order panel: a bar at the bottom opens it, as a side panel on wide screens and a sheet
+/* Order panel: your thali. A brass plate at the bottom of the screen fills with the dishes you add
+   and opens the panel, as a side panel on wide screens and a sheet
    on phones. One send button. */
 import { dietIcon, esc, stepperHTML } from './dish-card.js';
+import { cutSrc } from './catalog.js';
 
 export function initBasketPanel({ panel, bar, basket }) {
   panel.innerHTML = `
@@ -9,7 +11,7 @@ export function initBasketPanel({ panel, bar, basket }) {
       <span class="eb-count" aria-live="polite"></span>
       <button class="eb-x" type="button" aria-label="Close your order"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
-    <div class="eb-empty"><p><b>Your plate is empty.</b> Tap Add on any dish to start.</p></div>
+    <div class="eb-empty"><p><b>Your thali is empty.</b> Tap Add on any dish to start.</p></div>
     <ul class="eb-lines"></ul>
     <div class="eb-foot">
       <label class="eb-note"><span>Note for the kitchen <i>(optional)</i></span>
@@ -19,13 +21,32 @@ export function initBasketPanel({ panel, bar, basket }) {
       <button class="eb-clear" type="button">Clear all</button>
     </div>`;
   panel.setAttribute('aria-labelledby', 'ebTitle');
-  bar.innerHTML = `<button class="eb-open" type="button" aria-haspopup="dialog"><span class="eb-bar-txt"></span><span class="eb-bar-go">View order<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></button>`;
+  bar.innerHTML = `<button class="eb-open" type="button" aria-haspopup="dialog"><span class="thali" aria-hidden="true"></span><span class="eb-bar-txt"></span><span class="eb-bar-go">View order<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></button>`;
 
   const lines = panel.querySelector('.eb-lines'), count = panel.querySelector('.eb-count');
   const send = panel.querySelector('.eb-send'), note = panel.querySelector('textarea');
   const backdrop = document.createElement('div'); backdrop.className = 'eb-back'; backdrop.hidden = true;
   panel.before(backdrop);
   note.value = basket.note;
+
+  const always = document.body.classList.contains('page-market'); // the empty thali invites on the menu page
+  const thali = bar.querySelector('.thali');
+  /* the last six dishes sit in a ring; one that stays keeps its element, so only a new one drops in */
+  function drawThali(ls) {
+    const show = ls.slice(-6), R = show.length > 1 ? 27 : 0;
+    const have = new Map([...thali.children].map(e => [e.dataset.id, e]));
+    show.forEach(({ dish }, i) => {
+      let e = have.get(dish.id); have.delete(dish.id);
+      if (!e) {
+        e = document.createElement('i'); e.dataset.id = dish.id;
+        const src = cutSrc(dish.id); src ? e.innerHTML = `<img src="${src}" alt="">` : e.className = `kat kat-${dish.diet}`;
+        thali.append(e);
+      }
+      const t = i / show.length * Math.PI * 2 - Math.PI / 2;
+      e.style.left = `${50 + Math.cos(t) * R}%`; e.style.top = `${50 + Math.sin(t) * R}%`; e.style.setProperty('--w', show.length > 1 ? '40%' : '74%');
+    });
+    have.forEach(e => e.remove());
+  }
 
   let lastN = basket.count();
   function render() {
@@ -37,10 +58,12 @@ export function initBasketPanel({ panel, bar, basket }) {
     </li>`).join('');
     if (ls.length) { send.href = basket.whatsappUrl(); send.removeAttribute('aria-disabled'); send.querySelector('span').textContent = 'Order on WhatsApp'; }
     else { send.removeAttribute('href'); send.setAttribute('aria-disabled', 'true'); send.querySelector('span').textContent = 'Add a dish to start'; }
-    bar.querySelector('.eb-bar-txt').textContent = `${n} item${n === 1 ? '' : 's'}`;
+    bar.querySelector('.eb-bar-txt').textContent = n ? `${n} on your thali` : 'Tap a dish to fill your thali';
+    bar.classList.toggle('is-empty', !n);
     if (n !== lastN && !document.hidden) { bar.classList.remove('bump'); void bar.offsetWidth; bar.classList.add('bump'); }
     lastN = n;
-    bar.hidden = !ls.length;
+    drawThali(ls);
+    bar.hidden = !ls.length && !always;
     document.body.classList.toggle('has-basket', !!ls.length);
   }
 

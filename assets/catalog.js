@@ -10,44 +10,41 @@
    ========================================================================== */
 
 /* Marketplace chapters, in menu order. Each one gathers one or more menu sections;
-   `tag` gathers dishes by tag instead. `image` is the chapter's large photograph
-   (leave it out and the chapter is set in type only). */
-const D = name => `assets/dishes/${name}.jpg`;
+   `tag` gathers dishes by tag instead. `tone` is the chapter's colour: its cards, the page
+   behind them and the header all take it while the chapter is being read. */
 export const AISLES = [
-  { id: 'odia', label: 'Odia Specials', line: 'The flavours we grew up with.', tag: 'odia', image: D('chapter-odia') },
-  { id: 'breakfast', label: 'Breakfast', line: 'Odia mornings and everyday favourites.', sections: ['breakfast'], image: D('chapter-breakfast') },
-  { id: 'biryani', label: 'Biryani', line: 'Fragrant biryanis, made to satisfy.', sections: ['biryani'], image: D('chapter-biryani') },
-  { id: 'chicken', label: 'Chicken', line: 'Rich, flavourful curries.', sections: ['chicken'], image: D('chapter-chicken') },
-  { id: 'mutton-fish', label: 'Mutton & Fish', line: 'Slow-cooked mutton, and fish the way home makes it.', sections: ['mutton', 'fish'], image: D('chapter-mutton-fish') },
-  { id: 'paneer', label: 'Paneer', line: 'Soft paneer, rich gravies.', sections: ['paneer'], image: D('chapter-paneer') },
-  { id: 'veg', label: 'Veg Curries', line: 'Everyday veg, aloo and mushroom.', sections: ['veg', 'aloo', 'mushroom'], image: D('chapter-veg') },
-  { id: 'rice-dal', label: 'Rice & Dal', line: 'The bowls that complete the meal.', sections: ['dal', 'rice'], image: D('chapter-rice-dal') },
-  { id: 'chinese', label: 'Fried Rice & Noodles', line: 'Wok-tossed and slurp-worthy.', sections: ['friedrice', 'noodles'] },
-  { id: 'starters', label: 'Starters', line: 'Manchurian, chilli and chicken starters.', sections: ['chilli', 'starters'], image: D('chapter-starters') },
-  { id: 'snacks', label: 'Rolls & Snacks', line: 'Perfect for evening cravings.', sections: ['rolls', 'snacks'] },
-  { id: 'sweets', label: 'Sweets', line: 'Because there is always room for sweet.', sections: ['sweets'], image: D('chapter-sweets') },
-  { id: 'sides', label: 'Salads & Papad', line: 'Small essentials for every meal.', sections: ['sides'] }
+  { id: 'odia', label: 'Odia Specials', tone: '#7A1526', line: 'The flavours we grew up with.', tag: 'odia' },
+  { id: 'breakfast', label: 'Breakfast', tone: '#A14A06', line: 'Odia mornings and everyday favourites.', sections: ['breakfast'] },
+  { id: 'biryani', label: 'Biryani', tone: '#7E3A0C', line: 'Fragrant biryanis, made to satisfy.', sections: ['biryani'] },
+  { id: 'chicken', label: 'Chicken', tone: '#94200F', line: 'Rich, flavourful curries.', sections: ['chicken'] },
+  { id: 'mutton-fish', label: 'Mutton & Fish', tone: '#11505A', line: 'Slow-cooked mutton, and fish the way home makes it.', sections: ['mutton', 'fish'] },
+  { id: 'paneer', label: 'Paneer', tone: '#2E6033', line: 'Soft paneer, rich gravies.', sections: ['paneer'] },
+  { id: 'veg', label: 'Veg Curries', tone: '#4E6410', line: 'Everyday veg, aloo and mushroom.', sections: ['veg', 'aloo', 'mushroom'] },
+  { id: 'rice-dal', label: 'Rice & Dal', tone: '#87590A', line: 'The bowls that complete the meal.', sections: ['dal', 'rice'] },
+  { id: 'chinese', label: 'Fried Rice & Noodles', tone: '#7E1B45', line: 'Wok-tossed and slurp-worthy.', sections: ['friedrice', 'noodles'] },
+  { id: 'starters', label: 'Starters', tone: '#A8300A', line: 'Manchurian, chilli and chicken starters.', sections: ['chilli', 'starters'] },
+  { id: 'snacks', label: 'Rolls & Snacks', tone: '#5B2C70', line: 'Perfect for evening cravings.', sections: ['rolls', 'snacks'] },
+  { id: 'sweets', label: 'Sweets', tone: '#96264F', line: 'Because there is always room for sweet.', sections: ['sweets'] },
+  { id: 'sides', label: 'Salads & Papad', tone: '#1C5F4B', line: 'Small essentials for every meal.', sections: ['sides'] }
 ];
 // older links (/eat/?meal=evening etc.) still land somewhere sensible
 export const AISLE_ALIASES = { evening: 'snacks', fastfood: 'chinese', desserts: 'sweets' };
 
-/* Dish photos, cut from Swaadbhar's own banners and party pictures. A dish without an honest match is listed by name.
-   Add a line here for every new photo: 'dish-id': 'assets/dishes/file.jpg' */
-export const PHOTOS = {
-  'dahibara-aloodam': D('dahibara'),
-  'chicken-dum-biryani': D('biryani-kadhai'), 'chicken-fry-piece-biryani': D('biryani-leg'), 'chicken-65-biryani': D('biryani-handi'),
-  'veg-pulao': D('veg-pulao'), 'chicken-pulao': D('biryani-copper'), 'plain-rice': D('plain-rice'), 'jeera-rice': D('jeera-rice'), 'curd-rice': D('curd-rice'),
-  'dalma': D('dalma'), 'dal-fry': D('dal-bowl'), 'veg-tadka': D('dal-tadka'),
-  'aloo-kasa': D('aloo-dry'), 'aloo-matar': D('aloo-matar'),
-  'paneer-do-pyaza': D('paneer-capsicum'), 'palak-paneer': D('palak-paneer'), 'paneer-khurchan': D('paneer-tomato'),
-  'chicken-curry': D('chicken-curry'), 'chicken-kasa': D('chicken-kasa'), 'bhuna-chicken': D('chicken-masala'),
-  'handi-chicken': D('chicken-copper'), 'chicken-hyderabadi': D('chicken-brass'), 'guntur-chicken': D('chicken-gravy'),
-  'fish-besara': D('fish-mustard'), 'fish-oil-fry': D('fish-fry'), 'fish-tawa-fry': D('fish-tawa'),
-  'plain-papad': D('papad'), 'green-salad': D('salad'), 'achari-onion-salad': D('onion-salad'), 'dahi-salad': D('raita'),
-  'veg-fried-rice': D('veg-fried-rice'), 'veg-hakka-noodles': D('noodles'),
-  'veg-manchurian': D('manchurian'), 'chilli-chicken': D('chilli-chicken'), 'chicken-manchurian': D('chilli-chicken-dry'),
-  'rasogola': D('rasogola'), 'chhena-poda': D('chhena-poda')
+/* Dish pictures: cut-outs on a transparent background in assets/cut/, taken from Swaadbhar's own banners
+   and party pictures. A dish without an honest match is served as a covered handi instead.
+   Add a line here for every new picture: 'dish-id': 'file' for assets/cut/file.webp */
+export const CUTS = {
+  'dahibara-aloodam': 'dahibara', 'chicken-dum-biryani': 'biryani', 'chicken-65-biryani': 'handi',
+  'plain-rice': 'plain-rice', 'jeera-rice': 'jeera', 'curd-rice': 'curd-rice', 'dalma': 'dalma', 'dal-fry': 'dal',
+  'aloo-kasa': 'aloo', 'aloo-matar': 'aloo-matar', 'paneer-do-pyaza': 'paneer-gravy', 'palak-paneer': 'palak',
+  'chicken-curry': 'chicken', 'chicken-kasa': 'kasa', 'bhuna-chicken': 'masala', 'handi-chicken': 'copper-chicken', 'chicken-hyderabadi': 'brass-chicken',
+  'fish-besara': 'fish-gravy', 'fish-oil-fry': 'fish-fry', 'fish-tawa-fry': 'fish-tawa',
+  'plain-papad': 'papad', 'green-salad': 'salad', 'achari-onion-salad': 'onion', 'dahi-salad': 'raita',
+  'veg-fried-rice': 'veg-rice', 'veg-hakka-noodles': 'noodles',
+  'veg-manchurian': 'manchurian', 'chilli-chicken': 'chilli-chicken', 'chicken-manchurian': 'chilli-dry',
+  'rasogola': 'rasogola', 'chhena-poda': 'chhena-poda'
 };
+export const cutSrc = id => CUTS[id] && `/assets/cut/${CUTS[id]}.webp`;
 
 /* Category tiles on the home page: [chapter id, cut-out in assets/cut/]. */
 export const HOME_CHAPTERS = [['odia', 'dahibara'], ['biryani', 'biryani'], ['chicken', 'copper-chicken'], ['mutton-fish', 'fish-fry'],

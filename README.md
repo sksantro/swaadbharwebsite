@@ -21,9 +21,9 @@ Every push to `main` deploys to Vercel through `.github/workflows/deploy.yml`.
 |---|---|
 | `assets/config.js` | **Edit this one.** Phone, WhatsApp, address, opening hours, Instagram, navigation, WhatsApp messages, moving banner scenes (`SCENES`), meal plans |
 | `assets/odisha-food.js` | Food record for each of the 30 districts: dish, story, photo, sources, verification status, availability |
-| `assets/catalog.js` | **The menu.** Dishes, marketplace categories (`AISLES`), dish photos (`PHOTOS`), home page categories (`HOME_CHAPTERS`) and the moving signature dishes (`SIGNATURE`) |
-| `assets/market.js`, `assets/market.css` | Marketplace page: chapters, the bar that follows the scroll, search, veg filter; styles for dishes and the order panel |
-| `assets/dish-card.js`, `assets/basket.js`, `assets/basket-panel.js` | Dish tile and menu line, the order itself, and the order panel (shared by Home and Marketplace) |
+| `assets/catalog.js` | **The menu.** Dishes, marketplace categories (`AISLES`), each category's colour (`tone`), dish pictures (`CUTS`), home page categories (`HOME_CHAPTERS`) and the moving signature dishes (`SIGNATURE`) |
+| `assets/market.js`, `assets/market.css` | Marketplace page: chapters that recolour the page, the bar that follows the scroll, search, veg filter; styles for dish cards, the thali and the order panel |
+| `assets/dish-card.js`, `assets/basket.js`, `assets/basket-panel.js` | Dish card, the order itself, and the thali bar with the order panel (shared by Home and Marketplace) |
 | `assets/stage.js`, `assets/steam.js`, `assets/garnish.js` | Moving banner: dishes on the Konark wheel, steam, falling leaves and garnish |
 | `assets/signature.js` | The row of signature dishes that moves by itself |
 | `assets/stage.css` | Styles and motion for the banner and the home page |
@@ -42,7 +42,7 @@ Every push to `main` deploys to Vercel through `.github/workflows/deploy.yml`.
 - **Instagram**: set `instagramUrl` and the footer link appears.
 - **A dish is on the menu** (`assets/odisha-food.js`): set `availableAtRestaurant: true`; the button changes to "Ask About This Dish".
 - **A district in review** (`status: 'review'`: Boudh, Jagatsinghpur, Jajpur, Jharsuguda, Malkangiri, Nuapada, Subarnapur): once a dish is confirmed by a reliable source, fill in the record like the others and set `status: 'verified'` (or `'regional'` for a tradition shared across a region). Until then the map shows "story in review" and publishes nothing.
-- **Add a dish photo** (`assets/catalog.js`): save a 4:3 photo in `assets/dishes/` and add `'dish-id': D('file-name')` to `PHOTOS`. Dishes without one are listed by name.
+- **Add a dish picture** (`assets/catalog.js`): save the dish on a transparent background as `assets/cut/file.webp` and add `'dish-id': 'file'` to `CUTS`. Dishes without one are shown as a covered handi.
 
 Everything that moves stops for visitors who ask their device for reduced motion, and the banner and signature row have a pause button.
 
