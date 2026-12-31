@@ -1,27 +1,25 @@
-/* EnquiryBasket UI: a sticky panel beside the list on wide screens; on phones a
-   slim bar at the bottom that opens the same panel as a sheet. One send button. */
-import { dietIcon, stepperHTML } from './book.js';
-
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/* Order panel: a column beside the dishes on wide marketplace screens; everywhere else a
+   bar at the bottom that opens the same panel as a sheet. One send button. */
+import { dietIcon, esc, stepperHTML } from './dish-card.js';
 
 export function initBasketPanel({ panel, bar, basket }) {
   panel.innerHTML = `
     <div class="eb-head">
-      <h2 id="ebTitle">Your enquiry</h2>
+      <h2 id="ebTitle" tabindex="-1">Your order</h2>
       <span class="eb-count" aria-live="polite"></span>
-      <button class="eb-x" type="button" aria-label="Close enquiry"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+      <button class="eb-x" type="button" aria-label="Close your order"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
-    <div class="eb-empty"><p><b>Nothing selected yet.</b> Tap + beside a dish to add it.</p></div>
+    <div class="eb-empty"><p><b>Your plate is empty.</b> Tap Add on any dish to start.</p></div>
     <ul class="eb-lines"></ul>
     <div class="eb-foot">
       <label class="eb-note"><span>Note for the kitchen <i>(optional)</i></span>
         <textarea rows="2" maxlength="300" placeholder="e.g. Takeaway around 1 pm"></textarea></label>
-      <a class="btn btn-wa eb-send" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Send on WhatsApp</span></a>
-      <p class="eb-fine">We’ll confirm what’s cooking today and reply on WhatsApp.</p>
+      <a class="btn btn-wa eb-send" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Order on WhatsApp</span></a>
+      <p class="eb-fine">Opens WhatsApp with your list. We reply with availability and the total.</p>
       <button class="eb-clear" type="button">Clear all</button>
     </div>`;
   panel.setAttribute('aria-labelledby', 'ebTitle');
-  bar.innerHTML = `<button class="eb-open" type="button" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="eb-bar-txt"></span></button>`;
+  bar.innerHTML = `<button class="eb-open" type="button" aria-haspopup="dialog"><span class="eb-bar-txt"></span><span class="eb-bar-go">View order<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></button>`;
 
   const lines = panel.querySelector('.eb-lines'), count = panel.querySelector('.eb-count');
   const send = panel.querySelector('.eb-send'), note = panel.querySelector('textarea');
@@ -37,28 +35,29 @@ export function initBasketPanel({ panel, bar, basket }) {
     lines.innerHTML = ls.map(({ dish, qty }) => `<li data-id="${dish.id}">
       <span class="eb-name">${esc(dish.name)}</span>${dietIcon(dish.diet)}<span class="act">${stepperHTML(dish, qty)}</span>
     </li>`).join('');
-    if (ls.length) { send.href = basket.whatsappUrl(); send.removeAttribute('aria-disabled'); send.querySelector('span').textContent = 'Send on WhatsApp'; }
+    if (ls.length) { send.href = basket.whatsappUrl(); send.removeAttribute('aria-disabled'); send.querySelector('span').textContent = 'Order on WhatsApp'; }
     else { send.removeAttribute('href'); send.setAttribute('aria-disabled', 'true'); send.querySelector('span').textContent = 'Add a dish to start'; }
-    bar.querySelector('.eb-bar-txt').textContent = `Review enquiry · ${n} item${n === 1 ? '' : 's'}`;
+    bar.querySelector('.eb-bar-txt').textContent = `${n} item${n === 1 ? '' : 's'}`;
     if (n !== lastN && !document.hidden) { bar.classList.remove('bump'); void bar.offsetWidth; bar.classList.add('bump'); }
     lastN = n;
     bar.hidden = !ls.length;
     document.body.classList.toggle('has-basket', !!ls.length);
-    if (!ls.length && panel.classList.contains('open')) close();
   }
 
   lines.addEventListener('click', e => {
-    const b = e.target.closest('[data-inc],[data-dec],[data-add]'); if (!b) return;
-    b.dataset.dec ? basket.remove(b.dataset.dec) : basket.add(b.dataset.inc || b.dataset.add);
-    e.stopPropagation();
+    const b = e.target.closest('[data-inc],[data-dec]'); if (!b) return;
+    const id = b.dataset.dec || b.dataset.inc, kind = b.dataset.dec ? 'dec' : 'inc';
+    kind === 'dec' ? basket.remove(id) : basket.add(id);
+    (lines.querySelector(`[data-${kind}="${id}"]`) || panel.querySelector('h2')).focus({ preventScroll: true });
   });
   note.addEventListener('input', () => { basket.setNote(note.value); if (basket.size()) send.href = basket.whatsappUrl(); });
   panel.querySelector('.eb-clear').addEventListener('click', () => { basket.clear(); note.value = ''; });
   send.addEventListener('click', e => { if (!basket.size()) e.preventDefault(); });
 
-  // phone sheet
+  // sheet
   let ret = null;
   function open() {
+    if (getComputedStyle(panel).position !== 'fixed') { (basket.size() ? send : panel.querySelector('h2')).focus(); return; } // already in view
     ret = document.activeElement;
     backdrop.hidden = false; panel.classList.add('open'); document.documentElement.classList.add('lock');
     panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true');
@@ -76,6 +75,15 @@ export function initBasketPanel({ panel, bar, basket }) {
   backdrop.addEventListener('click', close);
   panel.addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('open')) close(); });
 
-  basket.subscribe(render);
+  panel.addEventListener('keydown', e => { // keep Tab inside the open sheet
+    if (e.key !== 'Tab' || !panel.classList.contains('open')) return;
+    const f = [...panel.querySelectorAll('a[href],button,textarea')].filter(x => x.offsetParent);
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  document.addEventListener('order:open', open);
+
+  basket.subscribe(change => { if (change.reloaded) note.value = basket.note; render(); });
   render();
 }

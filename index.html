@@ -18,22 +18,21 @@
 <link rel="stylesheet" href="assets/app.css">
 <link rel="stylesheet" href="assets/atlas.css">
 <link rel="stylesheet" href="assets/nav.css">
+<link rel="stylesheet" href="assets/market.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"Swaadbhar Kitchen","telephone":"+91 95733 15703","url":"https://www.swaadbharkitchen.com","address":{"@type":"PostalAddress","streetAddress":"35, Shivbagh Colony Road, near Bhaskara Physiotherapy Clinic, ShivBagh, Balkampet","addressLocality":"Hyderabad","addressRegion":"Telangana","postalCode":"500016","addressCountry":"IN"}}
 </script>
 </head>
 <body>
-<a class="skip" href="#taste-odisha">Skip to the Odisha food map</a>
+<a class="skip" href="#ourFood">Skip to ordering</a>
 
 <header class="hdr" id="hdr">
   <div class="hdr-in">
     <a class="brand" href="#home" aria-label="Swaadbhar Kitchen, back to top">
       <img data-logo width="64" height="64" alt="Swaadbhar Kitchen logo">
     </a>
-    <span class="hdr-div" aria-hidden="true"></span>
     <nav class="nav" id="nav" aria-label="Main"><ul class="nav-list" id="navList"></ul></nav>
-    <a class="btn btn-wa hdr-wa" data-wa="general" href="#" aria-label="WhatsApp Us"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp Us</span></a>
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mdrawer" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <a class="hdr-order" id="hdrOrder" href="/marketplace/#order"><svg aria-hidden="true"><use href="#i-bag"/></svg><span>Your order</span><b class="ho-n" hidden></b></a>
   </div>
 </header>
 
@@ -47,13 +46,21 @@
     <div class="dots" id="dots" role="tablist" aria-label="Choose slide"></div>
   </section>
 
-  <!-- Our food: category bar -->
-  <nav class="cats" id="ourFood" aria-label="Our food">
-    <div class="cats-bar" id="catBar"></div>
-    <div class="cat-pop" id="catPop" hidden></div>
-  </nav>
+  <!-- 2 · Order from here -->
+  <section class="quick" id="ourFood" aria-labelledby="quick-t">
+    <nav class="rail" id="catBar" aria-label="Food categories"></nav>
+    <header>
+      <h2 id="quick-t">Tap Add to start your order</h2>
+      <a class="btn btn-red" href="/marketplace/"><span>See all <b id="dishCount">120+</b> dishes</span><svg class="btn-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </header>
+    <div class="grid" id="picks"></div>
+    <a class="party" href="/celebrate/">
+      <img src="assets/banner-festive-season.jpg" alt="" width="1600" height="600" loading="lazy" decoding="async">
+      <span><b>Feeding a crowd?</b>Birthdays, office lunches and family gatherings, with a menu planned for you.<em>Plan a party order<svg aria-hidden="true"><use href="#i-arrow"/></svg></em></span>
+    </a>
+  </section>
 
-  <!-- 2 · Odisha culinary atlas -->
+  <!-- 3 · Odisha culinary atlas -->
   <section class="odisha" id="taste-odisha" aria-labelledby="od-title">
     <div class="od-wrap" id="odWrap">
       <div class="od-intro" data-rv>
@@ -78,7 +85,7 @@
     </div>
   </section>
 
-  <!-- 3 · Visit Swaadbhar -->
+  <!-- 4 · Visit Swaadbhar -->
   <section class="visit" id="visit" aria-labelledby="visit-title">
     <div class="visit-in">
       <div class="v-place" data-rv>
@@ -91,7 +98,7 @@
       </div>
       <ul class="v-services" id="services" data-rv></ul>
       <div class="v-acts" data-rv>
-        <a class="btn btn-wa" data-wa="order" href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Order on WhatsApp</a>
+        <a class="btn btn-wa" data-wa="general" href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp Us</a>
         <a class="btn btn-call" data-tel href="#"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call Now</a>
         <a class="btn btn-cream" data-dir href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pinf"/></svg>Get Directions</a>
       </div>
@@ -109,7 +116,8 @@
   </section>
 </main>
 
-<a class="fab" data-wa="general" href="#" aria-label="Chat with Swaadbhar Kitchen on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+<aside class="eb" id="basket"></aside>
+<div class="eb-bar" id="basketBar" hidden></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></symbol>

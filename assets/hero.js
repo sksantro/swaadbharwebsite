@@ -1,6 +1,5 @@
-/* Hero slider + "Our Food" category bar */
-import { HERO_SLIDES, BANNER_SIZE, FOOD_CATEGORIES, MESSAGES, waLink } from './config.js';
-import { openMenu } from './nav.js';
+/* Hero slider */
+import { HERO_SLIDES, BANNER_SIZE, MESSAGES, waLink } from './config.js';
 
 const INTERVAL = 7000;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -27,8 +26,7 @@ export function initHero({ reduceMotion }) {
     const pos = `left:${pct(x, BW)};top:${pct(y, BH)};width:${pct(w, BW)};height:${pct(h, BH)}`;
     const href = c.wa ? waLink(MESSAGES[c.wa]) : (c.target || '#');
     const ext = c.wa ? ' target="_blank" rel="noopener"' : '';
-    const menu = c.menu ? ` data-menu-open="${c.menu}"` : '';
-    return `<a class="bn-cta" href="${href}"${ext}${menu} style="${pos}" aria-label="${esc(c.label)}"></a>`;
+    return `<a class="bn-cta" href="${href}"${ext} style="${pos}" aria-label="${esc(c.label)}"></a>`;
   }
   hero.classList.add('banners');
   document.documentElement.classList.add('hero-banners');
@@ -44,13 +42,6 @@ export function initHero({ reduceMotion }) {
         <div class="slide-ctas">${s.ctas.map(ctaHTML).join('')}</div>
       </div>`}
     </div>`).join('');
-
-  wrap.addEventListener('click', e => {
-    const a = e.target.closest('[data-menu-open]');
-    if (!a) return;
-    e.preventDefault(); e.stopPropagation();
-    openMenu(a.dataset.menuOpen);
-  });
 
   dots.innerHTML = HERO_SLIDES.map((s, i) =>
     `<button class="dot" type="button" role="tab" aria-selected="${i === 0}" aria-controls="slide-${s.id}" aria-label="Slide ${i + 1}"></button>`).join('');
@@ -111,45 +102,4 @@ export function initHero({ reduceMotion }) {
   }
 
   schedule();
-  initCategories();
-}
-
-function initCategories() {
-  const bar = document.getElementById('catBar');
-  const pop = document.getElementById('catPop');
-  bar.innerHTML = FOOD_CATEGORIES.map((c, i) => `
-    <button class="cat" type="button" aria-expanded="false" aria-controls="catPop" data-cat="${c.id}" style="--i:${i}">
-      <span class="cat-img"><img src="${c.image}" alt="" loading="lazy" width="72" height="72"></span>
-      <span class="cat-lbl">${esc(c.label)}</span>
-    </button>`).join('');
-
-  let openId = null;
-  function close() {
-    openId = null; pop.classList.remove('in');
-    bar.querySelectorAll('.cat').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-expanded', 'false'); });
-    setTimeout(() => { if (!openId) pop.hidden = true; }, 220);
-  }
-  function open(b) {
-    const c = FOOD_CATEGORIES.find(x => x.id === b.dataset.cat);
-    if (openId === c.id) return close();
-    openId = c.id;
-    bar.querySelectorAll('.cat').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-expanded', x === b); });
-    pop.innerHTML = `<p><b>${esc(c.label)}.</b> ${esc(c.line)} Ask us what's cooking today.</p>
-      <a class="btn btn-wa" href="${waLink(c.message)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask about ${esc(c.label)}</a>`;
-    const br = bar.getBoundingClientRect(), r = b.getBoundingClientRect();
-    pop.style.setProperty('--x', `${r.left - br.left + r.width / 2}px`);
-    pop.hidden = false; void pop.offsetWidth; pop.classList.add('in');
-  }
-  bar.addEventListener('click', e => { const b = e.target.closest('.cat'); if (b) open(b); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && openId) close(); });
-  document.addEventListener('click', e => { if (openId && !e.target.closest('#ourFood')) close(); });
-
-  // links to #ourFood scroll the bar into view and give it a little nudge
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[href="#ourFood"]'); if (!a) return;
-    e.preventDefault();
-    const top = bar.getBoundingClientRect().top + scrollY - innerHeight * 0.35;
-    scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-    bar.classList.remove('nudge'); void bar.offsetWidth; bar.classList.add('nudge');
-  });
 }

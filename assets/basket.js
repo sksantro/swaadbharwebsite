@@ -1,4 +1,4 @@
-/* EnquiryBasket — dishes and quantities a customer wants to ask about, sent as
+/* EnquiryBasket — dishes and quantities a customer wants to order, sent as
    one WhatsApp message. Shared by every food experience; kept on this device only. */
 import { waLink } from './config.js';
 import { byId } from './catalog.js';
@@ -11,16 +11,24 @@ export function createBasket() {
   let note = '';
   const subs = new Set();
 
-  try {
-    const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (saved) {
+  function load() {
+    lines = new Map(); note = '';
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (!saved) return;
       lines = new Map((saved.lines || []).filter(([id, q]) => byId(id) && q > 0).map(([id, q]) => [id, Math.min(q, MAX_QTY)]));
       note = String(saved.note || '').slice(0, 300);
-    }
-  } catch { /* storage unavailable: start empty */ }
+    } catch { /* storage unavailable: start empty */ }
+  }
+  load();
 
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ lines: [...lines], note })); } catch { /* ignore */ } };
   const emit = change => { save(); subs.forEach(fn => fn(change)); };
+
+  // another tab, or coming back with the browser's Back button: pick up the latest order
+  const refresh = () => { load(); subs.forEach(fn => fn({ reloaded: true })); };
+  addEventListener('storage', e => { if (e.key === KEY || e.key === null) refresh(); });
+  addEventListener('pageshow', e => { if (e.persisted) refresh(); });
 
   return {
     qty: id => lines.get(id) || 0,
@@ -45,7 +53,7 @@ export function createBasket() {
       const items = this.lines().map(l => `• ${l.dish.name} × ${l.qty}`).join('\n');
       return `Hi Swaadbhar Kitchen, I'd like to order:\n${items}` +
         (note.trim() ? `\n\nNote: ${note.trim()}` : '') +
-        `\n\nPlease confirm what's available today. Thank you!`;
+        `\n\nPlease confirm availability and the total. Thank you!`;
     },
     whatsappUrl() { return waLink(this.message()); }
   };

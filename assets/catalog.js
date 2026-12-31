@@ -9,36 +9,52 @@
    Sections say which meal times (tabs) they belong to.
    ========================================================================== */
 
-/* Menu book chapters (tabs). Each dish belongs to exactly one chapter. */
-export const MEALS = [
-  { id: 'breakfast', label: 'Breakfast' },
-  { id: 'meals', label: 'Lunch & Dinner' },
-  { id: 'snacks', label: 'Snacks & Fast Food' },
-  { id: 'sweets', label: 'Desserts & Drinks' }
+/* Marketplace aisles (the category buttons). Each aisle gathers one or more menu
+   sections; `tag` gathers dishes by tag instead. `photo` is the round picture,
+   `icon` stands in until there is one. */
+const D = name => `assets/dishes/${name}.jpg`;
+export const AISLES = [
+  { id: 'odia', label: 'Odia Specials', line: 'The flavours we grew up with.', tag: 'odia', photo: D('dahibara') },
+  { id: 'breakfast', label: 'Breakfast', line: 'Odia mornings and everyday favourites.', sections: ['breakfast'], icon: '🫓' },
+  { id: 'biryani', label: 'Biryani', line: 'Fragrant biryanis, made to satisfy.', sections: ['biryani'], photo: D('biryani-kadhai') },
+  { id: 'chicken', label: 'Chicken', line: 'Rich, flavourful curries.', sections: ['chicken'], photo: D('chicken-curry') },
+  { id: 'mutton-fish', label: 'Mutton & Fish', line: 'Slow-cooked mutton, and fish the way home makes it.', sections: ['mutton', 'fish'], photo: D('fish-fry') },
+  { id: 'paneer', label: 'Paneer', line: 'Soft paneer, rich gravies.', sections: ['paneer'], photo: D('paneer-capsicum') },
+  { id: 'veg', label: 'Veg Curries', line: 'Everyday veg, aloo and mushroom.', sections: ['veg', 'aloo', 'mushroom'], photo: D('aloo-dry') },
+  { id: 'rice-dal', label: 'Rice & Dal', line: 'The bowls that complete the meal.', sections: ['dal', 'rice'], photo: D('dalma') },
+  { id: 'chinese', label: 'Fried Rice & Noodles', line: 'Wok-tossed and slurp-worthy.', sections: ['friedrice', 'noodles'], photo: D('noodles') },
+  { id: 'starters', label: 'Starters', line: 'Manchurian, chilli and chicken starters.', sections: ['chilli', 'starters'], photo: D('manchurian') },
+  { id: 'snacks', label: 'Rolls & Snacks', line: 'Perfect for evening cravings.', sections: ['rolls', 'snacks'], icon: '🌯' },
+  { id: 'sweets', label: 'Sweets', line: 'Because there is always room for sweet.', sections: ['sweets'], photo: D('rasogola') },
+  { id: 'sides', label: 'Salads & Papad', line: 'Small essentials for every meal.', sections: ['sides'], photo: D('onion-salad') }
 ];
-// older links (?meal=lunch etc.) still land in the right chapter
-export const MEAL_ALIASES = { lunch: 'meals', dinner: 'meals', evening: 'snacks', fastfood: 'snacks', desserts: 'sweets' };
+// older links (/eat/?meal=evening etc.) still land somewhere sensible
+export const AISLE_ALIASES = { evening: 'snacks', fastfood: 'chinese', desserts: 'sweets' };
 
-export const CHAPTERS = {
-  breakfast: { title: ['Breakfast', 'on the table'] },
-  meals:     { title: ['Lunch & dinner,', 'sorted'] },
-  snacks:    { title: ['Just one', 'more bite'] },
-  sweets:    { title: ['Something', 'sweet'] }
-};
-
-/* Dish photos for the left page. A page's hero is a dish from that page, preferring one
-   with a photo. Swaadbhar's own artwork, or Unsplash (Unsplash License, no credit needed).
-   Add a line here for every new photo: 'dish-id': 'assets/photos/dish-id.jpg' */
-const UNS = (id, w = 960) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=72`;
+/* Dish photos, cut from Swaadbhar's own banners and party pictures, or Unsplash (Unsplash
+   License, no credit needed). A dish without an honest match shows an illustrated plate.
+   Add a line here for every new photo: 'dish-id': 'assets/dishes/file.jpg' */
+const UNS = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=520&h=390&q=72`;
 export const PHOTOS = {
-  'dahibara-aloodam': 'assets/hero-breakfast.jpg',
-  'chicken-curry': 'assets/hero-lunch.jpg',
-  'chicken-dum-biryani': 'assets/hero-dinner.jpg',
+  'dahibara-aloodam': D('dahibara'),
+  'chicken-dum-biryani': D('biryani-kadhai'), 'chicken-fry-piece-biryani': D('biryani-leg'), 'chicken-65-biryani': D('biryani-handi'),
+  'veg-pulao': D('veg-pulao'), 'chicken-pulao': D('biryani-copper'), 'plain-rice': D('plain-rice'), 'jeera-rice': D('jeera-rice'), 'curd-rice': D('curd-rice'),
+  'dalma': D('dalma'), 'dal-fry': D('dal-bowl'), 'veg-tadka': D('dal-tadka'),
+  'aloo-kasa': D('aloo-dry'), 'aloo-matar': D('aloo-matar'),
+  'paneer-do-pyaza': D('paneer-capsicum'), 'butter-paneer': D('butter-paneer'), 'palak-paneer': D('palak-paneer'), 'paneer-khurchan': D('paneer-tomato'),
+  'chicken-curry': D('chicken-curry'), 'chicken-kasa': D('chicken-kasa'), 'bhuna-chicken': D('chicken-masala'),
+  'handi-chicken': D('chicken-copper'), 'chicken-hyderabadi': D('chicken-brass'), 'guntur-chicken': D('chicken-gravy'),
+  'fish-besara': D('fish-mustard'), 'fish-oil-fry': D('fish-fry'), 'fish-tawa-fry': D('fish-tawa'),
+  'plain-papad': D('papad'), 'green-salad': D('salad'), 'achari-onion-salad': D('onion-salad'), 'dahi-salad': D('raita'),
+  'veg-fried-rice': D('veg-fried-rice'), 'veg-hakka-noodles': D('noodles'), 'chicken-chowmein': UNS('1772729219168-af0f0e57bb9c'),
+  'veg-manchurian': D('manchurian'), 'chilli-chicken': D('chilli-chicken'), 'chicken-manchurian': D('chilli-chicken-dry'),
   'chicken-pakoda': UNS('1765360024331-25b63e85272e'),
-  'chicken-chowmein': UNS('1772729219168-af0f0e57bb9c'),
-  'rasogola': 'assets/hero-rasogola.jpg',
-  'chhena-poda': 'assets/hero-chhena-poda.jpg'
+  'rasogola': D('rasogola'), 'chhena-poda': D('chhena-poda')
 };
+
+/* The dishes shown on the home page, ready to add. Any dish ids from the menu. */
+export const HOME_PICKS = ['chicken-dum-biryani', 'dahibara-aloodam', 'chicken-kasa', 'fish-besara', 'dalma',
+  'paneer-do-pyaza', 'veg-hakka-noodles', 'chilli-chicken', 'rasogola', 'chhena-poda'];
 
 export const DIETS = {
   veg: { label: 'Veg' },
@@ -181,6 +197,13 @@ export function availability(id) {
   if (TODAY.notToday.includes(id)) return 'not-today';
   if (TODAY.available.includes(id)) return 'available';
   return 'unconfirmed';
+}
+/** Dishes of one aisle, the ones with a photo first. */
+export function aisleDishes(id) {
+  const a = AISLES.find(x => x.id === id);
+  if (!a) return [];
+  const list = a.tag ? CATALOG.filter(d => d.tags.includes(a.tag)) : a.sections.flatMap(s => CATALOG.filter(d => d.section === s));
+  return [...list.filter(d => PHOTOS[d.id]), ...list.filter(d => !PHOTOS[d.id])];
 }
 export const byId = id => CATALOG.find(d => d.id === id);
 export const sectionOf = id => SECTIONS.find(s => s.id === id);

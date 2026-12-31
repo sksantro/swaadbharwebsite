@@ -3,14 +3,26 @@ import { RESTAURANT, MESSAGES, HERO_SLIDES, MAP_CREDIT, waLink, telLink, directi
 import { initHero } from './hero.js';
 import { initOdishaMap } from './map.js';
 import { initNavigation } from './nav.js';
-import { NAV_PHOTOS } from './nav-config.js';
+import { createBasket } from './basket.js';
+import { initBasketPanel } from './basket-panel.js';
+import { aisleRailHTML, bindCards, cardHTML } from './dish-card.js';
+import { CATALOG, HOME_PICKS, byId } from './catalog.js';
 import { DISTRICT_FOOD } from './odisha-food.js';
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-/* ---- header & menus (assets/nav.js) ---- */
-initNavigation();
+/* ---- header and order panel ---- */
+const basket = createBasket();
+initNavigation({ basket });
+initBasketPanel({ panel: document.getElementById('basket'), bar: document.getElementById('basketBar'), basket });
+
+/* ---- order from here: categories and a first set of dishes ---- */
+document.getElementById('catBar').innerHTML = aisleRailHTML({ link: true });
+const picks = document.getElementById('picks');
+picks.innerHTML = HOME_PICKS.map(byId).filter(Boolean).map(d => cardHTML(d, basket.qty(d.id))).join('');
+bindCards(picks, basket);
+document.getElementById('dishCount').textContent = CATALOG.length;
 
 /* ---- shared links ---- */
 document.querySelectorAll('[data-logo]').forEach(img => img.src = RESTAURANT.logo);
@@ -39,18 +51,10 @@ if (RESTAURANT.instagramUrl) { const ig = document.getElementById('igLink'); ig.
 /* ---- credits (required by the photo and map licences) ---- */
 const photoCredits = [
   ...HERO_SLIDES.filter(s => s.image.author).map(s => `${esc(s.image.alt)}: <a href="${s.image.page}" target="_blank" rel="noopener">${esc(s.image.author)}</a>, <a href="${s.image.licenseUrl}" target="_blank" rel="noopener">${esc(s.image.license)}</a>, via ${esc(s.image.source || 'Wikimedia Commons')}`),
-  ...Object.values(NAV_PHOTOS).filter(p => p.credit && !Object.values(DISTRICT_FOOD).some(s => s.image?.src === p.src)).map(p => `${esc(p.alt)}: <a href="${p.page}" target="_blank" rel="noopener">${esc(p.credit)}</a>, via Wikimedia Commons`),
   ...Object.values(DISTRICT_FOOD).filter(s => s.image).map(s => `${esc(s.dish)}: <a href="${s.image.page}" target="_blank" rel="noopener">${esc(s.image.credit)}</a>, ${esc(s.image.license)}, via Wikimedia Commons`)
 ];
 document.getElementById('credits').innerHTML =
-  `${photoCredits.join('<br>')}<br>Food category photos: Unsplash (Unsplash License; representative images, not Swaadbhar's own dishes).<br>${esc(MAP_CREDIT)}. <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoboundaries.org</a>`;
-
-/* ---- floating WhatsApp: hidden over the story panel and the Visit buttons, so it never covers them ---- */
-const fab = document.querySelector('.fab');
-const hideFab = new Set();
-const fabWatch = (el, key) => el && new IntersectionObserver(([e]) => { e.isIntersecting ? hideFab.add(key) : hideFab.delete(key); fab.classList.toggle('hide', hideFab.size > 0); }, { threshold: 0.15 }).observe(el);
-fabWatch(document.getElementById('odStory'), 'story');
-fabWatch(document.querySelector('.v-acts'), 'visit');
+  `${photoCredits.join('<br>')}<br>Dish photos are representative; some are from Unsplash (Unsplash License).<br>${esc(MAP_CREDIT)}. <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoboundaries.org</a>`;
 
 initHero({ reduceMotion });
 initOdishaMap();
